@@ -3,8 +3,8 @@ out/
 target/
 
 # IntelliJ
-.idea/workspace.xml
-.idea/shelf/
+.idea/
+*.iml
 
 # JVM
 hs_err_pid*.log
