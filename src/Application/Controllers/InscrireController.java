@@ -4,16 +4,10 @@ import Application.Data.Gestionnaire_De_Connection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 
-import java.io.File;
-import java.io.IOException;
 import java.net.URL;
 import java.sql.*;
 import java.text.DateFormat;
@@ -133,41 +127,20 @@ public class InscrireController implements Initializable {
             preparedStatement.executeUpdate();
 
 
-            Parent root = FXMLLoader.load(getClass().getResource("../Views/Login.fxml"));
-            Stage stage = new Stage();
-            stage.setScene(new Scene(root));
-            stage.initStyle(StageStyle.UNDECORATED);
-            Stage stage2 = (Stage) btnSignin.getScene().getWindow();
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Inscription");
             alert.setContentText("Votre inscription a été bien effectué");
             alert.showAndWait();
-            stage2.close();
-            stage.toBack();
+            ((Stage) btnSignin.getScene().getWindow()).close();
         } catch (SQLException e) {
             e.printStackTrace();
         } catch (NumberFormatException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
     @FXML
     public void GoBackSignIn_click() {
-        try {
-            URL url = new File("src/Application/Views/Login.fxml").toURI().toURL();
-            Parent root = FXMLLoader.load(url);
-//            Parent root = FXMLLoader.load(getClass().getResource("Login.fxml"));
-            Stage stage = new Stage();
-            stage.setScene(new Scene(root));
-            stage.initStyle(StageStyle.UNDECORATED);
-            Stage stage2 = (Stage) btnSignup.getScene().getWindow();
-            stage2.close();
-            stage.toBack();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        ((Stage) btnSignup.getScene().getWindow()).close();
     }
 }

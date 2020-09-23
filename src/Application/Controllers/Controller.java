@@ -1,6 +1,7 @@
 package Application.Controllers;
 
 import Application.Data.Gestionnaire_De_Connection;
+import Application.Navigator;
 import Application.Models.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -30,8 +31,6 @@ import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
-import java.io.File;
-import java.io.IOException;
 import java.sql.*;
 
 import java.net.URL;
@@ -662,12 +661,12 @@ public class Controller implements Initializable {
             Btn_Rechercher.setVisible(true);
             txtSearch.setVisible(true);
             Btn_Ajouter.setText("Mettre à jour");
-            iconBtnProf.setImage(new Image(getClass().getResourceAsStream("../../resources/images/refresh.png")));
+            iconBtnProf.setImage(Navigator.image("refresh.png"));
         } else {
             Btn_Rechercher.setVisible(false);
             txtSearch.setVisible(false);
             Btn_Ajouter.setText("Nouveau Professeur");
-            iconBtnProf.setImage(new Image(getClass().getResourceAsStream("../../resources/images/add.png")));
+            iconBtnProf.setImage(Navigator.image("add.png"));
             txtNomProf.clear();
             DP_commencement.setValue(null);
             DP_naissance.setValue(null);
@@ -1076,16 +1075,9 @@ public class Controller implements Initializable {
     //***********************************
 
     @FXML
-    public void logOut_Click() throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("../Views/Login.fxml"));
-        Stage stage = new Stage();
-        stage.setScene(new Scene(root));
-        stage.getIcons().add(new Image(getClass().getResourceAsStream("../../resources/images/LoginIcons/icons8_Google_Wallet_50px.png")));
-        stage.initStyle(StageStyle.UNDECORATED);
-        Stage stage2 = (Stage) btnLogOut.getScene().getWindow();
-        stage2.close();
-        stage.show();
-
+    public void logOut_Click() {
+        Navigator.open("Login", StageStyle.UNDECORATED);
+        ((Stage) btnLogOut.getScene().getWindow()).close();
     }
 
     @FXML
@@ -1192,20 +1184,7 @@ public class Controller implements Initializable {
 
     @FXML
     private void gestionGroupe_click(ActionEvent e) {
-        try {
-            FXMLLoader loader = new FXMLLoader(new File("src/Application/Views/GestionGroupe.fxml").toURI().toURL());
-            Parent root = (Parent) loader.load();
-
-            Scene scene = new Scene(root);
-            scene.setFill(Color.valueOf("transparent"));
-
-            Stage stage = new Stage(StageStyle.TRANSPARENT);
-            stage.setTitle("Ajout d'actualités");
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
+        Navigator.open("GestionGroupe", StageStyle.TRANSPARENT);
     }
 
     @FXML
@@ -1789,20 +1768,7 @@ public class Controller implements Initializable {
 
     @FXML
     private void btn_AjoutNews_click(ActionEvent e) {
-        try {
-            FXMLLoader loader = new FXMLLoader(new File("src/Application/Views/AjoutActualite.fxml").toURI().toURL());
-            Parent root = (Parent) loader.load();
-
-            Scene scene = new Scene(root);
-            scene.setFill(Color.valueOf("transparent"));
-
-            Stage stage = new Stage(StageStyle.TRANSPARENT);
-            stage.setTitle("Ajout d'actualités");
-            stage.setScene(scene);
-            stage.show();
-        } catch (Exception ex) {
-            System.out.println(ex.getMessage());
-        }
+        Navigator.open("AjoutActualite", StageStyle.TRANSPARENT);
     }
 
     @Override
@@ -1822,7 +1788,7 @@ public class Controller implements Initializable {
             VboxMenu.getChildren().remove(btnGestionProf);
             btnStatistiquesetudiant.setVisible(true);
             btnNotes.setVisible(true);
-            imgUser.setImage(new Image(getClass().getResourceAsStream("..\\..\\resources\\images\\graduation.png")));
+            imgUser.setImage(Navigator.image("graduation.png"));
 
         } else if (Gestionnaire_De_Connection.prof_connecte != null) {
             VboxMenu.getChildren().remove(btnStatistiques);
@@ -1831,7 +1797,7 @@ public class Controller implements Initializable {
             VboxMenu.getChildren().remove(btnGestionProf);
             btnListes.setVisible(true);
             btnAlert.setVisible(true);
-            imgUser.setImage(new Image(getClass().getResourceAsStream("..\\..\\resources\\images\\prof.png")));
+            imgUser.setImage(Navigator.image("prof.png"));
         } else {
             ObservableList data = FXCollections.observableArrayList("CDD", "CDI");
             CB_contrat.setItems(data);
@@ -1966,7 +1932,7 @@ public class Controller implements Initializable {
                     actualite.setEffect(shadow);
 
                     actualite.setWrapText(true);
-                    actualite.getStylesheets().add("resources/Styles/AccueilStyle.css");
+                    actualite.getStylesheets().add(getClass().getResource("/resources/Styles/AccueilStyle.css").toExternalForm());
                     actualite.getStyleClass().add("text-area");
 
                     vbox_messagerie.getChildren().add(actualite);
@@ -2011,7 +1977,7 @@ public class Controller implements Initializable {
 //                actualite.setStyle("-fx-font-size: 14");
                 actualite.setFont(Font.font("Arial", FontWeight.BOLD, 14));
                 actualite.setWrapText(true);
-                actualite.getStylesheets().add("resources/Styles/AccueilStyle.css");
+                actualite.getStylesheets().add(getClass().getResource("/resources/Styles/AccueilStyle.css").toExternalForm());
                 actualite.getStyleClass().add("text-area");
 
                 vbox_messagerie.getChildren().add(actualite);

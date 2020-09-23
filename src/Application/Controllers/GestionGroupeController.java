@@ -1,6 +1,7 @@
 package Application.Controllers;
 
 import Application.Data.Gestionnaire_De_Connection;
+import Application.Navigator;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -28,9 +29,6 @@ import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
-import java.io.File;
-import java.io.IOException;
-import java.net.MalformedURLException;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -136,17 +134,7 @@ public class GestionGroupeController implements Initializable {
 
     @FXML
     public void btn_gestion_matiere_click(MouseEvent e) {
-        try {
-            FXMLLoader loader = new FXMLLoader(new File("src/Application/Views/GestionMatiere.fxml").toURI().toURL());
-            Parent root = loader.load();
-            Scene scene = new Scene(root);
-            scene.setFill(Color.valueOf("transparent"));
-            Stage stage = new Stage(StageStyle.TRANSPARENT);
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
+        Navigator.open("GestionMatiere", StageStyle.TRANSPARENT);
     }
 
 
@@ -171,17 +159,7 @@ public class GestionGroupeController implements Initializable {
 
     @FXML
     public void btn_gestion_branche_click(MouseEvent e) {
-        try {
-            FXMLLoader loader = new FXMLLoader(new File("src/Application/Views/GestionBranche.fxml").toURI().toURL());
-            Parent root = loader.load();
-            Scene scene = new Scene(root);
-            scene.setFill(Color.valueOf("transparent"));
-            Stage stage = new Stage(StageStyle.TRANSPARENT);
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
+        Navigator.open("GestionBranche", StageStyle.TRANSPARENT);
     }
 
 
