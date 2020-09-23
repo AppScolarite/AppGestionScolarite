@@ -15,16 +15,13 @@ public class Gestionnaire_De_Connection {
 
     public Connection getConnection() {
 
-        String nom_BD = "system_scolarite";
-        String userName = "sa";
-        String password = "@*9292";
+        String url = env("DB_URL", "jdbc:sqlserver://localhost:1433;databaseName=system_scolarite");
+        String userName = env("DB_USER", "sa");
+        String password = env("DB_PASSWORD", "@*9292");
 
         try {
             Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver").newInstance();
-
-//            jdbc:sqlserver://localhost:1433;databaseName=system_scolarite;
-//            jdbc:sqlserver://localhost;user=MyUserName;password=*****;
-            connection = DriverManager.getConnection("jdbc:sqlserver://localhost:1433;databaseName=" + nom_BD, userName, password);
+            connection = DriverManager.getConnection(url, userName, password);
 
 
         } catch (Exception e) {
@@ -33,6 +30,11 @@ public class Gestionnaire_De_Connection {
 
 
         return connection;
+    }
+
+    private static String env(String name, String fallback) {
+        String value = System.getenv(name);
+        return value == null || value.isEmpty() ? fallback : value;
     }
 
 
