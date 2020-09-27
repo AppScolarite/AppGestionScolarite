@@ -1,0 +1,30 @@
+package com.appscolarite;
+
+import com.appscolarite.ui.Navigator;
+import javafx.application.Application;
+import javafx.scene.Parent;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+
+public class App extends Application {
+    private double x, y;
+
+    @Override
+    public void start(Stage primaryStage) {
+        Parent root = Navigator.load("LandingPage");
+        primaryStage.initStyle(StageStyle.TRANSPARENT);
+        root.setOnMousePressed(event -> {
+            x = event.getSceneX();
+            y = event.getSceneY();
+        });
+        root.setOnMouseDragged(event -> {
+            primaryStage.setX(event.getScreenX() - x);
+            primaryStage.setY(event.getScreenY() - y);
+        });
+        Navigator.show(primaryStage, root);
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
