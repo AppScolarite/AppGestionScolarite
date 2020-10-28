@@ -1,5 +1,6 @@
 package com.appscolarite.ui;
 
+import com.appscolarite.Session;
 import com.appscolarite.db.Gestionnaire_De_Connection;
 import com.appscolarite.model.*;
 import javafx.collections.FXCollections;
@@ -506,13 +507,13 @@ public class Controller implements Initializable {
         GererEffect(btnProfil_etd);
 
 //Si l'étudiant qui est connecté
-        if (Gestionnaire_De_Connection.etudiant_connecte != null) {
+        if (Session.est(Role.ETUDIANT)) {
             Pane_etd.toFront();
             date_insc_etd.setDisable(true);
             try {
                 Connection con = gestionnaire_de_connection.getConnection();
                 ResultSet rs = con.createStatement().executeQuery(
-                        String.format("select * from etudiant  where code_massar = '" + Gestionnaire_De_Connection.etudiant_connecte + "'")
+                        String.format("select * from etudiant  where code_massar = '" + Session.identifiant() + "'")
                 );
                 if (rs.next()) {
                     cne_etd.setText(rs.getString("code_massar"));
@@ -545,12 +546,12 @@ public class Controller implements Initializable {
             }
         }
         //Si l'enseignnat qui est connecté
-        if (Gestionnaire_De_Connection.prof_connecte != null) {
+        if (Session.est(Role.PROFESSEUR)) {
             try {
                 Pane_ensg.toFront();
                 date_ctr_esg.setDisable(true);
                 Connection con = gestionnaire_de_connection.getConnection();
-                String sql = "SELECT  * FROM PROFESSEUR where Code_Pro_Nationnal = '" + Gestionnaire_De_Connection.prof_connecte + "'";
+                String sql = "SELECT  * FROM PROFESSEUR where Code_Pro_Nationnal = '" + Session.identifiant() + "'";
                 ResultSet rs = con.createStatement().executeQuery(sql);
                 if (rs.next()) {
                     cin_esg.setText(rs.getString("Cin"));
@@ -566,7 +567,7 @@ public class Controller implements Initializable {
                     pw_txt_esg.setText(rs.getString("mot_de_passe"));
 
                     Connection cn = gestionnaire_de_connection.getConnection();
-                    String re = "  select Situation_Familliale from PROFESSEUR where Code_Pro_Nationnal = '" + Gestionnaire_De_Connection.prof_connecte + "'";
+                    String re = "  select Situation_Familliale from PROFESSEUR where Code_Pro_Nationnal = '" + Session.identifiant() + "'";
                     ResultSet result = cn.createStatement().executeQuery(re);
                     if (result.next())
                         combo_situation.setPromptText(result.getString("Situation_Familliale"));
@@ -574,7 +575,7 @@ public class Controller implements Initializable {
 
 
                     Connection conx = gestionnaire_de_connection.getConnection();
-                    String req = "select Type_Contrat from PROFESSEUR where Code_Pro_Nationnal = '" + Gestionnaire_De_Connection.prof_connecte + "'";
+                    String req = "select Type_Contrat from PROFESSEUR where Code_Pro_Nationnal = '" + Session.identifiant() + "'";
                     ResultSet resultSet = conx.createStatement().executeQuery(req);
                     if (resultSet.next())
                         combo_contrat.setPromptText(resultSet.getString("Type_Contrat"));
@@ -586,14 +587,14 @@ public class Controller implements Initializable {
             }
         }
         //Si le personnel qui est connecté
-        if (Gestionnaire_De_Connection.personnel_connecte != 0) {
+        if (Session.est(Role.ADMIN)) {
             Pane_pers.toFront();
             try {
                 Connection con = gestionnaire_de_connection.getConnection();
-                String sql = "SELECT  * FROM PERSONNEL WHERE id_personnel = " + Gestionnaire_De_Connection.personnel_connecte;
+                String sql = "SELECT  * FROM PERSONNEL WHERE id_personnel = " + Session.identifiant();
                 ResultSet rs = con.createStatement().executeQuery(sql);
                 if (rs.next()) {
-                    complet_esg1.setText(Gestionnaire_De_Connection.nom_connecte);
+                    complet_esg1.setText(Session.nomComplet());
                     date_naiss_admin.setValue(LocalDate.parse(rs.getString("date_naissance_personnel")));
                     email_pers.setText(rs.getString("email_personnel"));
                     tel_pers.setText(rs.getString("telephone_personnel"));
@@ -1075,6 +1076,7 @@ public class Controller implements Initializable {
 
     @FXML
     public void logOut_Click() {
+        Session.fermer();
         Navigator.open("Login", StageStyle.UNDECORATED);
         ((Stage) btnLogOut.getScene().getWindow()).close();
     }
@@ -1140,12 +1142,12 @@ public class Controller implements Initializable {
                     "join ENSEIGNEMENT on GROUPE.id_groupe = ENSEIGNEMENT.groupe#\n" +
                     "join MATIERE on ENSEIGNEMENT.matiere# = MATIERE.id_matiere\n" +
                     "join PROFESSEUR on PROFESSEUR.Code_Pro_Nationnal = ENSEIGNEMENT.professeur#\n" +
-                    "where ETUDIANT.code_massar = '" + Gestionnaire_De_Connection.etudiant_connecte + "'\n" +
+                    "where ETUDIANT.code_massar = '" + Session.identifiant() + "'\n" +
                     "and MATIERE.id_matiere = " + id_mat);
 
             ObservableList<String> data = FXCollections.observableArrayList();
             Statement statementNotes = connection.createStatement();
-            ResultSet resultSet = statementNotes.executeQuery(" select Valeur_Note from note where etudiant_ = '" + Gestionnaire_De_Connection.etudiant_connecte + "' and matiere# = " + id_mat);
+            ResultSet resultSet = statementNotes.executeQuery(" select Valeur_Note from note where etudiant_ = '" + Session.identifiant() + "' and matiere# = " + id_mat);
 
             if (dataReader.next()) {
                 String LBLMAtiere = dataReader.getString("libelleMatiere");
@@ -1216,7 +1218,7 @@ public class Controller implements Initializable {
                     "\t\t\t\tinner join NOTE n on n.matiere# = ma.id_matiere\n" +
                     "where n.Valeur_Note >= 10" +
                     "and n.etud" +
-                    "iant_ = '" + Gestionnaire_De_Connection.etudiant_connecte + "'");
+                    "iant_ = '" + Session.identifiant() + "'");
             dataReader.next();
             int notePositive = dataReader.getInt("notePositive");
 
@@ -1226,7 +1228,7 @@ public class Controller implements Initializable {
                     "\t\t\t\tinner join MATIERE ma on ma.id_matiere = en.matiere#\n" +
                     "\t\t\t\tinner join NOTE n on n.matiere# = ma.id_matiere\n" +
                     "where n.Valeur_Note < 10" +
-                    "and n.etudiant_ = '" + Gestionnaire_De_Connection.etudiant_connecte + "'");
+                    "and n.etudiant_ = '" + Session.identifiant() + "'");
             dataReader.next();
             int noteNegative = dataReader.getInt("noteNegative");
 
@@ -1259,7 +1261,7 @@ public class Controller implements Initializable {
 
             dataReader = sqlCommand.executeQuery("select ma.LBL_Matiere as matiere, sum(n.Valeur_Note) / count(*) as moyenne\n" +
                     "from NOTE n inner join MATIERE ma on n.matiere# = ma.id_matiere\n" +
-                    "where n.etudiant_ = '" + Gestionnaire_De_Connection.etudiant_connecte + "'" +
+                    "where n.etudiant_ = '" + Session.identifiant() + "'" +
                     "group by ma.LBL_Matiere");
             while (dataReader.next()) {
                 String matiere = dataReader.getString("matiere");
@@ -1670,10 +1672,10 @@ public class Controller implements Initializable {
     }
 
     private void Form_Load() {
-        userLBL.setText(Gestionnaire_De_Connection.nom_connecte);
+        userLBL.setText(Session.nomComplet());
         Gestionnaire_De_Connection gestionnaire_de_connection = new Gestionnaire_De_Connection();
         Connection connection = gestionnaire_de_connection.getConnection();
-        String NomComplet[] = Gestionnaire_De_Connection.nom_connecte.split(" ");
+        String NomComplet[] = Session.nomComplet().split(" ");
         String Nom = NomComplet[0];
         String Prenom = NomComplet[1];
         try {
@@ -1701,7 +1703,7 @@ public class Controller implements Initializable {
                                             "select grp.*\n" +
                                                     "from groupe grp inner join enseignement en on grp.id_groupe = en.groupe#\n" +
                                                     "where en.professeur# = '%s'",
-                                            Gestionnaire_De_Connection.prof_connecte
+                                            Session.identifiant()
                                     )
                     );
             ObservableList groupes = FXCollections.observableArrayList();
@@ -1779,7 +1781,7 @@ public class Controller implements Initializable {
         statistiquesPersonnel_Load();
         PanelGestionNotes_Load();
 
-        if (Gestionnaire_De_Connection.etudiant_connecte != null) {
+        if (Session.est(Role.ETUDIANT)) {
             VboxMenu.getChildren().remove(btnListes);
             VboxMenu.getChildren().remove(btnStatistiques);
             VboxMenu.getChildren().remove(btnGestion);
@@ -1789,7 +1791,7 @@ public class Controller implements Initializable {
             btnNotes.setVisible(true);
             imgUser.setImage(Navigator.image("graduation.png"));
 
-        } else if (Gestionnaire_De_Connection.prof_connecte != null) {
+        } else if (Session.est(Role.PROFESSEUR)) {
             VboxMenu.getChildren().remove(btnStatistiques);
             VboxMenu.getChildren().remove(btnGestion);
             VboxMenu.getChildren().remove(btnStatistiquesetudiant);
@@ -1856,7 +1858,7 @@ public class Controller implements Initializable {
                                             heureDebut_controle.getText(),
                                             heureFin_controle.getText(),
                                             statut,
-                                            "Par Mr/Mme " + Gestionnaire_De_Connection.nom_connecte + "\n" + txt_description.getText().replace("'", "''")
+                                            "Par Mr/Mme " + Session.nomComplet() + "\n" + txt_description.getText().replace("'", "''")
                                     )
                     );
             cb_groupesAlert.getSelectionModel().clearSelection();
@@ -1874,14 +1876,14 @@ public class Controller implements Initializable {
     }
 
     private void Accueil_Load() {
-        if (Gestionnaire_De_Connection.etudiant_connecte != null || Gestionnaire_De_Connection.prof_connecte != null) {
+        if (Session.est(Role.ETUDIANT) || Session.est(Role.PROFESSEUR)) {
             btn_AjoutNews.setVisible(false);
             btn_refresh.setVisible(false);
         }
         vbox_messagerie.getChildren().clear();
         vbox_messagerie.setSpacing(30);
         Connection connection = gestionnaire_de_connection.getConnection();
-        if (Gestionnaire_De_Connection.etudiant_connecte != null) {
+        if (Session.est(Role.ETUDIANT)) {
             try {
                 Statement sqlCommand = connection.createStatement();
                 ResultSet dataReader = sqlCommand.executeQuery
@@ -1896,7 +1898,7 @@ public class Controller implements Initializable {
                                                         "                    from groupe grpp inner join etudiant etd on etd.groupe# = grpp.id_groupe\n" +
                                                         "                    where etd.code_massar = '%s'\n" +
                                                         "                     )",
-                                                Gestionnaire_De_Connection.etudiant_connecte
+                                                Session.identifiant()
                                         )
                         );
 
@@ -2035,7 +2037,7 @@ public class Controller implements Initializable {
 
     @FXML
     public void Modifier_Enseignant(ActionEvent event) throws SQLException {
-        if (Gestionnaire_De_Connection.prof_connecte != null) {
+        if (Session.est(Role.PROFESSEUR)) {
 
             Connection cnx = gestionnaire_de_connection.getConnection();
             Statement stm = cnx.createStatement();
@@ -2063,7 +2065,7 @@ public class Controller implements Initializable {
             alert.showAndWait();
 
             // actualiser
-            String sql = "SELECT  * FROM PROFESSEUR where Code_Pro_Nationnal = '" + Gestionnaire_De_Connection.prof_connecte + "'";
+            String sql = "SELECT  * FROM PROFESSEUR where Code_Pro_Nationnal = '" + Session.identifiant() + "'";
             ResultSet rs = cnx.createStatement().executeQuery(sql);
             if (rs.next()) {
                 cin_esg.setText(rs.getString("Cin"));
@@ -2082,7 +2084,7 @@ public class Controller implements Initializable {
 
     @FXML
     void Modifier_Etudiant(ActionEvent event) throws Exception {
-        if (Gestionnaire_De_Connection.etudiant_connecte != null) {
+        if (Session.est(Role.ETUDIANT)) {
             Connection cnx = gestionnaire_de_connection.getConnection();
             Statement stm = cnx.createStatement();
 
@@ -2105,7 +2107,7 @@ public class Controller implements Initializable {
             alert.showAndWait();
 
             // actualiser
-            String sql = "SELECT  * FROM Etudiant where code_massar = '" + Gestionnaire_De_Connection.prof_connecte + "'";
+            String sql = "SELECT  * FROM Etudiant where code_massar = '" + Session.identifiant() + "'";
             ResultSet rs = cnx.createStatement().executeQuery(sql);
             if (rs.next()) {
                 cne_etd.setText(rs.getString("code_massar"));
@@ -2124,8 +2126,8 @@ public class Controller implements Initializable {
 
     @FXML
     void Modifier_Personnel(ActionEvent event) throws Exception {
-        if (Gestionnaire_De_Connection.personnel_connecte != 0) {
-            int id = Gestionnaire_De_Connection.personnel_connecte;
+        if (Session.est(Role.ADMIN)) {
+            int id = Integer.parseInt(Session.identifiant());
             Connection cnx = gestionnaire_de_connection.getConnection();
             Statement stm = cnx.createStatement();
 
@@ -2148,7 +2150,7 @@ public class Controller implements Initializable {
             alert.showAndWait();
 
             //actualiser
-            String sql = "SELECT  * FROM PERSONNEL  where id_personnel= '" + Gestionnaire_De_Connection.personnel_connecte + "'";
+            String sql = "SELECT  * FROM PERSONNEL  where id_personnel= '" + Session.identifiant() + "'";
             ResultSet rs = cnx.createStatement().executeQuery(sql);
             if (rs.next()) {
 
@@ -2212,7 +2214,7 @@ public class Controller implements Initializable {
                                                     "where grp.id_groupe = %d" +
                                                     "\t  and en.professeur# = '%s'",
                                             id_grp,
-                                            gestionnaire_de_connection.prof_connecte
+                                            Session.identifiant()
                                     )
                     );
 
@@ -2232,7 +2234,7 @@ public class Controller implements Initializable {
                                                         "from professeur prof inner join ENSEIGNEMENT en on prof.Code_Pro_Nationnal = en.professeur#\n" +
                                                         "where prof.Code_Pro_Nationnal = '%s')",
                                                 code_massar,
-                                                gestionnaire_de_connection.prof_connecte
+                                                Session.identifiant()
                                         )
                         );
                 if (dataReader2.next()) {

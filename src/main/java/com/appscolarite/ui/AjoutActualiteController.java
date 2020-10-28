@@ -1,5 +1,6 @@
 package com.appscolarite.ui;
 
+import com.appscolarite.Session;
 import com.appscolarite.db.Gestionnaire_De_Connection;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -49,7 +50,7 @@ public class AjoutActualiteController {
                                                     "values('%s','%s',%d)",
                                             txt_Sujet.getText(),
                                             txt_Description.getText(),
-                                            Gestionnaire_De_Connection.personnel_connecte
+                                            Integer.parseInt(Session.identifiant())
                                     )
                     );
             btnClose_Click(e);

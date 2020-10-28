@@ -1,6 +1,9 @@
 package com.appscolarite.ui;
 
+import com.appscolarite.Session;
 import com.appscolarite.db.Gestionnaire_De_Connection;
+import com.appscolarite.model.Role;
+import com.appscolarite.model.Utilisateur;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -40,10 +43,7 @@ public class LoginController implements Initializable {
 
     @FXML
     public void signIn_CLick() throws Exception {
-        Gestionnaire_De_Connection.etudiant_connecte = null;
-        Gestionnaire_De_Connection.nom_connecte = null;
-        Gestionnaire_De_Connection.personnel_connecte = 0;
-        Gestionnaire_De_Connection.prof_connecte = null;
+        Session.fermer();
 
         Gestionnaire_De_Connection connectionClass = new Gestionnaire_De_Connection();
         Connection connection = connectionClass.getConnection();
@@ -60,8 +60,7 @@ public class LoginController implements Initializable {
         if (!Reader.next()) {
             wrongLbl.setVisible(true);
         } else {
-            Gestionnaire_De_Connection.etudiant_connecte = Reader.getString("code_massar");
-            Gestionnaire_De_Connection.nom_connecte = Reader.getString("nomEtudiant");
+            Session.ouvrir(new Utilisateur(Role.ETUDIANT, Reader.getString("code_massar"), Reader.getString("nomEtudiant")));
             ouvrirAccueil();
         }
 
@@ -74,10 +73,7 @@ public class LoginController implements Initializable {
         if (!resultSetP.next()) {
             wrongLbl.setVisible(true);
         } else {
-            Gestionnaire_De_Connection.prof_connecte = null;
-            Gestionnaire_De_Connection.etudiant_connecte = null;
-            Gestionnaire_De_Connection.personnel_connecte = Integer.valueOf(resultSetP.getString("id_personnel"));
-            Gestionnaire_De_Connection.nom_connecte = resultSetP.getString("NomPersonnel");
+            Session.ouvrir(new Utilisateur(Role.ADMIN, resultSetP.getString("id_personnel"), resultSetP.getString("NomPersonnel")));
             ouvrirAccueil();
         }
 
@@ -91,10 +87,7 @@ public class LoginController implements Initializable {
         if (!resultSetPr.next()) {
             wrongLbl.setVisible(true);
         } else {
-            Gestionnaire_De_Connection.etudiant_connecte = null;
-            Gestionnaire_De_Connection.personnel_connecte = 0;
-            Gestionnaire_De_Connection.prof_connecte = resultSetPr.getString("Code_Pro_Nationnal");
-            Gestionnaire_De_Connection.nom_connecte = resultSetPr.getString("NomProf");
+            Session.ouvrir(new Utilisateur(Role.PROFESSEUR, resultSetPr.getString("Code_Pro_Nationnal"), resultSetPr.getString("NomProf")));
             ouvrirAccueil();
         }
     }
