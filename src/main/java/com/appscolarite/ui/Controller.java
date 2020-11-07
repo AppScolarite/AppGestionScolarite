@@ -1,7 +1,7 @@
 package com.appscolarite.ui;
 
 import com.appscolarite.Session;
-import com.appscolarite.db.Gestionnaire_De_Connection;
+import com.appscolarite.db.Database;
 import com.appscolarite.model.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -379,7 +379,6 @@ public class Controller implements Initializable {
     @FXML
     private Button modifier_esg;
     //******************** util ******************
-    private Gestionnaire_De_Connection gestionnaire_de_connection = new Gestionnaire_De_Connection();
 
     //************************
     //***************** Gestion des notes *********
@@ -511,7 +510,7 @@ public class Controller implements Initializable {
             Pane_etd.toFront();
             date_insc_etd.setDisable(true);
             try {
-                Connection con = gestionnaire_de_connection.getConnection();
+                Connection con = Database.connect();
                 ResultSet rs = con.createStatement().executeQuery(
                         String.format("select * from etudiant  where code_massar = '" + Session.identifiant() + "'")
                 );
@@ -550,7 +549,7 @@ public class Controller implements Initializable {
             try {
                 Pane_ensg.toFront();
                 date_ctr_esg.setDisable(true);
-                Connection con = gestionnaire_de_connection.getConnection();
+                Connection con = Database.connect();
                 String sql = "SELECT  * FROM PROFESSEUR where Code_Pro_Nationnal = '" + Session.identifiant() + "'";
                 ResultSet rs = con.createStatement().executeQuery(sql);
                 if (rs.next()) {
@@ -566,7 +565,7 @@ public class Controller implements Initializable {
                     user_txt_esg.setText(rs.getString("username"));
                     pw_txt_esg.setText(rs.getString("mot_de_passe"));
 
-                    Connection cn = gestionnaire_de_connection.getConnection();
+                    Connection cn = Database.connect();
                     String re = "  select Situation_Familliale from PROFESSEUR where Code_Pro_Nationnal = '" + Session.identifiant() + "'";
                     ResultSet result = cn.createStatement().executeQuery(re);
                     if (result.next())
@@ -574,7 +573,7 @@ public class Controller implements Initializable {
                     combo_situation.setItems(St_list);
 
 
-                    Connection conx = gestionnaire_de_connection.getConnection();
+                    Connection conx = Database.connect();
                     String req = "select Type_Contrat from PROFESSEUR where Code_Pro_Nationnal = '" + Session.identifiant() + "'";
                     ResultSet resultSet = conx.createStatement().executeQuery(req);
                     if (resultSet.next())
@@ -590,7 +589,7 @@ public class Controller implements Initializable {
         if (Session.est(Role.ADMIN)) {
             Pane_pers.toFront();
             try {
-                Connection con = gestionnaire_de_connection.getConnection();
+                Connection con = Database.connect();
                 String sql = "SELECT  * FROM PERSONNEL WHERE id_personnel = " + Session.identifiant();
                 ResultSet rs = con.createStatement().executeQuery(sql);
                 if (rs.next()) {
@@ -630,7 +629,7 @@ public class Controller implements Initializable {
         Optional<ButtonType> reponse = alert.showAndWait();
         if (reponse.get().equals(ButtonType.OK)) {
             try {
-                Connection connection = gestionnaire_de_connection.getConnection();
+                Connection connection = Database.connect();
                 Statement sqlCommand = connection.createStatement();
                 sqlCommand.execute
                         (
@@ -725,7 +724,7 @@ public class Controller implements Initializable {
 
     public void BindComboGroupe() {
         try {
-            Connection connection = gestionnaire_de_connection.getConnection();
+            Connection connection = Database.connect();
             Statement stmMatiere = connection.createStatement();
             ResultSet rss = stmMatiere.executeQuery("select * from GROUPE");
             ObservableList mat = FXCollections.observableArrayList();
@@ -743,7 +742,7 @@ public class Controller implements Initializable {
 
     public void BindComboMatiere() {
         try {
-            Connection connection = gestionnaire_de_connection.getConnection();
+            Connection connection = Database.connect();
             Statement stmMatiere = connection.createStatement();
             ResultSet rss = stmMatiere.executeQuery("select * from matiere where id_matiere not in (select matiere# from ENSEIGNEMENT)");
             ObservableList mat = FXCollections.observableArrayList();
@@ -758,8 +757,7 @@ public class Controller implements Initializable {
     }
 
     ObservableList<GestionProfViewModel> Professeurs() throws SQLException {
-        Gestionnaire_De_Connection gestionnaire_de_connection = new Gestionnaire_De_Connection();
-        Connection connection = gestionnaire_de_connection.getConnection();
+        Connection connection = Database.connect();
         ObservableList<GestionProfViewModel> professeurs = FXCollections.observableArrayList();
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery("  select professeur.Code_Pro_Nationnal as codeProf,professeur.Cin as cin," +
@@ -818,9 +816,8 @@ public class Controller implements Initializable {
 
     //********************************************************************************************************************************//
     @FXML
-    public void ajouterProf_click() {
-        Gestionnaire_De_Connection gestionnaire_de_connection = new Gestionnaire_De_Connection();
-        Connection connection = gestionnaire_de_connection.getConnection();
+    public void ajouterProf_click() throws SQLException {
+        Connection connection = Database.connect();
         if (Btn_Ajouter.getText().equals("Nouveau Professeur")) {
             try {
                 String Nomcomplet[] = txtNomProf.getText().split(" ");
@@ -986,9 +983,8 @@ public class Controller implements Initializable {
     @FXML
     public void chercherProf_click() {
         Btn_Ajouter.setText("Modifier");
-        Gestionnaire_De_Connection getGestionnaire_de_connection = new Gestionnaire_De_Connection();
-        Connection connection = getGestionnaire_de_connection.getConnection();
         try {
+            Connection connection = Database.connect();
             Statement statement = connection.createStatement();
             ResultSet resultSet = statement.executeQuery("  select * from professeur  where Code_Pro_Nationnal ='" + txtSearch.getText() + "'");
             if (resultSet.next()) {
@@ -1104,7 +1100,7 @@ public class Controller implements Initializable {
     @FXML
     public void btnNotes_click() {
         try {
-            Connection connection = gestionnaire_de_connection.getConnection();
+            Connection connection = Database.connect();
             Statement stmMatiere = connection.createStatement();
             ResultSet rss = stmMatiere.executeQuery("select * from matiere");
             ObservableList mat = FXCollections.observableArrayList();
@@ -1133,8 +1129,8 @@ public class Controller implements Initializable {
     @FXML
     public void selectedItem(ActionEvent event) {
         int id_mat = CB_Matiere.getSelectionModel().getSelectedIndex() + 1;
-        Connection connection = gestionnaire_de_connection.getConnection();
         try {
+            Connection connection = Database.connect();
             Statement sqlCommand = connection.createStatement();
             ResultSet dataReader = sqlCommand.executeQuery("select MATIERE.LBL_Matiere as libelleMatiere, MATIERE.Coeff as Coeff," +
                     " concat(PROFESSEUR.Nom, ' ' ,PROFESSEUR.Prenom ) as Nom_Professeur\n" +
@@ -1205,9 +1201,9 @@ public class Controller implements Initializable {
     }
 
     private void statistiqueEtudiant_Load() {
-        Connection connection = gestionnaire_de_connection.getConnection();
         ResultSet dataReader;
         try {
+            Connection connection = Database.connect();
             Statement sqlCommand = connection.createStatement();
             /// **************** Remplissage pieChartEtudiant ******************************************************
 
@@ -1326,7 +1322,7 @@ public class Controller implements Initializable {
             int nbrFemme, nbrHomme;
             nbrFemme = nbrHomme = 0;
 
-            Connection sqlConnection = gestionnaire_de_connection.getConnection();
+            Connection sqlConnection = Database.connect();
             Statement sqlCommand = sqlConnection.createStatement();
             ResultSet dataReader = sqlCommand.executeQuery("select count(*) as nbrHomme\n" +
                     "from etudiant \n" +
@@ -1367,7 +1363,7 @@ public class Controller implements Initializable {
             int etudiautSup, etudiautInf;
             etudiautSup = etudiautInf = 0;
 
-            Connection sqlConnection = gestionnaire_de_connection.getConnection();
+            Connection sqlConnection = Database.connect();
             Statement sqlCommand = sqlConnection.createStatement();
             ResultSet dataReader = sqlCommand.executeQuery("select distinct count(etudiant_) as etudiantNote from note");
             if (dataReader.next())
@@ -1397,7 +1393,7 @@ public class Controller implements Initializable {
             int noteSup, noteInf;
             noteSup = noteInf = 0;
 
-            Connection sqlConnection = gestionnaire_de_connection.getConnection();
+            Connection sqlConnection = Database.connect();
             Statement sqlCommand = sqlConnection.createStatement();
             ResultSet dataReader = sqlCommand.executeQuery("SELECT count(*) as noteSup From note " +
                     "where Valeur_Note >= 10");
@@ -1436,7 +1432,7 @@ public class Controller implements Initializable {
 
     private void statistiquebarChart() {
         try {
-            Connection sqlConnection = gestionnaire_de_connection.getConnection();
+            Connection sqlConnection = Database.connect();
             Statement sqlCommand = sqlConnection.createStatement();
             ResultSet dataReader = sqlCommand.executeQuery("select grp.libelle_grp as Groupe , count(etd.code_massar) as nbrEffectif\n" +
                     "from etudiant etd inner join groupe grp on etd.groupe# = grp.id_groupe\n" +
@@ -1474,8 +1470,8 @@ public class Controller implements Initializable {
         statistiquebarChart();
         statistiqueMoyenne();
         statistiqueNoteMoyenne();
-        Connection connection = gestionnaire_de_connection.getConnection();
         try {
+            Connection connection = Database.connect();
             //nbre total etudiant
             Statement nbreStm = connection.createStatement();
             ResultSet nbreResult = nbreStm.executeQuery("select count(*) as totalEtu from etudiant");
@@ -1570,7 +1566,7 @@ public class Controller implements Initializable {
         Optional<ButtonType> reponse = alert.showAndWait();
         if (reponse.get().equals(ButtonType.OK)) {
             try {
-                Connection connection = gestionnaire_de_connection.getConnection();
+                Connection connection = Database.connect();
                 Statement sqlCommand = connection.createStatement();
                 sqlCommand.execute
                         (
@@ -1591,7 +1587,7 @@ public class Controller implements Initializable {
 
     private void PanelGestionEtudiant_Load() {
         try {
-            Connection connection = gestionnaire_de_connection.getConnection();
+            Connection connection = Database.connect();
             Statement stmGrp = connection.createStatement();
             ResultSet reader = stmGrp.executeQuery("select * from GROUPE");
             ObservableList groupes = FXCollections.observableArrayList();
@@ -1654,7 +1650,7 @@ public class Controller implements Initializable {
             valeur = data.equals("oui");
         }
         try {
-            Connection connection = gestionnaire_de_connection.getConnection();
+            Connection connection = Database.connect();
             Statement sqlCommand = connection.createStatement();
             sqlCommand.executeUpdate
                     (
@@ -1673,28 +1669,11 @@ public class Controller implements Initializable {
 
     private void Form_Load() {
         userLBL.setText(Session.nomComplet());
-        Gestionnaire_De_Connection gestionnaire_de_connection = new Gestionnaire_De_Connection();
-        Connection connection = gestionnaire_de_connection.getConnection();
-        String NomComplet[] = Session.nomComplet().split(" ");
-        String Nom = NomComplet[0];
-        String Prenom = NomComplet[1];
-        try {
-            Statement statement = connection.createStatement();
-            ResultSet resultSet = statement.executeQuery("SELECT * from Personnel WHERE nom_personnel = '" + Nom + "' and prenom_personnel = '" + Prenom + "'");
-//            if (resultSet.next()) {
-//                imgUser.setVisible(true);
-//            } else {
-//                imgUser.setVisible(true);
-//
-//            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
     }
 
     private void PanelGestionNotes_Load() {
         try {
-            Connection connection = gestionnaire_de_connection.getConnection();
+            Connection connection = Database.connect();
             Statement sqlCommand = connection.createStatement();
             ResultSet dataReader = sqlCommand.executeQuery
                     (
@@ -1837,8 +1816,8 @@ public class Controller implements Initializable {
     private void exam_soumis(ActionEvent e) {
 
         String statut = radio_modif.isSelected() ? radio_modif.getText() : radio_fix.getText();
-        Connection connection = gestionnaire_de_connection.getConnection();
         try {
+            Connection connection = Database.connect();
             Statement sqlCommand = connection.createStatement();
             sqlCommand.execute
                     (
@@ -1882,10 +1861,9 @@ public class Controller implements Initializable {
         }
         vbox_messagerie.getChildren().clear();
         vbox_messagerie.setSpacing(30);
-        Connection connection = gestionnaire_de_connection.getConnection();
         if (Session.est(Role.ETUDIANT)) {
             try {
-                Statement sqlCommand = connection.createStatement();
+                Statement sqlCommand = Database.connect().createStatement();
                 ResultSet dataReader = sqlCommand.executeQuery
                         (
                                 String.format
@@ -1944,7 +1922,7 @@ public class Controller implements Initializable {
             }
         }
         try {
-            Statement sqlCommand = connection.createStatement();
+            Statement sqlCommand = Database.connect().createStatement();
             ResultSet dataReader = sqlCommand.executeQuery
                     (
                             "select act.sujet, act.description_actualite, CONCAT(per.nom_personnel, ' ', per.prenom_personnel ) as nomComplet\n" +
@@ -1999,8 +1977,8 @@ public class Controller implements Initializable {
         tableView_GestionEtudiant.getItems().clear();
         int id_grp = CB_grp_gestionEtudiant.getSelectionModel().getSelectedIndex() + 1;
 
-        Connection connection = gestionnaire_de_connection.getConnection();
         try {
+            Connection connection = Database.connect();
             Statement sqlCommand = connection.createStatement();
             ResultSet dataReader = sqlCommand.executeQuery("select et.code_massar, et.prenom, et.nom, et.date_inscription, et.email, et.telephone, et.a_deja_redouble, et.sexe, et.adresse\n" +
                     "from etudiant et inner join groupe grp on et.groupe# = grp.id_groupe\n" +
@@ -2039,7 +2017,7 @@ public class Controller implements Initializable {
     public void Modifier_Enseignant(ActionEvent event) throws SQLException {
         if (Session.est(Role.PROFESSEUR)) {
 
-            Connection cnx = gestionnaire_de_connection.getConnection();
+            Connection cnx = Database.connect();
             Statement stm = cnx.createStatement();
 
 
@@ -2085,7 +2063,7 @@ public class Controller implements Initializable {
     @FXML
     void Modifier_Etudiant(ActionEvent event) throws Exception {
         if (Session.est(Role.ETUDIANT)) {
-            Connection cnx = gestionnaire_de_connection.getConnection();
+            Connection cnx = Database.connect();
             Statement stm = cnx.createStatement();
 
             PreparedStatement preparedStatement = cnx.prepareStatement("UPDATE Etudiant SET  date_naissance = ?, date_inscription = ? ," +
@@ -2128,7 +2106,7 @@ public class Controller implements Initializable {
     void Modifier_Personnel(ActionEvent event) throws Exception {
         if (Session.est(Role.ADMIN)) {
             int id = Integer.parseInt(Session.identifiant());
-            Connection cnx = gestionnaire_de_connection.getConnection();
+            Connection cnx = Database.connect();
             Statement stm = cnx.createStatement();
 
             PreparedStatement preparedStatement = cnx.prepareStatement("UPDATE PERSONNEL SET  date_naissance_personnel = ?, email_personnel= ? ," +
@@ -2180,7 +2158,7 @@ public class Controller implements Initializable {
 
     private void alertPanel_Load() {
         try {
-            Connection connection = gestionnaire_de_connection.getConnection();
+            Connection connection = Database.connect();
             Statement stmGrp = connection.createStatement();
             ResultSet reader = stmGrp.executeQuery("select * from GROUPE");
             ObservableList groupes = FXCollections.observableArrayList();
@@ -2201,8 +2179,8 @@ public class Controller implements Initializable {
         tableView_GestionNotes.getItems().clear();
         int id_grp = CB_grp_gestionNotes.getSelectionModel().getSelectedIndex() + 1;
 
-        Connection connection = gestionnaire_de_connection.getConnection();
         try {
+            Connection connection = Database.connect();
             Statement sqlCommand1 = connection.createStatement();
             ResultSet dataReader1 = sqlCommand1.executeQuery
                     (
