@@ -1,19 +1,16 @@
 package com.appscolarite.ui;
 
-import com.appscolarite.db.Gestionnaire_De_Connection;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import com.appscolarite.model.Etudiant;
+import com.appscolarite.model.Groupe;
+import com.appscolarite.repository.EtudiantRepository;
+import com.appscolarite.repository.GroupeRepository;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 import java.net.URL;
-import java.sql.*;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
+import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class InscrireController implements Initializable {
@@ -23,14 +20,13 @@ public class InscrireController implements Initializable {
     @FXML
     private Button btnSignup;
     @FXML
-    private ComboBox CBGroupe;
+    private ComboBox<Groupe> CBGroupe;
     @FXML
     private CheckBox doublanCB;
     @FXML
     private RadioButton HommeRadio;
     @FXML
     private RadioButton FemmeRadio;
-    //Inscrire form
     @FXML
     private TextField txtMassar;
     @FXML
@@ -48,95 +44,41 @@ public class InscrireController implements Initializable {
     @FXML
     private PasswordField txtPassword12;
 
+    private final EtudiantRepository etudiants = new EtudiantRepository();
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-
-        Gestionnaire_De_Connection gdc = new Gestionnaire_De_Connection();
-        Connection connection = gdc.getConnection();
-        ObservableList<String> data = FXCollections.observableArrayList();
-        ObservableList<Integer> dataVal = FXCollections.observableArrayList();
         try {
-            Statement statement = connection.createStatement();
-            ResultSet rs = statement.executeQuery("SELECT * FROM groupe");
-            while (rs.next()) {
-                rs.getRow();
-                String groups = rs.getString("libelle_grp");
-                Integer valuGroups = rs.getInt("id_groupe");
-                data.add(groups);
-                dataVal.add(valuGroups);
-
-            }
+            CBGroupe.getItems().setAll(new GroupeRepository().lister());
         } catch (SQLException e) {
-            e.getErrorCode();
+            e.printStackTrace();
         }
-//                CBGroupe.setValue(dataVal);
-        CBGroupe.setItems(data);
-//        CBGroupe.setPromptText("Groupes");
-
     }
 
     @FXML
-    public void sinscrire_Click() throws Exception {
-        Gestionnaire_De_Connection deConnection = new Gestionnaire_De_Connection();
-        Connection connection = deConnection.getConnection();
+    public void sinscrire_Click() throws SQLException {
+        String[] nomComplet = txtNomComplet.getText().trim().split(" ", 2);
 
+        Etudiant etudiant = new Etudiant();
+        etudiant.setCodeMassar(txtMassar.getText());
+        etudiant.setNom(nomComplet[0]);
+        etudiant.setPrenom(nomComplet.length > 1 ? nomComplet[1] : "");
+        etudiant.setDateNaissance(DateNaissance.getValue());
+        etudiant.setEmail(txtMail.getText());
+        etudiant.setTelephone(txtTelephone.getText());
+        etudiant.setRedoublant(doublanCB.isSelected());
+        etudiant.setSexe(HommeRadio.isSelected() ? "Homme" : FemmeRadio.isSelected() ? "Femme" : null);
+        etudiant.setAdresse(txtAdresse.getText());
+        etudiant.setGroupeId(CBGroupe.getValue().getId());
+        etudiant.setUsername(txtUsername.getText());
+        etudiant.setMotDePasse(txtPassword12.getText());
+        etudiants.inscrire(etudiant);
 
-        try {
-
-
-            String nomComplet[] = txtNomComplet.getText().split(" ");
-            String nom = nomComplet[0];
-            String prenom = nomComplet[1];
-            DateFormat dateFormat = new SimpleDateFormat("dd/mm/yyyy");
-            Calendar calendar = Calendar.getInstance();
-            java.util.Date currentDate = calendar.getTime();
-            java.sql.Date date = new java.sql.Date(currentDate.getTime());
-            //        Date date = new Date(currentDate.getTime());
-            PreparedStatement preparedStatement = connection.prepareStatement("insert into ETUDIANT(code_massar,nom, prenom, date_naissance,date_inscription,email,telephone,a_deja_redouble, " +
-                    "sexe, adresse,groupe#, username, mot_de_passe)values(?,?,?,?,?,?,?,?,?,?,?,?,?)");
-//            ajouter dessus champs groupe hakka bla groupe raha khdama mais fach nzidou makatkhdemch !!
-
-
-            preparedStatement.setString(1, txtMassar.getText().toString());
-            preparedStatement.setString(2, nom);
-            preparedStatement.setString(3, prenom);
-            preparedStatement.setDate(4, java.sql.Date.valueOf(DateNaissance.getValue()));
-            preparedStatement.setDate(5, date);
-            preparedStatement.setString(6, txtMail.getText().toString());
-            preparedStatement.setString(7, txtTelephone.getText().toString());
-            preparedStatement.setString(10, txtAdresse.getText().toString());
-            if (doublanCB.isSelected()) {
-                doublanCB.setText("1");
-                preparedStatement.setInt(8, Integer.valueOf(doublanCB.getText()));
-                doublanCB.setText("doublant");
-            } else {
-                doublanCB.setText("0");
-                preparedStatement.setInt(8, Integer.valueOf(doublanCB.getText()));
-                doublanCB.setText("doublant");
-            }
-            if (HommeRadio.isSelected()) {
-                preparedStatement.setString(9, HommeRadio.getText());
-            }
-            if (FemmeRadio.isSelected()) {
-                preparedStatement.setString(9, FemmeRadio.getText());
-            }
-            preparedStatement.setInt(11, CBGroupe.getSelectionModel().getSelectedIndex() + 1);
-            preparedStatement.setString(12, txtUsername.getText());
-            preparedStatement.setString(13, txtPassword12.getText());
-            preparedStatement.executeUpdate();
-
-
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Inscription");
-            alert.setContentText("Votre inscription a été bien effectué");
-            alert.showAndWait();
-            ((Stage) btnSignin.getScene().getWindow()).close();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } catch (NumberFormatException e) {
-            e.printStackTrace();
-        }
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Inscription");
+        alert.setContentText("Votre inscription a été bien effectué");
+        alert.showAndWait();
+        ((Stage) btnSignin.getScene().getWindow()).close();
     }
 
     @FXML
