@@ -1790,25 +1790,6 @@ public class Controller implements Initializable {
         }
         btnAccueil_click();
 
-        //todo : ne pas supprimer ce code hhhh
-        //connection avec BD (MSSQL JDBC)
-//        Gestionnaire_De_Connection connectionClass = new Gestionnaire_De_Connection();
-//        Connection connection = connectionClass.getConnection();
-//        try {
-//            Statement sqlCommand = connection.createStatement();
-//            ResultSet dataReader = sqlCommand.executeQuery("select * from branche");
-//
-//            if (dataReader.next()) { // ze3ma if (exist())
-//                System.out.println("cool");
-//                String test = dataReader.getString("libelle_branche");
-//                System.out.println(test);
-//            } else {
-//                System.out.println("not cool");
-//            }
-//        } catch (SQLException e) {
-//            e.printStackTrace();
-//        }
-
     }
 
 

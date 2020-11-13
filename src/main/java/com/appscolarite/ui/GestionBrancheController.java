@@ -1,6 +1,6 @@
 package com.appscolarite.ui;
 
-import com.appscolarite.db.Gestionnaire_De_Connection;
+import com.appscolarite.db.Database;
 import com.appscolarite.model.GestionBrancheViewModel;
 import com.appscolarite.model.GestionProfViewModel;
 import javafx.collections.FXCollections;
@@ -25,7 +25,6 @@ import java.util.ResourceBundle;
 
 public class GestionBrancheController implements Initializable {
 
-    private Gestionnaire_De_Connection gestionnaire_de_connection = new Gestionnaire_De_Connection();
 
     Stage stage;
     @FXML
@@ -65,7 +64,7 @@ public class GestionBrancheController implements Initializable {
     }
 
     ObservableList<GestionBrancheViewModel> Branches() throws SQLException {
-        Connection connection = gestionnaire_de_connection.getConnection();
+        Connection connection = Database.connect();
         ObservableList<GestionBrancheViewModel> branches = FXCollections.observableArrayList();
 
         Statement statement = connection.createStatement();
@@ -101,7 +100,7 @@ public class GestionBrancheController implements Initializable {
         Optional<ButtonType> reponse = alert.showAndWait();
         if (reponse.get().equals(ButtonType.OK)) {
             try {
-                Connection connection = gestionnaire_de_connection.getConnection();
+                Connection connection = Database.connect();
                 Statement sqlCommand = connection.createStatement();
                 sqlCommand.execute
                         (
@@ -122,8 +121,8 @@ public class GestionBrancheController implements Initializable {
 
     @FXML
     public void btnAjouter_clicked(ActionEvent e) {
-        Connection connection = gestionnaire_de_connection.getConnection();
         try {
+            Connection connection = Database.connect();
             Statement sqlCommand = connection.createStatement();
             sqlCommand.execute(
                     String.format

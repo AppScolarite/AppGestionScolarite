@@ -1,6 +1,6 @@
 package com.appscolarite.ui;
 
-import com.appscolarite.db.Gestionnaire_De_Connection;
+import com.appscolarite.db.Database;
 import com.appscolarite.model.GestionBrancheViewModel;
 import com.appscolarite.model.GestionMatiereViewModel;
 import javafx.collections.FXCollections;
@@ -27,7 +27,6 @@ import java.util.ResourceBundle;
 public class GestionMatiereController implements Initializable {
 
     private Stage stage;
-    Gestionnaire_De_Connection gestionnaire_de_connection = new Gestionnaire_De_Connection();
     @FXML
     private TableView<GestionMatiereViewModel> matiereTableView;
 
@@ -60,7 +59,7 @@ public class GestionMatiereController implements Initializable {
     }
 
     ObservableList<GestionMatiereViewModel> Matieres() throws SQLException {
-        Connection connection = gestionnaire_de_connection.getConnection();
+        Connection connection = Database.connect();
         ObservableList<GestionMatiereViewModel> matieres = FXCollections.observableArrayList();
 
         Statement statement = connection.createStatement();
@@ -96,7 +95,7 @@ public class GestionMatiereController implements Initializable {
         Optional<ButtonType> reponse = alert.showAndWait();
         if (reponse.get().equals(ButtonType.OK)) {
             try {
-                Connection connection = gestionnaire_de_connection.getConnection();
+                Connection connection = Database.connect();
                 Statement sqlCommand = connection.createStatement();
                 sqlCommand.execute
                         (
@@ -118,8 +117,8 @@ public class GestionMatiereController implements Initializable {
 
     @FXML
     public void ajoutmatiere_clicked(ActionEvent actionEvent) {
-        Connection connection = gestionnaire_de_connection.getConnection();
         try {
+            Connection connection = Database.connect();
             Statement sqlCommand = connection.createStatement();
             sqlCommand.execute(
                     String.format

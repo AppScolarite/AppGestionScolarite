@@ -1,7 +1,7 @@
 package com.appscolarite.ui;
 
 import com.appscolarite.Session;
-import com.appscolarite.db.Gestionnaire_De_Connection;
+import com.appscolarite.db.Database;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -38,9 +38,8 @@ public class AjoutActualiteController {
 
     @FXML
     private void btn_send_click(ActionEvent e) {
-        Gestionnaire_De_Connection connectionClass = new Gestionnaire_De_Connection();
-        Connection connection = connectionClass.getConnection();
         try {
+            Connection connection = Database.connect();
             Statement sqlCommand = connection.createStatement();
             sqlCommand.execute
                     (

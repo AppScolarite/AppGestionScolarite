@@ -1,6 +1,6 @@
 package com.appscolarite.ui;
 
-import com.appscolarite.db.Gestionnaire_De_Connection;
+import com.appscolarite.db.Database;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -78,7 +78,6 @@ public class GestionGroupeController implements Initializable {
     @FXML
     private Button btn_ajt;
 
-    private Gestionnaire_De_Connection dbConnection = new Gestionnaire_De_Connection();
 
     @FXML
     private void btnClose_Click(ActionEvent e) {
@@ -142,7 +141,7 @@ public class GestionGroupeController implements Initializable {
     public void Br_Selected(ActionEvent event) throws SQLException {
 
         String lib_brc = cb_brc.getSelectionModel().getSelectedItem().toString();
-        Connection cnx = dbConnection.getConnection();
+        Connection cnx = Database.connect();
         Statement stm = cnx.createStatement();
         ResultSet rs = stm.executeQuery(
                 String.format(
@@ -167,7 +166,7 @@ public class GestionGroupeController implements Initializable {
     void actualiser(MouseEvent event) {
 
         try {
-            Connection con = (Connection) dbConnection.getConnection();
+            Connection con = Database.connect();
             String sql = "SELECT  LBL_Matiere FROM MATIERE ";
             ResultSet rs = con.createStatement().executeQuery(sql);
             while (rs.next()) {
@@ -179,7 +178,7 @@ public class GestionGroupeController implements Initializable {
         }
 
         try {
-            Connection con = (Connection) dbConnection.getConnection();
+            Connection con = Database.connect();
             String sql = "SELECT  libelle_branche FROM branche ";
             ResultSet rs = con.createStatement().executeQuery(sql);
             while (rs.next()) {
@@ -191,7 +190,7 @@ public class GestionGroupeController implements Initializable {
         }
 
         try {
-            Connection con = (Connection) dbConnection.getConnection();
+            Connection con = Database.connect();
             String sql = "SELECT  libelle_niveau FROM niveau ";
             ResultSet rs = con.createStatement().executeQuery(sql);
             while (rs.next()) {
@@ -211,7 +210,7 @@ public class GestionGroupeController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
         try {
-            Connection con = (Connection) dbConnection.getConnection();
+            Connection con = Database.connect();
             String sql = "SELECT  LBL_Matiere FROM MATIERE ";
             ResultSet rs = con.createStatement().executeQuery(sql);
             while (rs.next()) {
@@ -223,7 +222,7 @@ public class GestionGroupeController implements Initializable {
         }
 
         try {
-            Connection con = (Connection) dbConnection.getConnection();
+            Connection con = Database.connect();
             String sql = "SELECT  libelle_branche FROM branche ";
             ResultSet rs = con.createStatement().executeQuery(sql);
             while (rs.next()) {
@@ -235,7 +234,7 @@ public class GestionGroupeController implements Initializable {
         }
 
         try {
-            Connection con = (Connection) dbConnection.getConnection();
+            Connection con = Database.connect();
             String sql = "SELECT  libelle_niveau FROM niveau ";
             ResultSet rs = con.createStatement().executeQuery(sql);
             while (rs.next()) {
@@ -247,7 +246,7 @@ public class GestionGroupeController implements Initializable {
         }
 
         try {
-            Connection con = (Connection) dbConnection.getConnection();
+            Connection con = Database.connect();
             String sql = "SELECT  Nom FROM PROFESSEUR ";
             ResultSet rs = con.createStatement().executeQuery(sql);
             while (rs.next()) {
@@ -267,8 +266,8 @@ public class GestionGroupeController implements Initializable {
     }
 
     public void Nouveau(ActionEvent actionEvent) {
-        Connection conection = dbConnection.getConnection();
         try {
+            Connection conection = Database.connect();
             Statement sqlCommand = conection.createStatement();
             sqlCommand.execute
                     (
