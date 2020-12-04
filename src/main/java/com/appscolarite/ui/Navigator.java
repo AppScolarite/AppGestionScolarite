@@ -4,6 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
+import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -16,7 +17,18 @@ public final class Navigator {
     private static final String VIEWS = "/com/appscolarite/views/";
     private static final String IMAGES = "/com/appscolarite/images/";
 
+    private static Pane contenu;
+
     private Navigator() {
+    }
+
+    /** Zone de l'écran principal où s'affichent les panneaux. */
+    public static void setContenu(Pane pane) {
+        contenu = pane;
+    }
+
+    public static void afficher(String view) {
+        contenu.getChildren().setAll(load(view));
     }
 
     public static Parent load(String view) {

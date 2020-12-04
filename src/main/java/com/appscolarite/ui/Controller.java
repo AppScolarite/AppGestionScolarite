@@ -44,6 +44,9 @@ public class Controller implements Initializable {
     @FXML
     public VBox VboxMenu;
 
+    @FXML
+    private Pane contenu;
+
     private Stage stage;
 
     //*********************statistiques du personnel*******
@@ -115,33 +118,6 @@ public class Controller implements Initializable {
 
     //*****************************************************
 
-    //**************** Accueil ****************************
-    @FXML
-    private ImageView img1_Accueil;
-
-    @FXML
-    private ImageView img2_Accueil;
-
-    @FXML
-    private ImageView img3_Accueil;
-
-    @FXML
-    private Label labelinfo_Accueil;
-
-    @FXML
-    private VBox vbox_messagerie;
-
-    @FXML
-    private Pane panelAccueil;
-
-    @FXML
-    private ScrollPane scroll;
-
-    @FXML
-    private Button btn_AjoutNews;
-
-    @FXML
-    private Button btn_refresh;
     //*****************************************************
 
     //**************** Gestion des étudiants **************
@@ -217,7 +193,6 @@ public class Controller implements Initializable {
     @FXML
     private Button btnProfil_etd;
 
-
     @FXML
     private Label userLBL;
 
@@ -280,7 +255,6 @@ public class Controller implements Initializable {
     @FXML
     private TextArea adresse_pers;
 
-
     @FXML
     private Button modifier_pers;
 
@@ -297,7 +271,6 @@ public class Controller implements Initializable {
 
     @FXML
     private DatePicker date_naiss_etd;
-
 
     @FXML
     private DatePicker date_insc_etd;
@@ -329,7 +302,6 @@ public class Controller implements Initializable {
     @FXML
     private Button modifier_etd;
 
-
     //**********************ENSEIGNANT**************************//
     @FXML
     private Pane Pane_ensg;
@@ -358,11 +330,9 @@ public class Controller implements Initializable {
     private ComboBox<String> combo_situation;
     ObservableList<String> St_list = FXCollections.observableArrayList("Célibataire", "Marié(e)", "Divorcé(e)");
 
-
     @FXML
     private ComboBox<String> combo_contrat;
     ObservableList<String> Ct_list = FXCollections.observableArrayList("CDD", "CDI");
-
 
     @FXML
     private Text txt_sexe_esg;
@@ -409,7 +379,6 @@ public class Controller implements Initializable {
 
     @FXML
     private ComboBox CB_grp_gestionNotes;
-
 
     //**************Gestion Prof********************
     @FXML
@@ -499,7 +468,6 @@ public class Controller implements Initializable {
 
     //**********************************************
 
-
     //********************Profile Page *************
     @FXML
     private void profil_show() {
@@ -571,7 +539,6 @@ public class Controller implements Initializable {
                     if (result.next())
                         combo_situation.setPromptText(result.getString("Situation_Familliale"));
                     combo_situation.setItems(St_list);
-
 
                     Connection conx = Database.connect();
                     String req = "select Type_Contrat from PROFESSEUR where Code_Pro_Nationnal = '" + Session.identifiant() + "'";
@@ -786,7 +753,6 @@ public class Controller implements Initializable {
         btnClose.toFront();
     }
 
-
     @FXML
     public void listProf_click() throws SQLException {
         panelListerProf.toFront();
@@ -853,7 +819,6 @@ public class Controller implements Initializable {
 
                 preparedStatement.executeUpdate();
 
-
             } catch (SQLException e) {
                 e.getStackTrace();
             }
@@ -904,8 +869,6 @@ public class Controller implements Initializable {
             txtPassword.clear();
             floawLayout_groupe.getChildren().clear();
 
-
-
         } else if (Btn_Ajouter.getText().equals("Modifier")) {
             try {
                 String Nomcomplet[] = txtNomProf.getText().split(" ");
@@ -936,7 +899,6 @@ public class Controller implements Initializable {
                 preparedStatement.setString(14, txtCodeProf.getText());
 
                 preparedStatement.executeUpdate();
-
 
             } catch (SQLException e) {
                 e.getStackTrace();
@@ -1355,7 +1317,6 @@ public class Controller implements Initializable {
             e.printStackTrace();
         }
 
-
     }
 
     private void statistiqueNoteMoyenne(){
@@ -1517,9 +1478,13 @@ public class Controller implements Initializable {
 
     @FXML
     private void btnAccueil_click() {
-        Accueil_Load();
         GererEffect(btnAccueil);
-        panelAccueil.toFront();
+        afficher("Accueil");
+    }
+
+    private void afficher(String panneau) {
+        Navigator.afficher(panneau);
+        contenu.toFront();
         btnClose.toFront();
         btnMinimize.toFront();
     }
@@ -1746,13 +1711,9 @@ public class Controller implements Initializable {
         return (new DecimalFormat("###.##")).format((note1 + note2 + note3) / 3);
     }
 
-    @FXML
-    private void btn_AjoutNews_click(ActionEvent e) {
-        Navigator.open("AjoutActualite", StageStyle.TRANSPARENT);
-    }
-
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        Navigator.setContenu(contenu);
         Form_Load();
         alertPanel_Load();
         PanelGestionEtudiant_Load();
@@ -1791,7 +1752,6 @@ public class Controller implements Initializable {
         btnAccueil_click();
 
     }
-
 
     @FXML
     private void exam_soumis(ActionEvent e) {
@@ -1835,124 +1795,6 @@ public class Controller implements Initializable {
         }
     }
 
-    private void Accueil_Load() {
-        if (Session.est(Role.ETUDIANT) || Session.est(Role.PROFESSEUR)) {
-            btn_AjoutNews.setVisible(false);
-            btn_refresh.setVisible(false);
-        }
-        vbox_messagerie.getChildren().clear();
-        vbox_messagerie.setSpacing(30);
-        if (Session.est(Role.ETUDIANT)) {
-            try {
-                Statement sqlCommand = Database.connect().createStatement();
-                ResultSet dataReader = sqlCommand.executeQuery
-                        (
-                                String.format
-                                        (
-                                                "select alrt.* , grp.libelle_grp\n" +
-                                                        "from alert_controle alrt \n" +
-                                                        "inner join groupe grp on alrt.groupe# = grp.id_groupe\n" +
-                                                        "where grp.id_groupe = (" +
-                                                        "                    select grpp.id_groupe\n" +
-                                                        "                    from groupe grpp inner join etudiant etd on etd.groupe# = grpp.id_groupe\n" +
-                                                        "                    where etd.code_massar = '%s'\n" +
-                                                        "                     )",
-                                                Session.identifiant()
-                                        )
-                        );
-
-                while (dataReader.next()) {
-                    labelinfo_Accueil.setVisible(false);
-                    img1_Accueil.setVisible(false);
-                    img2_Accueil.setVisible(false);
-                    img3_Accueil.setVisible(true);
-                    vbox_messagerie.setVisible(true);
-                    scroll.setVisible(true);
-                    TextArea actualite = new TextArea();
-                    actualite.setText(
-                            String.format
-                                    (
-                                            "Pour les étudiants du groupe : %s ,Vous avez un controle le %s , à partir de %s jusqu'à %s , la date reste alors %s !\n" +
-                                                    "Plus d'information : %s",
-                                            dataReader.getString("libelle_grp"),
-                                            dataReader.getString("date_control"),
-                                            dataReader.getString("heure_debut"),
-                                            dataReader.getString("heure_fin"),
-                                            dataReader.getString("statut"),
-                                            dataReader.getString("description_control")
-                                    ));
-                    actualite.setPrefHeight(150);
-                    actualite.setMaxHeight(150);
-                    actualite.setMinHeight(150);
-                    actualite.setEffect(new DropShadow());
-                    actualite.setEditable(false);
-                    actualite.setFont(Font.font("Arial", FontWeight.BOLD, 14));
-                    DropShadow shadow = new DropShadow();
-                    shadow.setColor(Color.valueOf("#24ACF2"));
-                    actualite.setEffect(shadow);
-
-                    actualite.setWrapText(true);
-                    actualite.getStylesheets().add(getClass().getResource("/com/appscolarite/css/AccueilStyle.css").toExternalForm());
-                    actualite.getStyleClass().add("text-area");
-
-                    vbox_messagerie.getChildren().add(actualite);
-                    vbox_messagerie.setPrefHeight(vbox_messagerie.getPrefHeight() + 150);
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
-        try {
-            Statement sqlCommand = Database.connect().createStatement();
-            ResultSet dataReader = sqlCommand.executeQuery
-                    (
-                            "select act.sujet, act.description_actualite, CONCAT(per.nom_personnel, ' ', per.prenom_personnel ) as nomComplet\n" +
-                                    "from ACTUALITE act inner join PERSONNEL per on act.ajoute_par_personnel# = per.id_personnel"
-                    );
-
-            while (dataReader.next()) {
-
-                labelinfo_Accueil.setVisible(false);
-                img1_Accueil.setVisible(false);
-                img2_Accueil.setVisible(false);
-                vbox_messagerie.setVisible(true);
-                scroll.setVisible(true);
-
-                TextArea actualite = new TextArea();
-                actualite.setText
-                        (
-                                "sujet : "
-                                        + dataReader.getString("sujet")
-                                        + "\n\n"
-                                        + dataReader.getString("description_actualite")
-                                        + "\n\n"
-                                        + "Par Mr/Mme : "
-                                        + dataReader.getString("nomComplet")
-                        );
-                actualite.setPrefHeight(150);
-                actualite.setMaxHeight(150);
-                actualite.setMinHeight(150);
-                actualite.setEffect(new DropShadow());
-                actualite.setEditable(false);
-//                actualite.setStyle("-fx-font-size: 14");
-                actualite.setFont(Font.font("Arial", FontWeight.BOLD, 14));
-                actualite.setWrapText(true);
-                actualite.getStylesheets().add(getClass().getResource("/com/appscolarite/css/AccueilStyle.css").toExternalForm());
-                actualite.getStyleClass().add("text-area");
-
-                vbox_messagerie.getChildren().add(actualite);
-                vbox_messagerie.setPrefHeight(vbox_messagerie.getPrefHeight() + 150);
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @FXML
-    private void refresh_click(ActionEvent e) {
-        this.Accueil_Load();
-    }
-
     @FXML
     public void CB_grp_gestionEtudiant_selected(ActionEvent actionEvent) {
         tableView_GestionEtudiant.getItems().clear();
@@ -1993,14 +1835,12 @@ public class Controller implements Initializable {
         }
     }
 
-
     @FXML
     public void Modifier_Enseignant(ActionEvent event) throws SQLException {
         if (Session.est(Role.PROFESSEUR)) {
 
             Connection cnx = Database.connect();
             Statement stm = cnx.createStatement();
-
 
             PreparedStatement preparedStatement = cnx.prepareStatement("UPDATE PROFESSEUR SET  Date_Naissance = ?," +
                     "  Email = ?, Telephone = ? ,  Adresse = ?,  username= ?, mot_de_passe= ? , Type_Contrat=?, Situation_Familliale= ? WHERE Code_Pro_Nationnal = ?");
@@ -2035,7 +1875,6 @@ public class Controller implements Initializable {
                 user_txt_esg.setText(rs.getString("username"));
                 pw_txt_esg.setText(rs.getString("mot_de_passe"));
             }
-
 
         }
 
@@ -2123,9 +1962,7 @@ public class Controller implements Initializable {
                 pw_txt_pers.setText(rs.getString("mot_de_passe"));
             }
 
-
         }
-
 
     }
 
@@ -2230,7 +2067,6 @@ public class Controller implements Initializable {
                 SQLException e) {
             e.printStackTrace();
         }
-
 
     }
 }
