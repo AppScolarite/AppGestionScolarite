@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.ContextMenu?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<Pane prefHeight="680.0" prefWidth="922.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.ProfilEtudiantController">
+    <children>
+        <Label fx:id="complet_etd" layoutX="505.0" layoutY="120.0" prefHeight="40.0" prefWidth="298.0" text="Nom Complet" textFill="#6f6f6f" underline="true">
+            <font>
+                <Font size="28.0" />
+            </font>
+        </Label>
+        <Label fx:id="cne_etd" layoutX="711.0" layoutY="641.0" text="CNE" textFill="#6f6f6f">
+            <font>
+                <Font size="20.0" />
+            </font>
+        </Label>
+        <DatePicker fx:id="date_naiss_etd" layoutX="227.0" layoutY="252.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" styleClass="my-date-picker" stylesheets="@../css/MaterialDesign.css" />
+        <Label layoutX="82.0" layoutY="257.0" text="Date de naissance :" textFill="#6f6f6f">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+        <Pane layoutX="477.0" layoutY="230.0" prefHeight="322.0" prefWidth="3.0" style="-fx-background-color: #24ACF2;" />
+        <DatePicker fx:id="date_insc_etd" editable="false" layoutX="227.0" layoutY="297.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" styleClass="my-date-picker" stylesheets="@../css/MaterialDesign.css" />
+        <Label layoutX="82.0" layoutY="302.0" text="Date d'inscription :" textFill="#6f6f6f">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+        <TextField fx:id="email_etd" layoutX="227.0" layoutY="343.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
+        <TextField fx:id="tel_etd" layoutX="227.0" layoutY="395.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
+        <Label layoutX="164.0" layoutY="355.0" text="Email :" textFill="#6f6f6f">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+        <Label layoutX="126.0" layoutY="404.0" text="Téléphone :" textFill="#6f6f6f">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+        <Label layoutX="597.0" layoutY="263.0" text="Sexe :" textFill="#6f6f6f">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+        <Text fx:id="txt_sexe" layoutX="718.0" layoutY="276.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Homme">
+            <font>
+                <Font size="17.0" />
+            </font>
+        </Text>
+        <Label layoutX="551.0" layoutY="279.0" textFill="#6f6f6f">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+        <Label layoutX="143.0" layoutY="471.0" text="Adresse :" textFill="#6f6f6f">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+        <Label layoutX="579.0" layoutY="303.0" text="Groupe :" textFill="#6f6f6f">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+        <Label fx:id="txt_group" layoutX="715.0" layoutY="303.0" text="Groupe1">
+            <font>
+                <Font size="17.0" />
+            </font>
+        </Label>
+        <TextField fx:id="user_txt" layoutX="668.0" layoutY="349.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
+        <TextField fx:id="pw_txt" layoutX="669.0" layoutY="393.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
+        <Label layoutX="514.0" layoutY="360.0" text="Nom d'utilisateur :" textFill="#6f6f6f">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+        <Label layoutX="540.0" layoutY="405.0" text="Mot de passe :" textFill="#6f6f6f">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Label>
+        <CheckBox fx:id="ck_redouble" layoutX="649.0" layoutY="475.0" mnemonicParsing="false" prefHeight="20.0" prefWidth="161.0" text="Redoublant ">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </CheckBox>
+        <Button fx:id="modifier_etd" layoutX="364.0" layoutY="583.0" mnemonicParsing="false" onAction="#enregistrer" prefHeight="46.0" prefWidth="234.0" style="-fx-border-radius: 10px;" stylesheets="@../css/LoginStyling.css" text="Mettre à jour mes données" textFill="WHITE">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Button>
+        <TextArea fx:id="adr_etd" layoutX="223.0" layoutY="458.0" prefHeight="90.0" prefWidth="200.0" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
+        <Label layoutX="251.0" layoutY="135.0" text="Bienvenue Chér(e) étudiant(e) Mr/Mlle">
+            <font>
+                <Font name="Lato Black" size="14.0" />
+            </font>
+        </Label>
+        <Label layoutX="394.0" layoutY="32.0" text="Mon Profile" textFill="#6f6f6f" underline="true">
+            <font>
+                <Font name="Russo One" size="29.0" />
+            </font>
+        </Label>
+        <Label layoutX="260.0" layoutY="647.0" text="Pour des raisons de sécurité, veuillez ne pas communiquer votre Cne :">
+            <font>
+                <Font name="Lato Black" size="14.0" />
+            </font>
+        </Label>
+        <ImageView fitHeight="31.0" fitWidth="34.0" layoutX="225.0" layoutY="640.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../images/info.png" />
+            </image>
+        </ImageView>
+    </children>
+</Pane>

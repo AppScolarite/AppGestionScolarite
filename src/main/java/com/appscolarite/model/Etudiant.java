@@ -8,12 +8,14 @@ public class Etudiant {
     private String nom;
     private String prenom;
     private LocalDate dateNaissance;
+    private LocalDate dateInscription;
     private String email;
     private String telephone;
     private boolean redoublant;
     private String sexe;
     private String adresse;
     private int groupeId;
+    private String groupe;
     private String username;
     private String motDePasse;
 
@@ -47,6 +49,14 @@ public class Etudiant {
 
     public void setDateNaissance(LocalDate dateNaissance) {
         this.dateNaissance = dateNaissance;
+    }
+
+    public LocalDate getDateInscription() {
+        return dateInscription;
+    }
+
+    public void setDateInscription(LocalDate dateInscription) {
+        this.dateInscription = dateInscription;
     }
 
     public String getEmail() {
@@ -95,6 +105,14 @@ public class Etudiant {
 
     public void setGroupeId(int groupeId) {
         this.groupeId = groupeId;
+    }
+
+    public String getGroupe() {
+        return groupe;
+    }
+
+    public void setGroupe(String groupe) {
+        this.groupe = groupe;
     }
 
     public String getUsername() {

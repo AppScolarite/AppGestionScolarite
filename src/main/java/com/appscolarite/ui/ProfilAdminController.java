@@ -1,0 +1,74 @@
+package com.appscolarite.ui;
+
+import com.appscolarite.Session;
+import com.appscolarite.model.Personnel;
+import com.appscolarite.repository.PersonnelRepository;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
+
+import java.net.URL;
+import java.sql.SQLException;
+import java.util.ResourceBundle;
+
+public class ProfilAdminController implements Initializable {
+
+    @FXML
+    private Label complet_esg1;
+    @FXML
+    private DatePicker date_naiss_admin;
+    @FXML
+    private Text txt_sexe_pers;
+    @FXML
+    private TextField user_txt_pers;
+    @FXML
+    private TextField pw_txt_pers;
+    @FXML
+    private TextField email_pers;
+    @FXML
+    private TextField tel_pers;
+    @FXML
+    private TextArea adresse_pers;
+
+    private final PersonnelRepository personnels = new PersonnelRepository();
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        charger();
+    }
+
+    private void charger() {
+        try {
+            Personnel personnel = personnels.trouver(Integer.parseInt(Session.identifiant()));
+            complet_esg1.setText(personnel.getNom() + " " + personnel.getPrenom());
+            date_naiss_admin.setValue(personnel.getDateNaissance());
+            email_pers.setText(personnel.getEmail());
+            tel_pers.setText(personnel.getTelephone());
+            txt_sexe_pers.setText(personnel.getSexe());
+            adresse_pers.setText(personnel.getAdresse());
+            user_txt_pers.setText(personnel.getUsername());
+            pw_txt_pers.setText(personnel.getMotDePasse());
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void enregistrer() throws SQLException {
+        Personnel personnel = new Personnel();
+        personnel.setId(Integer.parseInt(Session.identifiant()));
+        personnel.setDateNaissance(date_naiss_admin.getValue());
+        personnel.setEmail(email_pers.getText());
+        personnel.setTelephone(tel_pers.getText());
+        personnel.setAdresse(adresse_pers.getText());
+        personnel.setUsername(user_txt_pers.getText());
+        personnel.setMotDePasse(pw_txt_pers.getText());
+        personnels.mettreAJourProfil(personnel);
+        Dialogs.info("Modifié avec succées", "Vos données sont bien à jour .", "Informations actualisées.");
+        charger();
+    }
+}
