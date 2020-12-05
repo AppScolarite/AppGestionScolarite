@@ -113,9 +113,6 @@ public class Controller implements Initializable {
 
     //************* Panels ********************************
 
-    @FXML
-    private Pane panelNotes;
-
     //*****************************************************
 
     //*****************************************************
@@ -201,30 +198,6 @@ public class Controller implements Initializable {
 
     //*****************************************************
 
-    //**************** Mes notes **********************
-    @FXML
-    private Label matiereLbl;
-
-    @FXML
-    private Label CoeffLbl;
-
-    @FXML
-    private Label ProfLbl;
-
-    @FXML
-    private Label Cntrol1;
-
-    @FXML
-    private Label Cntrol2;
-
-    @FXML
-    private Label Cntrol3;
-
-    @FXML
-    private Label MyenneLbl;
-
-    @FXML
-    private ComboBox CB_Matiere;
     //*****************************************************
     //******************** util ******************
 
@@ -359,8 +332,6 @@ public class Controller implements Initializable {
         }
     }
     //**********************************************
-
-    public Double moyenne;
 
     //*********Noureddine Gestion Prof****************
     @FXML
@@ -843,23 +814,8 @@ public class Controller implements Initializable {
 
     @FXML
     public void btnNotes_click() {
-        try {
-            Connection connection = Database.connect();
-            Statement stmMatiere = connection.createStatement();
-            ResultSet rss = stmMatiere.executeQuery("select * from matiere");
-            ObservableList mat = FXCollections.observableArrayList();
-            while (rss.next()) {
-                String matieres = rss.getString(2);
-                mat.add(matieres);
-            }
-            CB_Matiere.setItems(mat);
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }
         GererEffect(btnNotes);
-        panelNotes.toFront();
-        btnClose.toFront();
-        btnMinimize.toFront();
+        afficher("MesNotes");
     }
 
     @FXML
@@ -868,59 +824,6 @@ public class Controller implements Initializable {
         panelEtudiant.toFront();
         btnClose.toFront();
         btnMinimize.toFront();
-    }
-
-    @FXML
-    public void selectedItem(ActionEvent event) {
-        int id_mat = CB_Matiere.getSelectionModel().getSelectedIndex() + 1;
-        try {
-            Connection connection = Database.connect();
-            Statement sqlCommand = connection.createStatement();
-            ResultSet dataReader = sqlCommand.executeQuery("select MATIERE.LBL_Matiere as libelleMatiere, MATIERE.Coeff as Coeff," +
-                    " concat(PROFESSEUR.Nom, ' ' ,PROFESSEUR.Prenom ) as Nom_Professeur\n" +
-                    "from ETUDIANT join groupe on ETUDIANT.groupe# = groupe.id_groupe\n" +
-                    "join ENSEIGNEMENT on GROUPE.id_groupe = ENSEIGNEMENT.groupe#\n" +
-                    "join MATIERE on ENSEIGNEMENT.matiere# = MATIERE.id_matiere\n" +
-                    "join PROFESSEUR on PROFESSEUR.Code_Pro_Nationnal = ENSEIGNEMENT.professeur#\n" +
-                    "where ETUDIANT.code_massar = '" + Session.identifiant() + "'\n" +
-                    "and MATIERE.id_matiere = " + id_mat);
-
-            ObservableList<String> data = FXCollections.observableArrayList();
-            Statement statementNotes = connection.createStatement();
-            ResultSet resultSet = statementNotes.executeQuery(" select Valeur_Note from note where etudiant_ = '" + Session.identifiant() + "' and matiere# = " + id_mat);
-
-            if (dataReader.next()) {
-                String LBLMAtiere = dataReader.getString("libelleMatiere");
-                String Coeff = dataReader.getString("Coeff");
-                String Nom_Professeur = dataReader.getString("Nom_Professeur");
-
-                matiereLbl.setText(LBLMAtiere);
-                CoeffLbl.setText(Coeff);
-                ProfLbl.setText(Nom_Professeur);
-
-            } else {
-                matiereLbl.setText("");
-                CoeffLbl.setText("");
-                ProfLbl.setText("");
-
-                Cntrol1.setText("");
-                Cntrol2.setText("");
-                Cntrol3.setText("");
-                MyenneLbl.setText("");
-            }
-            if (resultSet.next()) {
-                Cntrol1.setText(resultSet.getString("Valeur_Note"));
-                resultSet.next();
-                Cntrol2.setText(resultSet.getString("Valeur_Note"));
-                resultSet.next();
-                Cntrol3.setText(resultSet.getString("Valeur_Note"));
-                moyenne = ((Double.valueOf(Cntrol1.getText()) + Double.valueOf(Cntrol2.getText()) + Double.valueOf(Cntrol3.getText())) / 3);
-                MyenneLbl.setText(String.valueOf(moyenne));
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
     }
 
     @FXML

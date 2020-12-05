@@ -22,6 +22,22 @@ public class ProfesseurRepository {
         }
     }
 
+    /** Nom du professeur qui enseigne la matière au groupe de l'étudiant, ou null. */
+    public String nomEnseignant(String codeMassar, int matiereId) throws SQLException {
+        String sql = "select concat(p.Nom, ' ', p.Prenom) as nom from PROFESSEUR p"
+                + " join ENSEIGNEMENT en on en.professeur# = p.Code_Pro_Nationnal"
+                + " join ETUDIANT e on e.groupe# = en.groupe#"
+                + " where e.code_massar = ? and en.matiere# = ?";
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, codeMassar);
+            statement.setInt(2, matiereId);
+            try (ResultSet rs = statement.executeQuery()) {
+                return rs.next() ? rs.getString("nom") : null;
+            }
+        }
+    }
+
     public void mettreAJourProfil(Professeur professeur) throws SQLException {
         String sql = "update PROFESSEUR set Date_Naissance = ?, Email = ?, Telephone = ?, Adresse = ?, username = ?, mot_de_passe = ?,"
                 + " Type_Contrat = ?, Situation_Familliale = ? where Code_Pro_Nationnal = ?";
