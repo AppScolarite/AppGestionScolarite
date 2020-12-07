@@ -285,45 +285,6 @@
                 </ImageView>
             </graphic>
         </Button>
-        <Pane fx:id="panelStatistiques" layoutX="289.0" layoutY="-4.0" prefHeight="680.0" prefWidth="922.0" style="-fx-background-color: WHITE;">
-            <children>
-                <PieChart fx:id="pieChartEtudiant" layoutX="468.0" layoutY="308.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="353.0" prefWidth="435.0" />
-                <BarChart fx:id="barchartEtudiant" layoutX="434.0" layoutY="72.0" prefHeight="304.0" prefWidth="435.0">
-                    <xAxis>
-                        <CategoryAxis side="BOTTOM" />
-                    </xAxis>
-                    <yAxis>
-                        <NumberAxis side="LEFT" />
-                    </yAxis>
-                </BarChart>
-                <TableView fx:id="tblViewCLassement" layoutX="23.0" layoutY="106.0" prefHeight="545.0" prefWidth="365.0">
-                    <columns>
-                        <TableColumn prefWidth="165.60000610351562" text="Les étudiants">
-                            <cellValueFactory>
-                                <PropertyValueFactory property="nom_complet_etudiant" />
-                            </cellValueFactory>
-                        </TableColumn>
-                        <TableColumn prefWidth="93.5999755859375" text="Moyenne">
-                            <cellValueFactory>
-                                <PropertyValueFactory property="moyenne_generale" />
-                            </cellValueFactory>
-                        </TableColumn>
-                        <TableColumn prefWidth="104.20001220703125" text="Classement">
-                            <cellValueFactory>
-                                <PropertyValueFactory property="classement" />
-                            </cellValueFactory>
-                        </TableColumn>
-                    </columns>
-
-
-                </TableView>
-                <Label layoutX="383.0" layoutY="19.0" text="Statistiques" textFill="#6f6f6f" underline="true">
-                    <font>
-                        <Font name="Russo One" size="29.0" />
-                    </font>
-                </Label>
-            </children>
-        </Pane>
         <Pane fx:id="panelNotesProf" layoutX="289.0" layoutY="-4.0" prefHeight="680.0" prefWidth="922.0" style="-fx-background-color: white;">
             <children>
                 <Label layoutX="329.0" layoutY="30.0" text="Gestion des notes" textFill="#6f6f6f" underline="true">

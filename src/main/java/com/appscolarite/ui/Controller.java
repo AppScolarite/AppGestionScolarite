@@ -61,6 +61,9 @@ public class Controller implements Initializable {
 
     @FXML
     private PieChart pieChartNote;
+
+    @FXML
+    private PieChart pieChartMoyenne;
     //*****************************************************
 
     //*************** Alert control/Exam ******************
@@ -90,24 +93,6 @@ public class Controller implements Initializable {
     private Pane panelAlert;
 
     //*****************************************************
-
-    //*********************statistiques de l'etudiant******
-    @FXML
-    private Pane panelStatistiques;
-
-    @FXML
-    private PieChart pieChartEtudiant;
-
-    @FXML
-    private PieChart pieChartMoyenne;
-
-    @FXML
-    private BarChart barchartEtudiant;
-
-    @FXML
-    private TableView tblViewCLassement;
-
-    private List<ClassementViewModel> persons;
 
     //*****************************************************
 
@@ -842,125 +827,7 @@ public class Controller implements Initializable {
     @FXML
     private void btnStatistiquesetudiant_click(ActionEvent e) {
         GererEffect(btnStatistiquesetudiant);
-        panelStatistiques.toFront();
-        btnClose.toFront();
-        btnMinimize.toFront();
-    }
-
-    private void statistiqueEtudiant_Load() {
-        ResultSet dataReader;
-        try {
-            Connection connection = Database.connect();
-            Statement sqlCommand = connection.createStatement();
-            /// **************** Remplissage pieChartEtudiant ******************************************************
-
-            dataReader = sqlCommand.executeQuery("select count(n.Valeur_Note) as notePositive\n" +
-                    "from ETUDIANT et inner join GROUPE grp on et.groupe# = grp.id_groupe \n" +
-                    "\t\t\t\tinner join ENSEIGNEMENT en on en.groupe# = grp.id_groupe\n" +
-                    "\t\t\t\tinner join MATIERE ma on ma.id_matiere = en.matiere#\n" +
-                    "\t\t\t\tinner join NOTE n on n.matiere# = ma.id_matiere\n" +
-                    "where n.Valeur_Note >= 10" +
-                    "and n.etud" +
-                    "iant_ = '" + Session.identifiant() + "'");
-            dataReader.next();
-            int notePositive = dataReader.getInt("notePositive");
-
-            dataReader = sqlCommand.executeQuery("select count(n.Valeur_Note) as noteNegative\n" +
-                    "from ETUDIANT et inner join GROUPE grp on et.groupe# = grp.id_groupe \n" +
-                    "\t\t\t\tinner join ENSEIGNEMENT en on en.groupe# = grp.id_groupe\n" +
-                    "\t\t\t\tinner join MATIERE ma on ma.id_matiere = en.matiere#\n" +
-                    "\t\t\t\tinner join NOTE n on n.matiere# = ma.id_matiere\n" +
-                    "where n.Valeur_Note < 10" +
-                    "and n.etudiant_ = '" + Session.identifiant() + "'");
-            dataReader.next();
-            int noteNegative = dataReader.getInt("noteNegative");
-
-            ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList(
-                    new PieChart.Data("Notes négatives", noteNegative),
-                    new PieChart.Data("Notes positives", notePositive)
-            );
-            pieChartEtudiant.setData(pieChartData);
-            pieChartEtudiant.setTitle("Mes notes");
-            pieChartEtudiant.setClockwise(true);
-//            pieChartEtudiant.setLabelsVisible(true);
-//            pieChartEtudiant.setLabelLineLength(50);
-            pieChartEtudiant.setStartAngle(180);
-            this.ChangerCouleur(
-                    pieChartData,
-                    "#CB5B5A", "#EABD5D"
-            );
-            //********************************************************************************************
-
-            //************remplissage barChart************************************************************
-            //Defining the axes
-            CategoryAxis xAxis = new CategoryAxis();
-            xAxis.setLabel("Matiére");
-
-            NumberAxis yAxis = new NumberAxis();
-            yAxis.setLabel("Moyenne");
-
-            barchartEtudiant.setTitle("Mes matiéres & moyennes");
-            barchartEtudiant.setCategoryGap(3);
-
-            dataReader = sqlCommand.executeQuery("select ma.LBL_Matiere as matiere, sum(n.Valeur_Note) / count(*) as moyenne\n" +
-                    "from NOTE n inner join MATIERE ma on n.matiere# = ma.id_matiere\n" +
-                    "where n.etudiant_ = '" + Session.identifiant() + "'" +
-                    "group by ma.LBL_Matiere");
-            while (dataReader.next()) {
-                String matiere = dataReader.getString("matiere");
-                double moyenne = dataReader.getDouble("moyenne");
-                XYChart.Series<String, Number> serie = new XYChart.Series<>();
-                serie.setName(matiere);
-                serie.getData().add(new XYChart.Data<>("", moyenne));
-                barchartEtudiant.getData().add(serie);
-            }
-
-            //******************Dummy Data*******************************************
-            XYChart.Series<String, Number> series2 = new XYChart.Series<>();
-            series2.setName("Java");
-            series2.getData().add(new XYChart.Data<>("", 10.0));
-            barchartEtudiant.getData().add(series2);
-
-            XYChart.Series<String, Number> series3 = new XYChart.Series<>();
-            series3.setName("Administration System");
-            series3.getData().add(new XYChart.Data<>("", 11.0));
-            barchartEtudiant.getData().add(series3);
-
-            XYChart.Series<String, Number> series4 = new XYChart.Series<>();
-            series4.setName("Docker");
-            series4.getData().add(new XYChart.Data<>("", 15.0));
-            barchartEtudiant.getData().add(series4);
-
-            XYChart.Series<String, Number> series5 = new XYChart.Series<>();
-            series5.setName("WPF");
-            series5.getData().add(new XYChart.Data<>("", 18.0));
-            barchartEtudiant.getData().add(series5);
-
-            XYChart.Series<String, Number> series6 = new XYChart.Series<>();
-            series6.setName("Art of speaking");
-            series6.getData().add(new XYChart.Data<>("", 11.0));
-            barchartEtudiant.getData().add(series6);
-            //****************************************************************************
-            //*************** Remplissage du tableau**************************
-            dataReader = sqlCommand.executeQuery("select etd.nom as nom_complet , sum(n.Valeur_Note) / count(*) as moyenne_etudiant\n" +
-                    "from NOTE n inner join MATIERE ma on n.matiere# = ma.id_matiere\n" +
-                    "\t\t\t--inner join ENSEIGNEMENT en on en.matiere# = ma.id_matiere\n" +
-                    "\t\t\t--inner join GROUPE grp on grp.id_groupe = en.groupe#\n" +
-                    "\t\t\t--inner join ETUDIANT etd on etd.groupe# = grp.id_groupe\n" +
-                    "\t\t\tinner join ETUDIANT etd  on etd.code_massar = n.etudiant_ \n" +
-                    "group by etd.nom, ma.LBL_Matiere\n");
-            int classement = 1;
-            while (dataReader.next()) {
-                ClassementViewModel person = new ClassementViewModel(dataReader.getString("nom_complet"), dataReader.getDouble("moyenne_etudiant"), classement);
-                this.FillData();
-                tblViewCLassement.getItems().addAll(persons);
-                classement++;
-                break;
-            }
-            //****************************************************************************
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        afficher("StatistiquesEtudiant");
     }
 
     //fill piechart
@@ -1174,25 +1041,6 @@ public class Controller implements Initializable {
         btnMinimize.toFront();
     }
 
-    private void FillData() {
-        // Pour le test/prototypage
-        persons = new ArrayList<>();
-        persons.add(new ClassementViewModel("Nourredine Yagoubi", 16.75, 1));
-        persons.add(new ClassementViewModel("Hicham Oussama Saffih", 15.9, 2));
-        persons.add(new ClassementViewModel("Amina Essirioui", 15.82, 3));
-        persons.add(new ClassementViewModel("Nisrine Hadiwi", 15.70, 4));
-        persons.add(new ClassementViewModel("Ahmed tizniti", 14.20, 5));
-        persons.add(new ClassementViewModel("Nihal Bkkay", 14.00, 6));
-        persons.add(new ClassementViewModel("Mustafa nourawi", 13.95, 7));
-        persons.add(new ClassementViewModel("Roqaya Aamari", 13.93, 8));
-        persons.add(new ClassementViewModel("Adam abdlawi", 13.00, 9));
-        persons.add(new ClassementViewModel("Ilyass Bekkal", 12.77, 10));
-        persons.add(new ClassementViewModel("Imane LLhlo", 11.37, 11));
-        persons.add(new ClassementViewModel("Noura Blkhir", 11.28, 12));
-        persons.add(new ClassementViewModel("Anass Boukhari", 10.9, 13));
-        persons.add(new ClassementViewModel("Mouslim saadani", 9.50, 14));
-    }
-
     private void ChangerCouleur(ObservableList<PieChart.Data> pieChartData, String... pieColors) {
         int i = 0;
         for (PieChart.Data data : pieChartData) {
@@ -1402,7 +1250,6 @@ public class Controller implements Initializable {
         Form_Load();
         alertPanel_Load();
         PanelGestionEtudiant_Load();
-        statistiqueEtudiant_Load();
         statistiquesPersonnel_Load();
         PanelGestionNotes_Load();
 
