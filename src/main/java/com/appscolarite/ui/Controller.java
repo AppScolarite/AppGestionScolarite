@@ -49,21 +49,6 @@ public class Controller implements Initializable {
 
     private Stage stage;
 
-    //*********************statistiques du personnel*******
-    @FXML
-    private Pane panelStatistiquesPersonnel;
-
-    @FXML
-    private PieChart pieChartPersonnel;
-
-    @FXML
-    public BarChart barChartPersonnel;
-
-    @FXML
-    private PieChart pieChartNote;
-
-    @FXML
-    private PieChart pieChartMoyenne;
     //*****************************************************
 
     //*************** Alert control/Exam ******************
@@ -291,16 +276,6 @@ public class Controller implements Initializable {
     private Button Btn_Rechercher;
     //    @FXML
 //    private MenuItem supprimerProf;
-    @FXML
-    private Label NbreEtudiant;
-    @FXML
-    private Label nbreProf;
-    @FXML
-    private Label nbreGroupe;
-    @FXML
-    private Label etumoySup;
-    @FXML
-    private Label etuNoteInf;
 
     //**********************************************
 
@@ -819,199 +794,13 @@ public class Controller implements Initializable {
     @FXML
     public void statistiquePersonnel_Click(ActionEvent event) {
         GererEffect(btnStatistiques);
-        panelStatistiquesPersonnel.toFront();
-        btnClose.toFront();
-        btnMinimize.toFront();
+        afficher("StatistiquesAdmin");
     }
 
     @FXML
     private void btnStatistiquesetudiant_click(ActionEvent e) {
         GererEffect(btnStatistiquesetudiant);
         afficher("StatistiquesEtudiant");
-    }
-
-    //fill piechart
-    private void statistiqueGenres() {
-        try {
-            int nbrFemme, nbrHomme;
-            nbrFemme = nbrHomme = 0;
-
-            Connection sqlConnection = Database.connect();
-            Statement sqlCommand = sqlConnection.createStatement();
-            ResultSet dataReader = sqlCommand.executeQuery("select count(*) as nbrHomme\n" +
-                    "from etudiant \n" +
-                    "where sexe = 'Homme'");
-            if (dataReader.next())
-                nbrHomme = dataReader.getInt("nbrHomme");
-
-            sqlCommand = sqlConnection.createStatement();
-            dataReader = sqlCommand.executeQuery("select count(*) as nbrFemme\n" +
-                    "from etudiant etd \n" +
-                    "where etd.sexe = 'Femme'");
-            if (dataReader.next())
-                nbrFemme = dataReader.getInt("nbrFemme");
-            ObservableList<PieChart.Data> pieChartDataP = FXCollections.observableArrayList(
-                    new PieChart.Data("Femme", nbrFemme),
-                    new PieChart.Data("Homme", nbrHomme));
-            pieChartPersonnel.setData(pieChartDataP);
-//            pieChartPersonnel.setTitle("Divérsité des genres");
-            pieChartPersonnel.setClockwise(true);
-//            pieChartPersonnel.setLabelsVisible(true);
-//            pieChartPersonnel.setLabelLineLength(50);
-            pieChartPersonnel.setStartAngle(180);
-            this.ChangerCouleur(
-                    pieChartDataP,
-                    "#CB5B5A", "#529EFF"
-            );
-
-            //************************************************
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-    }
-
-    private void statistiqueNoteMoyenne(){
-        try {
-            int etudiautSup, etudiautInf;
-            etudiautSup = etudiautInf = 0;
-
-            Connection sqlConnection = Database.connect();
-            Statement sqlCommand = sqlConnection.createStatement();
-            ResultSet dataReader = sqlCommand.executeQuery("select distinct count(etudiant_) as etudiantNote from note");
-            if (dataReader.next())
-                etudiautSup = dataReader.getInt("etudiantNote");
-
-            sqlCommand = sqlConnection.createStatement();
-            dataReader = sqlCommand.executeQuery("select distinct count(etudiant.code_massar) as etudiantPasNote from etudiant where etudiant.code_massar not in ( select etudiant_ from note )");
-            if (dataReader.next())
-                etudiautInf = dataReader.getInt("etudiantPasNote");
-            ObservableList<PieChart.Data> pieChartDataE = FXCollections.observableArrayList(
-                    new PieChart.Data("Etudiant ayant note > = 10", etudiautSup),
-                    new PieChart.Data("Etudiant ayant note < 10", etudiautInf));
-            pieChartNote.setData(pieChartDataE);
-            pieChartNote.setClockwise(true);
-            pieChartNote.setStartAngle(180);
-            this.ChangerCouleur(
-                    pieChartDataE,
-                    "#00cc00", "#ff4d4d"
-            );
-        } catch (SQLException s) {
-            s.getStackTrace();
-        }
-    }
-
-    private void statistiqueMoyenne() {
-        try {
-            int noteSup, noteInf;
-            noteSup = noteInf = 0;
-
-            Connection sqlConnection = Database.connect();
-            Statement sqlCommand = sqlConnection.createStatement();
-            ResultSet dataReader = sqlCommand.executeQuery("SELECT count(*) as noteSup From note " +
-                    "where Valeur_Note >= 10");
-            if (dataReader.next())
-                noteSup = dataReader.getInt("noteSup");
-
-            sqlCommand = sqlConnection.createStatement();
-            dataReader = sqlCommand.executeQuery("SELECT count(*) as noteInf From note " +
-                    "where Valeur_Note < 10");
-            if (dataReader.next())
-                noteInf = dataReader.getInt("noteInf");
-            ObservableList<PieChart.Data> pieChartDataM = FXCollections.observableArrayList(
-                    new PieChart.Data("Moyenne >= 10", noteSup),
-                    new PieChart.Data("Moyenne < 10", noteInf));
-            pieChartMoyenne.setData(pieChartDataM);
-//            pieChartMoyenne.setTitle("Divérsité des moyennes");
-            pieChartMoyenne.setClockwise(true);
-//            pieChartMoyenne.setLabelsVisible(true);
-//            pieChartMoyenne.setLabelLineLength(50);
-            pieChartMoyenne.setStartAngle(180);
-        } catch (SQLException s) {
-            s.getStackTrace();
-        }
-
-    }
-
-    @FXML
-    private void Actualisation() {
-        //TODO : design button actualisation !
-        statistiqueMoyenne();
-        statistiqueGenres();
-        statistiqueNoteMoyenne();
-        barChartPersonnel.getData().clear();
-        statistiquebarChart();
-    }
-
-    private void statistiquebarChart() {
-        try {
-            Connection sqlConnection = Database.connect();
-            Statement sqlCommand = sqlConnection.createStatement();
-            ResultSet dataReader = sqlCommand.executeQuery("select grp.libelle_grp as Groupe , count(etd.code_massar) as nbrEffectif\n" +
-                    "from etudiant etd inner join groupe grp on etd.groupe# = grp.id_groupe\n" +
-                    "group by grp.libelle_grp");
-            String nomGroupe;
-            int nbrEffectif;
-            while (dataReader.next()) {
-                nomGroupe = dataReader.getString("Groupe");
-                nbrEffectif = dataReader.getInt("nbrEffectif");
-                XYChart.Series<String, Number> serie = new XYChart.Series<>();
-                serie.setName(nomGroupe);
-                serie.getData().add(new XYChart.Data<>("", nbrEffectif));
-                barChartPersonnel.getData().add(serie);
-            }
-            //*********** Dummy data (pour test & prototypage)
-            XYChart.Series<String, Number> serie = new XYChart.Series<>();
-            serie.setName("com 1");
-            serie.getData().add(new XYChart.Data<>("", 5));
-            barChartPersonnel.getData().add(serie);
-
-            serie = new XYChart.Series<>();
-            serie.setName("mtd 4");
-            serie.getData().add(new XYChart.Data<>("", 8));
-            barChartPersonnel.getData().add(serie);
-
-            //************************************************
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-    }
-
-    private void statistiquesPersonnel_Load() {
-        statistiqueGenres();
-        statistiquebarChart();
-        statistiqueMoyenne();
-        statistiqueNoteMoyenne();
-        try {
-            Connection connection = Database.connect();
-            //nbre total etudiant
-            Statement nbreStm = connection.createStatement();
-            ResultSet nbreResult = nbreStm.executeQuery("select count(*) as totalEtu from etudiant");
-            if (nbreResult.next()) NbreEtudiant.setText(String.valueOf(nbreResult.getInt("totalEtu")));
-
-            //nbre total prof
-            nbreStm = connection.createStatement();
-            nbreResult = nbreStm.executeQuery("select count(*) as totalProf from professeur ");
-            if (nbreResult.next()) nbreProf.setText(String.valueOf(nbreResult.getInt("totalProf")));
-
-            //nbre total groupe
-            nbreStm = connection.createStatement();
-            nbreResult = nbreStm.executeQuery("select count(*) as totalgroupe from groupe ");
-            if (nbreResult.next()) nbreGroupe.setText(String.valueOf(nbreResult.getInt("totalgroupe")));
-
-//            //nbre total etudiant ayant leur moyenne
-//            nbreStm = connection.createStatement();
-//            nbreResult = nbreStm.executeQuery("select count(*) as totaletuMoySup from note where Valeur_Note >= 10 ");
-//            if (nbreResult.next()) etumoySup.setText(String.valueOf(nbreResult.getInt("totaletuMoySup")));
-//
-//            //nbre total etudiant ayant pas leur moyenne
-//            nbreStm = connection.createStatement();
-//            nbreResult = nbreStm.executeQuery("select count(*) as totaletuMoyInf from note where Valeur_Note < 10 ");
-//            if (nbreResult.next()) etuNoteInf.setText(String.valueOf(nbreResult.getInt("totaletuMoyInf")));
-        } catch (SQLException s) {
-            s.getStackTrace();
-        }
     }
 
     private void GererEffect(Button buttonException) {
@@ -1039,14 +828,6 @@ public class Controller implements Initializable {
         contenu.toFront();
         btnClose.toFront();
         btnMinimize.toFront();
-    }
-
-    private void ChangerCouleur(ObservableList<PieChart.Data> pieChartData, String... pieColors) {
-        int i = 0;
-        for (PieChart.Data data : pieChartData) {
-            data.getNode().setStyle("-fx-pie-color: " + pieColors[i % pieColors.length] + ";");
-            i++;
-        }
     }
 
     @FXML
@@ -1250,7 +1031,6 @@ public class Controller implements Initializable {
         Form_Load();
         alertPanel_Load();
         PanelGestionEtudiant_Load();
-        statistiquesPersonnel_Load();
         PanelGestionNotes_Load();
 
         if (Session.est(Role.ETUDIANT)) {
