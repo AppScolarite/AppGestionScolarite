@@ -87,43 +87,6 @@ public class Controller implements Initializable {
 
     //*****************************************************
 
-    //**************** Gestion des étudiants **************
-    @FXML
-    private Pane panelEtudiant;
-
-    @FXML
-    private TableView tableView_GestionEtudiant;
-
-    @FXML
-    private ComboBox CB_grp_gestionEtudiant;
-
-    @FXML
-    private TableColumn<GestionEtudiantsViewModel, String> col_nom;
-
-    @FXML
-    public TableColumn<GestionEtudiantsViewModel, String> col_prenom;
-
-    @FXML
-    public TableColumn col_date;
-
-    @FXML
-    public TableColumn<GestionEtudiantsViewModel, String> col_mail;
-
-    @FXML
-    public TableColumn<GestionEtudiantsViewModel, String> col_tlph;
-
-    @FXML
-    public TableColumn<GestionEtudiantsViewModel, String> col_doublant;
-
-    @FXML
-    public TableColumn<GestionEtudiantsViewModel, String> col_adrs;
-
-    @FXML
-    public TableColumn<GestionEtudiantsViewModel, String> col_sexe;
-
-    @FXML
-    private MenuItem supprimer;
-
     //*****************************************************
 
     //****************** Menu ************************
@@ -781,14 +744,7 @@ public class Controller implements Initializable {
     @FXML
     public void panelGestionEtudiant_click(ActionEvent e) {
         GererEffect(btnGestion);
-        panelEtudiant.toFront();
-        btnClose.toFront();
-        btnMinimize.toFront();
-    }
-
-    @FXML
-    private void gestionGroupe_click(ActionEvent e) {
-        Navigator.open("GestionGroupe", StageStyle.TRANSPARENT);
+        afficher("Etudiants");
     }
 
     @FXML
@@ -828,122 +784,6 @@ public class Controller implements Initializable {
         contenu.toFront();
         btnClose.toFront();
         btnMinimize.toFront();
-    }
-
-    @FXML
-    private void supprimer_click() {
-        GestionEtudiantsViewModel etudiant = (GestionEtudiantsViewModel) tableView_GestionEtudiant.getSelectionModel().getSelectedItem();
-        if (etudiant == null) {
-            System.out.println("aucun etudiant a supprimer !");
-            return;
-        }
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Supression d'un étudiant !");
-        alert.setContentText("Etes vous totalement sur de vouloir supprimer l'étudiant <" + etudiant.getCode_massar() + "-" + etudiant.getNom() + " " + etudiant.getPrenom() + "> ??\n Toutes ses notes seront ainsi supprimer !!");
-        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
-        alert.setHeight(400);
-        Optional<ButtonType> reponse = alert.showAndWait();
-        if (reponse.get().equals(ButtonType.OK)) {
-            try {
-                Connection connection = Database.connect();
-                Statement sqlCommand = connection.createStatement();
-                sqlCommand.execute
-                        (
-                                String.format
-                                        (
-                                                "delete from note where etudiant_ = '%s' ;" +
-                                                        "delete from etudiant where code_massar = '%s';",
-                                                etudiant.getCode_massar(), etudiant.getCode_massar()
-                                        )
-                        );
-                tableView_GestionEtudiant.getItems().remove(tableView_GestionEtudiant.getSelectionModel().getSelectedItem());
-                tableView_GestionEtudiant.refresh();
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    private void PanelGestionEtudiant_Load() {
-        try {
-            Connection connection = Database.connect();
-            Statement stmGrp = connection.createStatement();
-            ResultSet reader = stmGrp.executeQuery("select * from GROUPE");
-            ObservableList groupes = FXCollections.observableArrayList();
-            while (reader.next()) {
-                String groupe = reader.getString("libelle_grp");
-                groupes.add("Groupe " + groupe);
-            }
-            CB_grp_gestionEtudiant.setItems(groupes);
-        } catch (SQLException sqlE) {
-            sqlE.printStackTrace();
-        }
-        tableView_GestionEtudiant.setEditable(true);
-
-        col_nom.setCellFactory(TextFieldTableCell.forTableColumn());
-        col_nom.setOnEditCommit(e ->
-                this.Update_Data("nom",
-                        e.getNewValue(),
-                        e.getTableView().getItems().get(e.getTablePosition().getRow()).getCode_massar()));
-
-        col_prenom.setCellFactory(TextFieldTableCell.forTableColumn());
-        col_prenom.setOnEditCommit(e ->
-                this.Update_Data("prenom",
-                        e.getNewValue(),
-                        e.getTableView().getItems().get(e.getTablePosition().getRow()).getCode_massar()));
-
-        col_mail.setCellFactory(TextFieldTableCell.forTableColumn());
-        col_mail.setOnEditCommit(e ->
-                this.Update_Data("email",
-                        e.getNewValue(),
-                        e.getTableView().getItems().get(e.getTablePosition().getRow()).getCode_massar()));
-
-        col_tlph.setCellFactory(TextFieldTableCell.forTableColumn());
-        col_tlph.setOnEditCommit(e ->
-                this.Update_Data("telephone",
-                        e.getNewValue(),
-                        e.getTableView().getItems().get(e.getTablePosition().getRow()).getCode_massar()));
-
-        col_doublant.setCellFactory(TextFieldTableCell.forTableColumn());
-        col_doublant.setOnEditCommit(e ->
-                this.Update_Data("a_deja_redouble",
-                        e.getNewValue(),
-                        e.getTableView().getItems().get(e.getTablePosition().getRow()).getCode_massar()));
-
-        col_adrs.setCellFactory(TextFieldTableCell.forTableColumn());
-        col_adrs.setOnEditCommit(e ->
-                this.Update_Data("adresse",
-                        e.getNewValue(),
-                        e.getTableView().getItems().get(e.getTablePosition().getRow()).getCode_massar()));
-
-        col_sexe.setCellFactory(TextFieldTableCell.forTableColumn());
-        col_sexe.setOnEditCommit(e ->
-                this.Update_Data("sexe",
-                        e.getNewValue(),
-                        e.getTableView().getItems().get(e.getTablePosition().getRow()).getCode_massar()));
-    }
-
-    private void Update_Data(String champs, String data, String id) {
-        Object valeur = data;
-        if (champs.equals("a_deja_redouble")) {
-            valeur = data.equals("oui");
-        }
-        try {
-            Connection connection = Database.connect();
-            Statement sqlCommand = connection.createStatement();
-            sqlCommand.executeUpdate
-                    (
-                            String.format
-                                    (
-                                            "update etudiant set %s = '%s' where code_massar = '%s'",
-                                            champs,
-                                            valeur,
-                                            id
-                                    )
-                    );
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
     }
 
     private void Form_Load() {
@@ -1030,7 +870,6 @@ public class Controller implements Initializable {
         Navigator.setContenu(contenu);
         Form_Load();
         alertPanel_Load();
-        PanelGestionEtudiant_Load();
         PanelGestionNotes_Load();
 
         if (Session.est(Role.ETUDIANT)) {
@@ -1104,46 +943,6 @@ public class Controller implements Initializable {
         } catch (SQLException ex) {
 
             ex.printStackTrace();
-        }
-    }
-
-    @FXML
-    public void CB_grp_gestionEtudiant_selected(ActionEvent actionEvent) {
-        tableView_GestionEtudiant.getItems().clear();
-        int id_grp = CB_grp_gestionEtudiant.getSelectionModel().getSelectedIndex() + 1;
-
-        try {
-            Connection connection = Database.connect();
-            Statement sqlCommand = connection.createStatement();
-            ResultSet dataReader = sqlCommand.executeQuery("select et.code_massar, et.prenom, et.nom, et.date_inscription, et.email, et.telephone, et.a_deja_redouble, et.sexe, et.adresse\n" +
-                    "from etudiant et inner join groupe grp on et.groupe# = grp.id_groupe\n" +
-                    "where grp.id_groupe = " + id_grp);
-
-            while (dataReader.next()) {
-                String code_massar = dataReader.getString("code_massar");
-                String prenom = dataReader.getString("prenom");
-                String nom = dataReader.getString("nom");
-                Date date_inscription = dataReader.getDate("date_inscription");
-                String email = dataReader.getString("email");
-                String telephone = dataReader.getString("telephone");
-                String a_deja_redouble = dataReader.getBoolean("a_deja_redouble") ? "oui" : "non";
-                String sexe = dataReader.getString("sexe");
-                String adresse = dataReader.getString("adresse");
-                GestionEtudiantsViewModel etudiant = new GestionEtudiantsViewModel(
-                        code_massar,
-                        nom,
-                        prenom,
-                        date_inscription,
-                        email,
-                        telephone,
-                        a_deja_redouble,
-                        adresse,
-                        sexe
-                );
-                tableView_GestionEtudiant.getItems().add(etudiant);
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
         }
     }
 

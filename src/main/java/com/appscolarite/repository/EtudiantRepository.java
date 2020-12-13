@@ -9,8 +9,66 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 
 public class EtudiantRepository {
+
+    private static final Set<String> COLONNES_MODIFIABLES = Set.of("nom", "prenom", "email", "telephone", "a_deja_redouble", "adresse", "sexe");
+
+    public List<Etudiant> listerParGroupe(int groupeId) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement("select * from ETUDIANT where groupe# = ? order by code_massar")) {
+            statement.setInt(1, groupeId);
+            try (ResultSet rs = statement.executeQuery()) {
+                List<Etudiant> etudiants = new ArrayList<>();
+                while (rs.next()) {
+                    Etudiant etudiant = new Etudiant();
+                    etudiant.setCodeMassar(rs.getString("code_massar"));
+                    etudiant.setNom(rs.getString("nom"));
+                    etudiant.setPrenom(rs.getString("prenom"));
+                    etudiant.setDateInscription(rs.getObject("date_inscription", LocalDate.class));
+                    etudiant.setEmail(rs.getString("email"));
+                    etudiant.setTelephone(rs.getString("telephone"));
+                    etudiant.setRedoublant(rs.getBoolean("a_deja_redouble"));
+                    etudiant.setSexe(rs.getString("sexe"));
+                    etudiant.setAdresse(rs.getString("adresse"));
+                    etudiants.add(etudiant);
+                }
+                return etudiants;
+            }
+        }
+    }
+
+    public void modifierChamp(String codeMassar, String colonne, Object valeur) throws SQLException {
+        if (!COLONNES_MODIFIABLES.contains(colonne)) {
+            throw new IllegalArgumentException("Colonne non modifiable : " + colonne);
+        }
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement("update ETUDIANT set " + colonne + " = ? where code_massar = ?")) {
+            statement.setObject(1, valeur);
+            statement.setString(2, codeMassar);
+            statement.executeUpdate();
+        }
+    }
+
+    public void supprimer(String codeMassar) throws SQLException {
+        try (Connection connection = Database.connect()) {
+            connection.setAutoCommit(false);
+            try (PreparedStatement notes = connection.prepareStatement("delete from NOTE where etudiant_ = ?");
+                 PreparedStatement etudiant = connection.prepareStatement("delete from ETUDIANT where code_massar = ?")) {
+                notes.setString(1, codeMassar);
+                notes.executeUpdate();
+                etudiant.setString(1, codeMassar);
+                etudiant.executeUpdate();
+                connection.commit();
+            } catch (SQLException e) {
+                connection.rollback();
+                throw e;
+            }
+        }
+    }
 
     public Etudiant trouver(String codeMassar) throws SQLException {
         String sql = "select e.*, g.libelle_grp from ETUDIANT e left join GROUPE g on g.id_groupe = e.groupe# where e.code_massar = ?";
