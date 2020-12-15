@@ -4,6 +4,7 @@ import com.appscolarite.db.Database;
 import com.appscolarite.model.AlerteControle;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -11,6 +12,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AlerteRepository {
+
+    public void ajouter(AlerteControle alerte) throws SQLException {
+        String sql = "insert into ALERT_CONTROLE (groupe#, date_control, heure_debut, heure_fin, statut, description_control)"
+                + " values (?, ?, ?, ?, ?, ?)";
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, alerte.getGroupeId());
+            statement.setDate(2, Date.valueOf(alerte.getDate()));
+            statement.setString(3, alerte.getHeureDebut());
+            statement.setString(4, alerte.getHeureFin());
+            statement.setString(5, alerte.getStatut());
+            statement.setString(6, alerte.getDescription());
+            statement.executeUpdate();
+        }
+    }
 
     public List<AlerteControle> listerPourEtudiant(String codeMassar) throws SQLException {
         String sql = "select a.*, g.libelle_grp from ALERT_CONTROLE a"

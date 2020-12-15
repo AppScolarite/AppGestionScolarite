@@ -51,32 +51,6 @@ public class Controller implements Initializable {
 
     //*****************************************************
 
-    //*************** Alert control/Exam ******************
-
-    @FXML
-    private ComboBox cb_groupesAlert;
-
-    @FXML
-    private DatePicker date_control;
-
-    @FXML
-    private RadioButton radio_modif;
-
-    @FXML
-    private RadioButton radio_fix;
-
-    @FXML
-    private TextField heureDebut_controle;
-
-    @FXML
-    private TextField heureFin_controle;
-
-    @FXML
-    private TextArea txt_description;
-
-    @FXML
-    private Pane panelAlert;
-
     //*****************************************************
 
     //*****************************************************
@@ -869,7 +843,6 @@ public class Controller implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         Navigator.setContenu(contenu);
         Form_Load();
-        alertPanel_Load();
         PanelGestionNotes_Load();
 
         if (Session.est(Role.ETUDIANT)) {
@@ -905,70 +878,9 @@ public class Controller implements Initializable {
     }
 
     @FXML
-    private void exam_soumis(ActionEvent e) {
-
-        String statut = radio_modif.isSelected() ? radio_modif.getText() : radio_fix.getText();
-        try {
-            Connection connection = Database.connect();
-            Statement sqlCommand = connection.createStatement();
-            sqlCommand.execute
-                    (
-                            String.format
-                                    (
-                                            "INSERT INTO [dbo].[ALERT_CONTROLE]\n" +
-                                                    "           ([groupe#]\n" +
-                                                    "           ,[date_control]\n" +
-                                                    "           ,[heure_debut]\n" +
-                                                    "           ,[heure_fin]\n" +
-                                                    "           ,[statut]\n" +
-                                                    "           ,[description_control])\n" +
-                                                    "     VALUES\n" +
-                                                    "           (%d,CAST(N'%s' AS Date),'%s','%s','%s','%s')",
-                                            (cb_groupesAlert.getSelectionModel().getSelectedIndex() + 1),
-                                            date_control.getValue().toString(),
-                                            heureDebut_controle.getText(),
-                                            heureFin_controle.getText(),
-                                            statut,
-                                            "Par Mr/Mme " + Session.nomComplet() + "\n" + txt_description.getText().replace("'", "''")
-                                    )
-                    );
-            cb_groupesAlert.getSelectionModel().clearSelection();
-            date_control.setValue(null);
-            heureDebut_controle.setText("");
-            heureFin_controle.setText("");
-            radio_modif.setSelected(false);
-            radio_fix.setSelected(false);
-            txt_description.setText("");
-
-        } catch (SQLException ex) {
-
-            ex.printStackTrace();
-        }
-    }
-
-    @FXML
     public void btnAlert_click() {
         GererEffect(btnAlert);
-        panelAlert.toFront();
-        btnClose.toFront();
-        btnMinimize.toFront();
-    }
-
-    private void alertPanel_Load() {
-        try {
-            Connection connection = Database.connect();
-            Statement stmGrp = connection.createStatement();
-            ResultSet reader = stmGrp.executeQuery("select * from GROUPE");
-            ObservableList groupes = FXCollections.observableArrayList();
-            while (reader.next()) {
-                String groupe = reader.getString("libelle_grp");
-                groupes.add("Groupe " + groupe);
-            }
-
-            cb_groupesAlert.setItems(groupes);
-        } catch (SQLException sqlE) {
-            sqlE.printStackTrace();
-        }
+        afficher("AlerteControle");
     }
 
     @FXML
