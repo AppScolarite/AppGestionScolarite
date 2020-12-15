@@ -109,34 +109,6 @@ public class Controller implements Initializable {
     //******************** util ******************
 
     //************************
-    //***************** Gestion des notes *********
-
-    @FXML
-    private Pane panelNotesProf;
-
-    @FXML
-    public TableColumn<GestionNotesViewModel, String> col_codeMassar;
-
-    @FXML
-    public TableColumn<GestionNotesViewModel, String> col_nomComplet;
-
-    @FXML
-    public TableColumn<GestionNotesViewModel, String> col_cntrl1;
-
-    @FXML
-    public TableColumn<GestionNotesViewModel, String> col_cntrl2;
-
-    @FXML
-    public TableColumn<GestionNotesViewModel, String> col_cntrl3;
-
-    @FXML
-    public TableColumn<GestionNotesViewModel, String> col_moyenne;
-
-    @FXML
-    private TableView tableView_GestionNotes;
-
-    @FXML
-    private ComboBox CB_grp_gestionNotes;
 
     //**************Gestion Prof********************
     @FXML
@@ -704,9 +676,7 @@ public class Controller implements Initializable {
     @FXML
     public void GestionNote_Click(ActionEvent event) {
         GererEffect(btnListes);
-        panelNotesProf.toFront();
-        btnClose.toFront();
-        btnMinimize.toFront();
+        afficher("NotesProfesseur");
     }
 
     @FXML
@@ -764,86 +734,10 @@ public class Controller implements Initializable {
         userLBL.setText(Session.nomComplet());
     }
 
-    private void PanelGestionNotes_Load() {
-        try {
-            Connection connection = Database.connect();
-            Statement sqlCommand = connection.createStatement();
-            ResultSet dataReader = sqlCommand.executeQuery
-                    (
-                            String.format
-                                    (
-                                            "select grp.*\n" +
-                                                    "from groupe grp inner join enseignement en on grp.id_groupe = en.groupe#\n" +
-                                                    "where en.professeur# = '%s'",
-                                            Session.identifiant()
-                                    )
-                    );
-            ObservableList groupes = FXCollections.observableArrayList();
-            while (dataReader.next()) {
-                String groupe = dataReader.getString("libelle_grp");
-                groupes.add("Groupe " + groupe);
-            }
-            CB_grp_gestionNotes.setItems(groupes);
-
-            tableView_GestionNotes.setEditable(true);
-
-            col_cntrl1.setCellFactory(TextFieldTableCell.forTableColumn());
-            col_cntrl1.setOnEditCommit(e ->
-            {
-                e.getTableView().getItems().get(e.getTablePosition().getRow()).setControl_1(e.getNewValue());
-                e.getTableView().getItems().get(e.getTablePosition().getRow()).setMoyenne(
-                        this.Calculer_moyenne
-                                (
-                                        Double.parseDouble(e.getNewValue().toString()),
-                                        Double.parseDouble(e.getTableView().getItems().get(e.getTablePosition().getRow()).getControl_2().toString()),
-                                        Double.parseDouble(e.getTableView().getItems().get(e.getTablePosition().getRow()).getControl_3().toString())
-                                ));
-                tableView_GestionNotes.refresh();
-            });
-
-            col_cntrl2.setCellFactory(TextFieldTableCell.forTableColumn());
-            col_cntrl2.setOnEditCommit(e ->
-            {
-                e.getTableView().getItems().get(e.getTablePosition().getRow()).setControl_2(e.getNewValue());
-                e.getTableView().getItems().get(e.getTablePosition().getRow()).setMoyenne(
-                        this.Calculer_moyenne
-                                (
-                                        Double.parseDouble(e.getNewValue().toString()),
-                                        Double.parseDouble(e.getTableView().getItems().get(e.getTablePosition().getRow()).getControl_1().toString()),
-                                        Double.parseDouble(e.getTableView().getItems().get(e.getTablePosition().getRow()).getControl_3().toString())
-                                ));
-                tableView_GestionNotes.refresh();
-            });
-
-            col_cntrl3.setCellFactory(TextFieldTableCell.forTableColumn());
-            col_cntrl3.setOnEditCommit(e ->
-            {
-                e.getTableView().getItems().get(e.getTablePosition().getRow()).setControl_3(e.getNewValue());
-                e.getTableView().getItems().get(e.getTablePosition().getRow()).setMoyenne(
-                        this.Calculer_moyenne
-                                (
-                                        Double.parseDouble(e.getNewValue().toString()),
-                                        Double.parseDouble(e.getTableView().getItems().get(e.getTablePosition().getRow()).getControl_1().toString()),
-                                        Double.parseDouble(e.getTableView().getItems().get(e.getTablePosition().getRow()).getControl_2().toString())
-                                ));
-                tableView_GestionNotes.refresh();
-            });
-            tableView_GestionNotes.refresh();
-
-        } catch (SQLException sqlE) {
-            sqlE.printStackTrace();
-        }
-    }
-
-    private String Calculer_moyenne(Double note1, Double note2, Double note3) {
-        return (new DecimalFormat("###.##")).format((note1 + note2 + note3) / 3);
-    }
-
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         Navigator.setContenu(contenu);
         Form_Load();
-        PanelGestionNotes_Load();
 
         if (Session.est(Role.ETUDIANT)) {
             VboxMenu.getChildren().remove(btnListes);
@@ -883,82 +777,4 @@ public class Controller implements Initializable {
         afficher("AlerteControle");
     }
 
-    @FXML
-    public void CB_grp_gestionNotes_selected(ActionEvent actionEvent) {
-
-        tableView_GestionNotes.getItems().clear();
-        int id_grp = CB_grp_gestionNotes.getSelectionModel().getSelectedIndex() + 1;
-
-        try {
-            Connection connection = Database.connect();
-            Statement sqlCommand1 = connection.createStatement();
-            ResultSet dataReader1 = sqlCommand1.executeQuery
-                    (
-                            String.format
-                                    (
-                                            "select etd.code_massar, CONCAT(etd.prenom , ' ' , etd.nom) as nom_complet \n" +
-                                                    "from etudiant etd inner join groupe grp on etd.groupe# = grp.id_groupe\n" +
-                                                    "\t\t\t\t  inner join enseignement en on en.groupe# = grp.id_groupe\n" +
-                                                    "where grp.id_groupe = %d" +
-                                                    "\t  and en.professeur# = '%s'",
-                                            id_grp,
-                                            Session.identifiant()
-                                    )
-                    );
-
-            while (dataReader1.next()) {
-
-                String code_massar = dataReader1.getString("code_massar");
-                String nom_complet = dataReader1.getString("nom_complet");
-                Statement sqlCommand2 = connection.createStatement();
-                ResultSet dataReader2 = sqlCommand2.executeQuery
-                        (
-                                String.format
-                                        (
-                                                "select top 3 n.Valeur_Note \n" +
-                                                        "from note n\n" +
-                                                        "where n.etudiant_ = '%s'\n" +
-                                                        "and matiere# = (select top 1 en.matiere#\n" +
-                                                        "from professeur prof inner join ENSEIGNEMENT en on prof.Code_Pro_Nationnal = en.professeur#\n" +
-                                                        "where prof.Code_Pro_Nationnal = '%s')",
-                                                code_massar,
-                                                Session.identifiant()
-                                        )
-                        );
-                if (dataReader2.next()) {
-
-                    String note_1 = dataReader2.getString("Valeur_Note");
-                    dataReader2.next();
-                    String note_2 = dataReader2.getString("Valeur_Note");
-                    dataReader2.next();
-                    String note_3 = dataReader2.getString("Valeur_Note");
-                    String moyenne = this.Calculer_moyenne(Double.valueOf(note_1), Double.valueOf(note_2), Double.valueOf(note_3));
-                    GestionNotesViewModel etudiant = new GestionNotesViewModel(
-                            code_massar,
-                            nom_complet,
-                            note_1,
-                            note_2,
-                            note_3,
-                            moyenne
-                    );
-                    tableView_GestionNotes.getItems().add(etudiant);
-
-                } else {
-                    GestionNotesViewModel etudiant = new GestionNotesViewModel(
-                            code_massar,
-                            nom_complet,
-                            "0.00",
-                            "0.00",
-                            "0.00",
-                            "0.00"
-                    );
-                    tableView_GestionNotes.getItems().add(etudiant);
-                }
-            }
-        } catch (
-                SQLException e) {
-            e.printStackTrace();
-        }
-
-    }
 }
