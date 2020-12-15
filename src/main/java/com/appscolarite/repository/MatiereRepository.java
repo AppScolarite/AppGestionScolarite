@@ -13,14 +13,34 @@ import java.util.List;
 public class MatiereRepository {
 
     public List<Matiere> lister() throws SQLException {
+        return requete("select id_matiere, LBL_Matiere, Coeff from MATIERE order by id_matiere", null);
+    }
+
+    public List<Matiere> listerNonEnseignees() throws SQLException {
+        return requete("select id_matiere, LBL_Matiere, Coeff from MATIERE"
+                + " where id_matiere not in (select matiere# from ENSEIGNEMENT) order by id_matiere", null);
+    }
+
+    /** Matière enseignée par le professeur, ou null. */
+    public Matiere matiereDe(String codeProfesseur) throws SQLException {
+        List<Matiere> matieres = requete("select distinct m.id_matiere, m.LBL_Matiere, m.Coeff from MATIERE m"
+                + " join ENSEIGNEMENT en on en.matiere# = m.id_matiere where en.professeur# = ?", codeProfesseur);
+        return matieres.isEmpty() ? null : matieres.get(0);
+    }
+
+    private List<Matiere> requete(String sql, String parametre) throws SQLException {
         try (Connection connection = Database.connect();
-             PreparedStatement statement = connection.prepareStatement("select id_matiere, LBL_Matiere, Coeff from MATIERE order by id_matiere");
-             ResultSet rs = statement.executeQuery()) {
-            List<Matiere> matieres = new ArrayList<>();
-            while (rs.next()) {
-                matieres.add(new Matiere(rs.getInt("id_matiere"), rs.getString("LBL_Matiere"), rs.getInt("Coeff")));
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            if (parametre != null) {
+                statement.setString(1, parametre);
             }
-            return matieres;
+            try (ResultSet rs = statement.executeQuery()) {
+                List<Matiere> matieres = new ArrayList<>();
+                while (rs.next()) {
+                    matieres.add(new Matiere(rs.getInt("id_matiere"), rs.getString("LBL_Matiere"), rs.getInt("Coeff")));
+                }
+                return matieres;
+            }
         }
     }
 }

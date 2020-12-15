@@ -1,6 +1,8 @@
 package com.appscolarite.repository;
 
 import com.appscolarite.db.Database;
+import com.appscolarite.model.GestionProfViewModel;
+import com.appscolarite.model.Groupe;
 import com.appscolarite.model.Professeur;
 
 import java.sql.Connection;
@@ -9,6 +11,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ProfesseurRepository {
 
@@ -19,6 +23,25 @@ public class ProfesseurRepository {
             try (ResultSet rs = statement.executeQuery()) {
                 return rs.next() ? lire(rs) : null;
             }
+        }
+    }
+
+    /** Une ligne par enseignement (professeur, matière, groupe). */
+    public List<GestionProfViewModel> listerEnseignements() throws SQLException {
+        String sql = "select p.Code_Pro_Nationnal, p.Cin, concat(p.Nom, ' ', p.Prenom) as nom, p.Type_Contrat, m.LBL_Matiere, g.libelle_grp"
+                + " from PROFESSEUR p"
+                + " join ENSEIGNEMENT en on en.professeur# = p.Code_Pro_Nationnal"
+                + " join MATIERE m on m.id_matiere = en.matiere#"
+                + " join GROUPE g on g.id_groupe = en.groupe#";
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet rs = statement.executeQuery()) {
+            List<GestionProfViewModel> lignes = new ArrayList<>();
+            while (rs.next()) {
+                lignes.add(new GestionProfViewModel(rs.getString("Code_Pro_Nationnal"), rs.getString("Cin"), rs.getString("nom"),
+                        rs.getString("Type_Contrat"), rs.getString("LBL_Matiere"), rs.getString("libelle_grp")));
+            }
+            return lignes;
         }
     }
 
@@ -34,6 +57,76 @@ public class ProfesseurRepository {
             statement.setInt(2, matiereId);
             try (ResultSet rs = statement.executeQuery()) {
                 return rs.next() ? rs.getString("nom") : null;
+            }
+        }
+    }
+
+    public void ajouter(Professeur professeur, int matiereId, List<Groupe> groupes) throws SQLException {
+        String sql = "insert into PROFESSEUR (Cin, Nom, Prenom, Date_Naissance, Date_Commencement_Contrat, Type_Contrat, Email, Telephone,"
+                + " sexe, Adresse, Situation_Familliale, username, mot_de_passe, Code_Pro_Nationnal) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        enregistrer(sql, professeur, matiereId, groupes);
+    }
+
+    /** Met à jour la fiche et remplace ses enseignements par ceux donnés. */
+    public void modifier(Professeur professeur, int matiereId, List<Groupe> groupes) throws SQLException {
+        String sql = "update PROFESSEUR set Cin = ?, Nom = ?, Prenom = ?, Date_Naissance = ?, Date_Commencement_Contrat = ?, Type_Contrat = ?,"
+                + " Email = ?, Telephone = ?, sexe = ?, Adresse = ?, Situation_Familliale = ?, username = ?, mot_de_passe = ?"
+                + " where Code_Pro_Nationnal = ?";
+        enregistrer(sql, professeur, matiereId, groupes);
+    }
+
+    private void enregistrer(String sql, Professeur p, int matiereId, List<Groupe> groupes) throws SQLException {
+        try (Connection connection = Database.connect()) {
+            connection.setAutoCommit(false);
+            try (PreparedStatement fiche = connection.prepareStatement(sql);
+                 PreparedStatement anciens = connection.prepareStatement("delete from ENSEIGNEMENT where professeur# = ?");
+                 PreparedStatement enseignement = connection.prepareStatement(
+                         "insert into ENSEIGNEMENT (professeur#, groupe#, matiere#) values (?, ?, ?)")) {
+                fiche.setString(1, p.getCin());
+                fiche.setString(2, p.getNom());
+                fiche.setString(3, p.getPrenom());
+                fiche.setDate(4, Date.valueOf(p.getDateNaissance()));
+                fiche.setDate(5, Date.valueOf(p.getDateDebutContrat()));
+                fiche.setString(6, p.getTypeContrat());
+                fiche.setString(7, p.getEmail());
+                fiche.setString(8, p.getTelephone());
+                fiche.setString(9, p.getSexe());
+                fiche.setString(10, p.getAdresse());
+                fiche.setString(11, p.getSituationFamiliale());
+                fiche.setString(12, p.getUsername());
+                fiche.setString(13, p.getMotDePasse());
+                fiche.setString(14, p.getCode());
+                fiche.executeUpdate();
+
+                anciens.setString(1, p.getCode());
+                anciens.executeUpdate();
+                for (Groupe groupe : groupes) {
+                    enseignement.setString(1, p.getCode());
+                    enseignement.setInt(2, groupe.getId());
+                    enseignement.setInt(3, matiereId);
+                    enseignement.executeUpdate();
+                }
+                connection.commit();
+            } catch (SQLException e) {
+                connection.rollback();
+                throw e;
+            }
+        }
+    }
+
+    public void supprimer(String code) throws SQLException {
+        try (Connection connection = Database.connect()) {
+            connection.setAutoCommit(false);
+            try (PreparedStatement enseignements = connection.prepareStatement("delete from ENSEIGNEMENT where professeur# = ?");
+                 PreparedStatement professeur = connection.prepareStatement("delete from PROFESSEUR where Code_Pro_Nationnal = ?")) {
+                enseignements.setString(1, code);
+                enseignements.executeUpdate();
+                professeur.setString(1, code);
+                professeur.executeUpdate();
+                connection.commit();
+            } catch (SQLException e) {
+                connection.rollback();
+                throw e;
             }
         }
     }

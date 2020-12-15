@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.ContextMenu?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<Pane prefHeight="680.0" prefWidth="922.0" style="-fx-background-color: #fff;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.ListeProfesseursController">
+    <children>
+        <Button layoutX="23.0" layoutY="621.0" mnemonicParsing="false" onAction="#backGestionProf_click" prefHeight="17.0" prefWidth="106.0" stylesheets="@../css/LoginStyling.css" text="Retour">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Button>
+        <TableView fx:id="TableViewProfs" editable="true" layoutX="10.0" layoutY="117.0" prefHeight="461.0" prefWidth="903.0">
+            <columns>
+                <TableColumn fx:id="col_codeProf" editable="false" prefWidth="146.0" text="Code Prof" />
+                <TableColumn fx:id="col_CIN" editable="false" prefWidth="90.33331298828125" text="CIN" />
+                <TableColumn fx:id="col_NomComplet" editable="false" prefWidth="182.0" text="Nom Complet" />
+                <TableColumn fx:id="col_typeContrat" editable="false" minWidth="0.0" prefWidth="142.33331298828125" text="Type contrat" />
+                <TableColumn fx:id="col_matiere" editable="true" prefWidth="158.3333740234375" text="Matière" />
+                <TableColumn fx:id="col_groupe" editable="true" prefWidth="186.6666259765625" text="Groupe" />
+            </columns>
+            <effect>
+                <DropShadow color="#24acf2" />
+            </effect>
+            <contextMenu>
+                <ContextMenu>
+                    <items>
+                        <MenuItem fx:id="supprimerProf" mnemonicParsing="false" onAction="#supprimerProf" text="Suprimer" />
+                    </items>
+                </ContextMenu>
+            </contextMenu>
+        </TableView>
+        <Label layoutX="264.0" layoutY="33.0" text="La liste des professeurs" textFill="#6f6f6f" underline="true">
+            <font>
+                <Font name="Russo One" size="29.0" />
+            </font>
+        </Label>
+    </children>
+</Pane>
