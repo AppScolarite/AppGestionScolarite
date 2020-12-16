@@ -28,6 +28,23 @@ public class MatiereRepository {
         return matieres.isEmpty() ? null : matieres.get(0);
     }
 
+    public void ajouter(String libelle, int coefficient) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement("insert into MATIERE (LBL_Matiere, Date_Ajout, Coeff) values (?, getdate(), ?)")) {
+            statement.setString(1, libelle);
+            statement.setInt(2, coefficient);
+            statement.executeUpdate();
+        }
+    }
+
+    public void supprimer(int id) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement("delete from MATIERE where id_matiere = ?")) {
+            statement.setInt(1, id);
+            statement.executeUpdate();
+        }
+    }
+
     private List<Matiere> requete(String sql, String parametre) throws SQLException {
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement(sql)) {

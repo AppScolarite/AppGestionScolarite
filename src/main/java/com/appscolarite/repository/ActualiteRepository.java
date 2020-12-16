@@ -25,4 +25,15 @@ public class ActualiteRepository {
             return actualites;
         }
     }
+
+    public void ajouter(String sujet, String description, int personnelId) throws SQLException {
+        String sql = "insert into ACTUALITE (sujet, description_actualite, ajoute_par_personnel#) values (?, ?, ?)";
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, sujet);
+            statement.setString(2, description);
+            statement.setInt(3, personnelId);
+            statement.executeUpdate();
+        }
+    }
 }

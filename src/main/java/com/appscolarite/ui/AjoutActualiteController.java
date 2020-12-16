@@ -1,72 +1,48 @@
 package com.appscolarite.ui;
 
 import com.appscolarite.Session;
-import com.appscolarite.db.Database;
-import javafx.event.ActionEvent;
+import com.appscolarite.repository.ActualiteRepository;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import javafx.scene.input.KeyEvent;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 public class AjoutActualiteController {
 
-    Stage stage;
-
     @FXML
     private TextArea txt_Description;
-
     @FXML
     private Label lbl_limit;
-
     @FXML
     private Button btn_send;
-
     @FXML
     private TextField txt_Sujet;
 
     @FXML
-    private void btnClose_Click(ActionEvent e) {
-        stage = (Stage) ((Button) e.getSource()).getScene().getWindow();
-        stage.close();
+    private void btnClose_Click() {
+        ((Stage) btn_send.getScene().getWindow()).close();
     }
 
     @FXML
-    private void btn_send_click(ActionEvent e) {
-        try {
-            Connection connection = Database.connect();
-            Statement sqlCommand = connection.createStatement();
-            sqlCommand.execute
-                    (
-                            String.format
-                                    (
-                                            "insert into ACTUALITE(sujet,description_actualite,ajoute_par_personnel#)\n" +
-                                                    "values('%s','%s',%d)",
-                                            txt_Sujet.getText(),
-                                            txt_Description.getText(),
-                                            Integer.parseInt(Session.identifiant())
-                                    )
-                    );
-            btnClose_Click(e);
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }
+    private void btn_send_click() throws SQLException {
+        new ActualiteRepository().ajouter(txt_Sujet.getText(), txt_Description.getText(), Integer.parseInt(Session.identifiant()));
+        btnClose_Click();
     }
 
     @FXML
-    private void description_keyPressed(KeyEvent e) {
-        if (txt_Description.getText().length() + 1 <= 0 || txt_Description.getText().length() + 1 > 250) {
+    private void description_keyPressed() {
+        int restants = 250 - (txt_Description.getText().length() + 1);
+        if (restants < 0) {
             btn_send.setDisable(true);
             lbl_limit.setTextFill(Color.RED);
         } else {
             lbl_limit.setTextFill(Color.valueOf("#0075f3"));
-            Integer calcul_char = 250 - (txt_Description.getText().length() + 1);
-            lbl_limit.setText(calcul_char.toString());
+            lbl_limit.setText(String.valueOf(restants));
         }
     }
 }
