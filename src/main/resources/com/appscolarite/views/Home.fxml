@@ -35,8 +35,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="676.0" prefWidth="1275.0" style="-fx-background-color: #8560FF; -fx-background-radius: 30px; -fx-border-radius: 30px;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.Controller">
-    <!-- <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="676.0" prefWidth="1212.0" style="-fx-background-color: #8560FF;" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.Controller"> -->
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="676.0" prefWidth="1275.0" style="-fx-background-color: #8560FF; -fx-background-radius: 30px; -fx-border-radius: 30px;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.HomeController">
     <children>
         <VBox fx:id="VboxMenu" alignment="TOP_CENTER" prefHeight="667.0" prefWidth="258.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="9.0" AnchorPane.topAnchor="0.0">
             <children>
@@ -56,7 +55,7 @@
                         <Font name="Cambria Bold Italic" size="14.0" />
                     </font>
                 </Label>
-                <Button fx:id="btnAccueil" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#btnAccueil_click" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Accueil" visible="true">
+                <Button fx:id="btnAccueil" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#afficherAccueil" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Accueil" visible="true">
                     <graphic>
                         <ImageView fitHeight="40.0" fitWidth="102.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -79,7 +78,7 @@
                 </Button>
                 <!--                <Region prefHeight="20" VBox.vgrow="ALWAYS" />-->
 
-                <Button fx:id="btnProfil_etd" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#profil_show" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Mon profil">
+                <Button fx:id="btnProfil_etd" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#afficherProfil" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Mon profil">
                     <graphic>
                         <ImageView fitHeight="40.0" fitWidth="102.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -102,7 +101,7 @@
                 </Button>
                 <!--                <Region prefHeight="20" VBox.vgrow="ALWAYS" />-->
 
-                <Button fx:id="btnGestion" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#panelGestionEtudiant_click" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Etudiants" visible="false">
+                <Button fx:id="btnGestion" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#afficherEtudiants" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Etudiants" visible="false">
                     <graphic>
                         <ImageView fitHeight="40.0" fitWidth="102.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -122,7 +121,7 @@
                 </Button>
                 <!--                <Region prefHeight="20" VBox.vgrow="ALWAYS" />-->
 
-                <Button fx:id="btnGestionProf" alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutX="10.0" layoutY="260.0" mnemonicParsing="false" onAction="#gestionProf_click" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Professeurs" visible="false">
+                <Button fx:id="btnGestionProf" alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutX="10.0" layoutY="260.0" mnemonicParsing="false" onAction="#afficherProfesseurs" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Professeurs" visible="false">
                     <graphic>
                         <ImageView fitHeight="40.0" fitWidth="102.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -142,7 +141,7 @@
                 </Button>
                 <!--                <Region prefHeight="20" VBox.vgrow="ALWAYS" />-->
 
-                <Button fx:id="btnListes" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#GestionNote_Click" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Notes" textFill="#e7e5e5" visible="false">
+                <Button fx:id="btnListes" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#afficherNotesProfesseur" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Notes" textFill="#e7e5e5" visible="false">
                     <graphic>
                         <ImageView fitHeight="40.0" fitWidth="102.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -165,7 +164,7 @@
                 </Button>
                 <!--                <Region prefHeight="20" VBox.vgrow="ALWAYS" />-->
 
-                <Button fx:id="btnStatistiques" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#statistiquePersonnel_Click" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Statistiques " visible="false">
+                <Button fx:id="btnStatistiques" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#afficherStatistiquesAdmin" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Statistiques " visible="false">
                     <graphic>
                         <ImageView fitHeight="40.0" fitWidth="102.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -185,7 +184,7 @@
                 </Button>
                 <!--                <Region prefHeight="20" VBox.vgrow="ALWAYS" />-->
 
-                <Button fx:id="btnStatistiquesetudiant" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#btnStatistiquesetudiant_click" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Statistiques " visible="false">
+                <Button fx:id="btnStatistiquesetudiant" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#afficherStatistiquesEtudiant" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Statistiques " visible="false">
                     <graphic>
                         <ImageView fitHeight="40.0" fitWidth="102.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -205,7 +204,7 @@
                 </Button>
                 <!--                <Region prefHeight="20" VBox.vgrow="ALWAYS" />-->
 
-                <Button fx:id="btnAlert" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#btnAlert_click" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Control" visible="false">
+                <Button fx:id="btnAlert" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#afficherAlerteControle" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Control" visible="false">
                     <graphic>
                         <ImageView fitHeight="40.0" fitWidth="102.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -225,7 +224,7 @@
                 </Button>
                 <!--                <Region prefHeight="20" VBox.vgrow="ALWAYS" />-->
 
-                <Button fx:id="btnNotes" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#btnNotes_click" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Mes notes" visible="false">
+                <Button fx:id="btnNotes" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#afficherMesNotes" prefHeight="42.0" prefWidth="178.0" stylesheets="@../css/style.css" text="Mes notes" visible="false">
                     <graphic>
                         <ImageView fitHeight="40.0" fitWidth="102.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -246,7 +245,7 @@
                 <!--                <Region prefHeight="20" VBox.vgrow="ALWAYS" />-->
 
                 <Region VBox.vgrow="ALWAYS" />
-                <Button fx:id="btnLogOut" alignment="BASELINE_LEFT" graphicTextGap="22.0" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#logOut_Click" prefHeight="31.0" prefWidth="198.0" stylesheets="@../css/style.css" text="Se déconnécter" underline="true">
+                <Button fx:id="btnLogOut" alignment="BASELINE_LEFT" graphicTextGap="22.0" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#deconnecter" prefHeight="31.0" prefWidth="198.0" stylesheets="@../css/style.css" text="Se déconnécter" underline="true">
                     <graphic>
                         <ImageView fitHeight="23.0" fitWidth="27.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -269,14 +268,14 @@
         <Pane layoutX="259.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="676.0" prefWidth="71.0" style="-fx-background-color: white; -fx-border-radius: 30px; -fx-background-radius: 30px;" />
         <Pane layoutX="1180.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="676.0" prefWidth="71.0" style="-fx-background-color: white; -fx-border-radius: 30px; -fx-background-radius: 30px;" />
         <Pane fx:id="contenu" layoutX="289.0" layoutY="-4.0" prefHeight="680.0" prefWidth="922.0" />
-        <Button fx:id="btnClose" alignment="BASELINE_LEFT" graphicTextGap="22.0" layoutX="1206.0" layoutY="7.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#btnClose_Click" prefHeight="25.0" prefWidth="29.0" style="-fx-background-color: transparent; -fx-padding: 0;" stylesheets="@../css/style.css">
+        <Button fx:id="btnClose" alignment="BASELINE_LEFT" graphicTextGap="22.0" layoutX="1206.0" layoutY="7.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#fermer" prefHeight="25.0" prefWidth="29.0" style="-fx-background-color: transparent; -fx-padding: 0;" stylesheets="@../css/style.css">
             <graphic>
                 <ImageView fitHeight="29.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
                     <Image backgroundLoading="true" url="@../images/HboxIcons/close.png" />
                 </ImageView>
             </graphic>
         </Button>
-        <Button fx:id="btnMinimize" alignment="BASELINE_LEFT" graphicTextGap="22.0" layoutX="1173.0" layoutY="7.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#btnMinimize_Click" prefHeight="25.0" prefWidth="29.0" style="-fx-background-color: transparent; -fx-padding: 0;" stylesheets="@../css/style.css">
+        <Button fx:id="btnMinimize" alignment="BASELINE_LEFT" graphicTextGap="22.0" layoutX="1173.0" layoutY="7.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#reduire" prefHeight="25.0" prefWidth="29.0" style="-fx-background-color: transparent; -fx-padding: 0;" stylesheets="@../css/style.css">
             <graphic>
                 <ImageView fx:id="imgViewMinimize" fitHeight="29.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
                     <image>
