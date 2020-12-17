@@ -22,6 +22,16 @@ public class GroupeRepository {
                 + " where en.professeur# = ? order by g.id_groupe", codeProfesseur);
     }
 
+    public void ajouter(int brancheId, int niveauId, String libelle) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement("insert into GROUPE (branche#, niveau#, libelle_grp) values (?, ?, ?)")) {
+            statement.setInt(1, brancheId);
+            statement.setInt(2, niveauId);
+            statement.setString(3, libelle);
+            statement.executeUpdate();
+        }
+    }
+
     private List<Groupe> requete(String sql, String parametre) throws SQLException {
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement(sql)) {

@@ -1,22 +1,20 @@
 package com.appscolarite.ui;
 
-import com.appscolarite.db.Database;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
-import javafx.event.EventType;
+import com.appscolarite.model.Branche;
+import com.appscolarite.model.Matiere;
+import com.appscolarite.model.Niveau;
+import com.appscolarite.repository.BrancheRepository;
+import com.appscolarite.repository.GroupeRepository;
+import com.appscolarite.repository.MatiereRepository;
+import com.appscolarite.repository.NiveauRepository;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
@@ -24,272 +22,107 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 import java.net.URL;
-import java.sql.Connection;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ResourceBundle;
 
 public class GestionGroupeController implements Initializable {
 
-    private Stage stage;
-
+    @FXML
+    private ComboBox<Matiere> cb_branche;
+    @FXML
+    private ComboBox<Branche> cb_brc;
+    @FXML
+    private ComboBox<Niveau> cb_niveau;
     @FXML
     private FlowPane floawLayout_matiere;
-
-    @FXML
-    private FlowPane floawLayout_prof;
-
-    @FXML
-    private ImageView id_refresh;
-
-    @FXML
-    private ComboBox<String> cb_branche;
-    ObservableList<String> Mt_list = FXCollections.observableArrayList();
-
-    @FXML
-    private ComboBox<String> cb_prof;
-    ObservableList<String> Pr_list = FXCollections.observableArrayList();
-
-
-
-    @FXML
-    private ComboBox<String> cb_brc;
-    ObservableList<String> Br_list = FXCollections.observableArrayList();
-
-    @FXML
-    private ComboBox<String> cb_niveau;
-    ObservableList<String> Nv_list = FXCollections.observableArrayList();
-
     @FXML
     private TextField titleGrp;
-
     @FXML
     private TextField mg_txt;
-
     @FXML
     private TextField title;
 
-    @FXML
-    private Button btn_ajt;
-
-
-    @FXML
-    private void btnClose_Click(ActionEvent e) {
-        stage = (Stage) ((Button) e.getSource()).getScene().getWindow();
-        stage.close();
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        floawLayout_matiere.setHgap(10);
+        floawLayout_matiere.setVgap(10);
+        charger();
     }
 
+    private void charger() {
+        try {
+            cb_branche.getItems().setAll(new MatiereRepository().lister());
+            cb_brc.getItems().setAll(new BrancheRepository().lister());
+            cb_niveau.getItems().setAll(new NiveauRepository().lister());
+            floawLayout_matiere.getChildren().clear();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 
     @FXML
     private void cb_branche_selected() {
-
-        //bach yjib title
         title.setText(titleGrp.getText());
+        Matiere matiere = cb_branche.getValue();
+        if (matiere == null) {
+            return;
+        }
+        Label pastille = new Label(matiere.getLibelle());
+        pastille.setAlignment(Pos.CENTER);
+        pastille.setFont(Font.font("System", FontWeight.BOLD, 12));
+        pastille.setPrefHeight(18.0);
+        pastille.setPrefWidth(pastille.getText().length() + 80);
+        pastille.setBackground(new Background(new BackgroundFill(Color.DODGERBLUE, new CornerRadii(30), Insets.EMPTY)));
+        pastille.setOnMouseClicked(e -> {
+            floawLayout_matiere.getChildren().remove(pastille);
+            cb_branche.getItems().add(matiere);
+        });
+        floawLayout_matiere.getChildren().add(pastille);
+        Platform.runLater(() -> {
+            cb_branche.getItems().remove(matiere);
+            cb_branche.getSelectionModel().clearSelection();
+        });
+    }
 
-        if (!cb_branche.getSelectionModel().getSelectedItem().equals("-Choisir-")) {
-            Label label = new Label();
-            label.setText(cb_branche.getSelectionModel().getSelectedItem());
-            label.setAlignment(Pos.CENTER);
-            label.setFont(Font.font("System", FontWeight.BOLD, 12));
-            label.setTextAlignment(TextAlignment.CENTER);
-            label.setPrefHeight(18.0);
-            label.setPrefWidth(label.getText().length() + 80);
-            label.setOnMouseClicked(new EventHandler<MouseEvent>() {
-                @Override
-                public void handle(MouseEvent mouseEvent) {
-                    matiere_click(mouseEvent);
-                }
-            });
-            CornerRadii radius = new CornerRadii(30);
-            label.setBackground(new Background(new BackgroundFill(Color.DODGERBLUE, radius, Insets.EMPTY)));
-            floawLayout_matiere.setHgap(10);
-            floawLayout_matiere.setVgap(10);
-            floawLayout_matiere.getChildren().add(label);
-
-            cb_branche.setOnAction(null);
-            cb_branche.getItems().remove(cb_branche.getSelectionModel().getSelectedItem().toString());
-            cb_branche.getSelectionModel().selectFirst();
-            cb_branche.setOnAction(new EventHandler<ActionEvent>() {
-                @Override
-                public void handle(ActionEvent actionEvent) {
-                    cb_branche_selected();
-                }
-            });
+    @FXML
+    private void Br_Selected() {
+        Branche branche = cb_brc.getValue();
+        if (branche != null) {
+            mg_txt.setText(String.valueOf(branche.getPrerequisNote()));
         }
     }
 
     @FXML
-    public void matiere_click(MouseEvent e) {
-        cb_branche.getItems().add(((Label) e.getSource()).getText());
-        this.floawLayout_matiere.getChildren().remove(e.getSource());
+    private void Nouveau() throws SQLException {
+        new GroupeRepository().ajouter(cb_brc.getValue().getId(), cb_niveau.getValue().getId(), titleGrp.getText());
     }
 
     @FXML
-    public void btn_gestion_matiere_click(MouseEvent e) {
+    private void btn_gestion_matiere_click() {
         Navigator.open("GestionMatiere", StageStyle.TRANSPARENT);
     }
 
-
-
     @FXML
-    public void Br_Selected(ActionEvent event) throws SQLException {
-
-        String lib_brc = cb_brc.getSelectionModel().getSelectedItem().toString();
-        Connection cnx = Database.connect();
-        Statement stm = cnx.createStatement();
-        ResultSet rs = stm.executeQuery(
-                String.format(
-                        "select prerequis_note \n" + "from BRANCHE \n" + "where libelle_branche='%s' \n", lib_brc
-                )
-        );
-        if (rs.next()) {
-            String requis = rs.getString("prerequis_note");
-            mg_txt.setText(requis);
-        }
-
-    }
-
-    @FXML
-    public void btn_gestion_branche_click(MouseEvent e) {
+    private void btn_gestion_branche_click() {
         Navigator.open("GestionBranche", StageStyle.TRANSPARENT);
     }
 
-
-
     @FXML
-    void actualiser(MouseEvent event) {
-
-        try {
-            Connection con = Database.connect();
-            String sql = "SELECT  LBL_Matiere FROM MATIERE ";
-            ResultSet rs = con.createStatement().executeQuery(sql);
-            while (rs.next()) {
-                Mt_list.add(rs.getString("LBL_Matiere"));
-            }
-            cb_branche.setItems(Mt_list);
-        } catch (Exception e) {
-            // TODO: handle exception
-        }
-
-        try {
-            Connection con = Database.connect();
-            String sql = "SELECT  libelle_branche FROM branche ";
-            ResultSet rs = con.createStatement().executeQuery(sql);
-            while (rs.next()) {
-                Br_list.add(rs.getString("libelle_branche"));
-            }
-            cb_brc.setItems(Br_list);
-        } catch (Exception e) {
-            // TODO: handle exception
-        }
-
-        try {
-            Connection con = Database.connect();
-            String sql = "SELECT  libelle_niveau FROM niveau ";
-            ResultSet rs = con.createStatement().executeQuery(sql);
-            while (rs.next()) {
-                Nv_list.add(rs.getString("libelle_niveau"));
-            }
-            cb_niveau.setItems(Nv_list);
-        } catch (Exception e) {
-            // TODO: handle exception
-        }
-
-
-    }
-
-
-
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
-
-        try {
-            Connection con = Database.connect();
-            String sql = "SELECT  LBL_Matiere FROM MATIERE ";
-            ResultSet rs = con.createStatement().executeQuery(sql);
-            while (rs.next()) {
-                Mt_list.add(rs.getString("LBL_Matiere"));
-            }
-            cb_branche.setItems(Mt_list);
-        } catch (Exception e) {
-            // TODO: handle exception
-        }
-
-        try {
-            Connection con = Database.connect();
-            String sql = "SELECT  libelle_branche FROM branche ";
-            ResultSet rs = con.createStatement().executeQuery(sql);
-            while (rs.next()) {
-                Br_list.add(rs.getString("libelle_branche"));
-            }
-            cb_brc.setItems(Br_list);
-        } catch (Exception e) {
-            // TODO: handle exception
-        }
-
-        try {
-            Connection con = Database.connect();
-            String sql = "SELECT  libelle_niveau FROM niveau ";
-            ResultSet rs = con.createStatement().executeQuery(sql);
-            while (rs.next()) {
-                Nv_list.add(rs.getString("libelle_niveau"));
-            }
-            cb_niveau.setItems(Nv_list);
-        } catch (Exception e) {
-            // TODO: handle exception
-        }
-
-        try {
-            Connection con = Database.connect();
-            String sql = "SELECT  Nom FROM PROFESSEUR ";
-            ResultSet rs = con.createStatement().executeQuery(sql);
-            while (rs.next()) {
-                Pr_list.add(rs.getString("Nom"));
-            }
-            cb_prof.setItems(Pr_list);
-        } catch (Exception e) {
-            // TODO: handle exception
-        }
-
-
-
+    private void actualiser() {
+        charger();
     }
 
     @FXML
-    public void refresh_click(MouseEvent mouseEvent) {
+    private void refresh_click() {
+        charger();
     }
 
-    public void Nouveau(ActionEvent actionEvent) {
-        try {
-            Connection conection = Database.connect();
-            Statement sqlCommand = conection.createStatement();
-            sqlCommand.execute
-                    (
-                            String.format
-                                    (
-                                            "INSERT INTO Groupe values (%d,%d,'%s')",
-                                            (cb_brc.getSelectionModel().getSelectedIndex() + 1),
-                                            (cb_niveau.getSelectionModel().getSelectedIndex() + 1),
-                                            titleGrp.getText()
-                                    )
-                    );
-            sqlCommand = conection.createStatement();
-            sqlCommand.execute
-                    (
-                            String.format
-                                    (
-                                            ""
-                                    )
-                    );
-
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }
+    @FXML
+    private void btnClose_Click() {
+        ((Stage) title.getScene().getWindow()).close();
     }
 }

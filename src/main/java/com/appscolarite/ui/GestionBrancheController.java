@@ -1,150 +1,85 @@
 package com.appscolarite.ui;
 
-import com.appscolarite.db.Database;
-import com.appscolarite.model.GestionBrancheViewModel;
-import com.appscolarite.model.GestionProfViewModel;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
+import com.appscolarite.model.Branche;
+import com.appscolarite.repository.BrancheRepository;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 
 import java.net.URL;
-import java.sql.Connection;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-import java.util.Optional;
 import java.util.ResourceBundle;
 
 public class GestionBrancheController implements Initializable {
 
-
-    Stage stage;
     @FXML
-    private TableView<GestionBrancheViewModel> brancheTableView;
-
+    private TableView<Branche> brancheTableView;
     @FXML
-    private TableColumn<GestionBrancheViewModel, Integer> refbranche_col;
-
+    private TableColumn<Branche, Integer> refbranche_col;
     @FXML
-    private TableColumn<GestionBrancheViewModel, String> libelle_col;
-
+    private TableColumn<Branche, String> libelle_col;
     @FXML
-    private TableColumn<GestionBrancheViewModel, String> detail_col;
-
+    private TableColumn<Branche, String> detail_col;
     @FXML
     private TextField txt_branche;
-
     @FXML
     private TextField txt_seuil;
-
     @FXML
     private TextArea txt_description;
 
-    @FXML
-    private void btnClose_clicked(MouseEvent e) {
-        stage = (Stage) ((ImageView) e.getSource()).getScene().getWindow();
-        stage.close();
-    }
+    private final BrancheRepository branches = new BrancheRepository();
 
     @Override
-    public void initialize(URL url, ResourceBundle resourceBundle)   {
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        refbranche_col.setCellValueFactory(new PropertyValueFactory<>("id"));
+        libelle_col.setCellValueFactory(new PropertyValueFactory<>("libelle"));
+        detail_col.setCellValueFactory(new PropertyValueFactory<>("description"));
+        charger();
+    }
+
+    private void charger() {
         try {
-            listerBranche();
-        }catch (SQLException q){
-
+            brancheTableView.getItems().setAll(branches.lister());
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
     }
 
-    ObservableList<GestionBrancheViewModel> Branches() throws SQLException {
-        Connection connection = Database.connect();
-        ObservableList<GestionBrancheViewModel> branches = FXCollections.observableArrayList();
-
-        Statement statement = connection.createStatement();
-        ResultSet resultSet = statement.executeQuery("select * from branche ");
-        while(resultSet.next()){
-            branches.addAll(new GestionBrancheViewModel(
-                    resultSet.getInt("id_branche"),
-                    resultSet.getString("libelle_branche"),
-                    resultSet.getString("description_branche")
-            ));
-        }
-        return branches;
-    }
-
-    public void listerBranche() throws SQLException{
-        refbranche_col.setCellValueFactory(new PropertyValueFactory("refBranche"));
-        libelle_col.setCellValueFactory(new PropertyValueFactory("libelleBranche"));
-        detail_col.setCellValueFactory(new PropertyValueFactory("detailBranche"));
-        brancheTableView.setItems(Branches());
-    }
     @FXML
-    private void supprimerBranche(){
-        GestionBrancheViewModel branche = (GestionBrancheViewModel) brancheTableView.getSelectionModel().getSelectedItem();
+    private void btnClose_clicked() {
+        ((Stage) brancheTableView.getScene().getWindow()).close();
+    }
+
+    @FXML
+    private void supprimerBranche() throws SQLException {
+        Branche branche = brancheTableView.getSelectionModel().getSelectedItem();
         if (branche == null) {
-            System.out.println("aucun etudiant a supprimer !");
             return;
         }
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Supression d'une branche !");
-        alert.setContentText("Etes vous totalement sur de vouloir supprimer une branche <" + branche.getRefBranche() + "-" + branche.getLibelleBranche() +"> ??\n");
+        alert.setContentText("Etes vous totalement sur de vouloir supprimer une branche <" + branche.getId() + "-" + branche.getLibelle() + "> ??\n");
         alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
-        alert.setHeight(400);
-        Optional<ButtonType> reponse = alert.showAndWait();
-        if (reponse.get().equals(ButtonType.OK)) {
-            try {
-                Connection connection = Database.connect();
-                Statement sqlCommand = connection.createStatement();
-                sqlCommand.execute
-                        (
-                                String.format
-                                        (
-                                                "delete from branche where id_branche = '%s' ;" +
-                                                        "delete from groupe where branche# = '%s';",
-                                                branche.getRefBranche(), branche.getRefBranche()
-                                        )
-                        );
-                brancheTableView.getItems().remove(brancheTableView.getSelectionModel().getSelectedItem());
-                brancheTableView.refresh();
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+        if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            branches.supprimer(branche.getId());
+            charger();
         }
     }
 
     @FXML
-    public void btnAjouter_clicked(ActionEvent e) {
-        try {
-            Connection connection = Database.connect();
-            Statement sqlCommand = connection.createStatement();
-            sqlCommand.execute(
-                    String.format
-                            (
-                                    "INSERT INTO [dbo].[BRANCHE]\n" +
-                                            "           ([libelle_branche]\n" +
-                                            "           ,[prerequis_note]\n" +
-                                            "           ,[description_branche])\n" +
-                                            "     VALUES\n" +
-                                            "          ('%s',%s,'%s')",
-                                    txt_branche.getText().replace("'", "''"),
-                                    txt_seuil.getText(),
-                                    txt_description.getText().replace("'", "''")
-                            )
-            );
-            txt_branche.setText("");
-            txt_seuil.setText("");
-            txt_description.setText("");
-            brancheTableView.refresh();
-
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }
+    private void btnAjouter_clicked() throws SQLException {
+        branches.ajouter(txt_branche.getText(), Double.parseDouble(txt_seuil.getText().trim()), txt_description.getText());
+        txt_branche.clear();
+        txt_seuil.clear();
+        txt_description.clear();
+        charger();
     }
 }
