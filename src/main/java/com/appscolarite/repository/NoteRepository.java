@@ -16,12 +16,13 @@ public class NoteRepository {
 
     /** Étudiants d'un groupe avec leurs notes dans la matière que le professeur y enseigne. */
     public List<NotesEtudiant> listerPourProfesseur(String codeProfesseur, int groupeId) throws SQLException {
-        String sql = "select e.code_massar, concat(e.prenom, ' ', e.nom) as nom_complet, n.Valeur_Note"
+        String sql = "select e.code_massar, concat(e.prenom, ' ', e.nom) as nom_complet, en.matiere#,"
+                + " n.numero_controle, n.Valeur_Note"
                 + " from ETUDIANT e"
                 + " join ENSEIGNEMENT en on en.groupe# = e.groupe# and en.professeur# = ?"
                 + " left join NOTE n on n.etudiant_ = e.code_massar and n.matiere# = en.matiere#"
                 + " where e.groupe# = ?"
-                + " order by e.code_massar, n.id_note";
+                + " order by e.code_massar";
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, codeProfesseur);
@@ -32,12 +33,12 @@ public class NoteRepository {
                     String code = rs.getString("code_massar");
                     NotesEtudiant notes = parEtudiant.get(code);
                     if (notes == null) {
-                        notes = new NotesEtudiant(code, rs.getString("nom_complet"));
+                        notes = new NotesEtudiant(code, rs.getString("nom_complet"), rs.getInt("matiere#"));
                         parEtudiant.put(code, notes);
                     }
-                    double valeur = rs.getDouble("Valeur_Note");
+                    int controle = rs.getInt("numero_controle");
                     if (!rs.wasNull()) {
-                        notes.getNotes().add(valeur);
+                        notes.setControle(controle, rs.getDouble("Valeur_Note"));
                     }
                 }
                 return new ArrayList<>(parEtudiant.values());
@@ -45,17 +46,17 @@ public class NoteRepository {
         }
     }
 
-    /** Notes d'un étudiant dans une matière, dans l'ordre des contrôles. */
-    public List<Double> lister(String codeMassar, int matiereId) throws SQLException {
-        String sql = "select Valeur_Note from NOTE where etudiant_ = ? and matiere# = ? order by id_note";
+    /** Notes d'un étudiant aux contrôles 1 à 3 d'une matière (null = contrôle non passé). */
+    public Double[] lister(String codeMassar, int matiereId) throws SQLException {
+        String sql = "select numero_controle, Valeur_Note from NOTE where etudiant_ = ? and matiere# = ?";
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, codeMassar);
             statement.setInt(2, matiereId);
             try (ResultSet rs = statement.executeQuery()) {
-                List<Double> notes = new ArrayList<>();
+                Double[] notes = new Double[3];
                 while (rs.next()) {
-                    notes.add(rs.getDouble("Valeur_Note"));
+                    notes[rs.getInt("numero_controle") - 1] = rs.getDouble("Valeur_Note");
                 }
                 return notes;
             }

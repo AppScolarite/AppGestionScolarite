@@ -5,6 +5,7 @@ import com.appscolarite.model.Matiere;
 import com.appscolarite.repository.MatiereRepository;
 import com.appscolarite.repository.NoteRepository;
 import com.appscolarite.repository.ProfesseurRepository;
+import com.appscolarite.service.NoteService;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
@@ -12,7 +13,6 @@ import javafx.scene.control.Label;
 
 import java.net.URL;
 import java.sql.SQLException;
-import java.util.List;
 import java.util.ResourceBundle;
 
 public class MesNotesController implements Initializable {
@@ -54,13 +54,10 @@ public class MesNotesController implements Initializable {
         CoeffLbl.setText(professeur == null ? "" : String.valueOf(matiere.getCoefficient()));
         ProfLbl.setText(professeur == null ? "" : professeur);
 
-        List<Double> valeurs = notes.lister(Session.identifiant(), matiere.getId());
-        Label[] controles = {Cntrol1, Cntrol2, Cntrol3};
-        double somme = 0;
-        for (int i = 0; i < controles.length; i++) {
-            controles[i].setText(i < valeurs.size() ? String.valueOf(valeurs.get(i)) : "");
-            somme += i < valeurs.size() ? valeurs.get(i) : 0;
-        }
-        MyenneLbl.setText(valeurs.isEmpty() ? "" : String.valueOf(somme / Math.min(valeurs.size(), controles.length)));
+        Double[] valeurs = notes.lister(Session.identifiant(), matiere.getId());
+        Cntrol1.setText(NoteService.formater(valeurs[0]));
+        Cntrol2.setText(NoteService.formater(valeurs[1]));
+        Cntrol3.setText(NoteService.formater(valeurs[2]));
+        MyenneLbl.setText(NoteService.formater(NoteService.moyenne(valeurs)));
     }
 }

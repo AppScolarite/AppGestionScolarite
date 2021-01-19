@@ -1,18 +1,17 @@
 package com.appscolarite.model;
 
-import java.util.ArrayList;
-import java.util.List;
-
-/** Notes d'un étudiant dans la matière d'un professeur, dans l'ordre des contrôles. */
+/** Notes d'un étudiant aux contrôles 1 à 3 d'une matière (null = contrôle non passé). */
 public class NotesEtudiant {
 
     private final String codeMassar;
     private final String nomComplet;
-    private final List<Double> notes = new ArrayList<>();
+    private final int matiereId;
+    private final Double[] controles = new Double[3];
 
-    public NotesEtudiant(String codeMassar, String nomComplet) {
+    public NotesEtudiant(String codeMassar, String nomComplet, int matiereId) {
         this.codeMassar = codeMassar;
         this.nomComplet = nomComplet;
+        this.matiereId = matiereId;
     }
 
     public String getCodeMassar() {
@@ -23,7 +22,19 @@ public class NotesEtudiant {
         return nomComplet;
     }
 
-    public List<Double> getNotes() {
-        return notes;
+    public int getMatiereId() {
+        return matiereId;
+    }
+
+    public Double[] getControles() {
+        return controles;
+    }
+
+    public Double getControle(int numero) {
+        return controles[numero - 1];
+    }
+
+    public void setControle(int numero, Double note) {
+        controles[numero - 1] = note;
     }
 }

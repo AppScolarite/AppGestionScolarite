@@ -46,34 +46,18 @@
             <columns>
                 <TableColumn fx:id="col_codeMassar" editable="false" prefWidth="152.79998779296875" resizable="false" text="Code Massar">
                     <cellValueFactory>
-                        <PropertyValueFactory property="code_massar" />
+                        <PropertyValueFactory property="codeMassar" />
                     </cellValueFactory>
                 </TableColumn>
                 <TableColumn fx:id="col_nomComplet" editable="false" prefWidth="159.19998168945312" resizable="false" text="Nom Complet">
                     <cellValueFactory>
-                        <PropertyValueFactory property="nom_complet" />
+                        <PropertyValueFactory property="nomComplet" />
                     </cellValueFactory>
                 </TableColumn>
-                <TableColumn fx:id="col_cntrl1" minWidth="5.60003662109375" prefWidth="111.20001220703125" resizable="false" text="Controle 1">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="control_1" />
-                    </cellValueFactory>
-                </TableColumn>
-                <TableColumn fx:id="col_cntrl2" prefWidth="128.40008544921875" resizable="false" text="Controle 2">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="control_2" />
-                    </cellValueFactory>
-                </TableColumn>
-                <TableColumn fx:id="col_cntrl3" prefWidth="128.7999267578125" resizable="false" text="Controle 3">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="control_3" />
-                    </cellValueFactory>
-                </TableColumn>
-                <TableColumn fx:id="col_moyenne" editable="false" prefWidth="261.60009765625" resizable="false" text="Moyenne">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="moyenne" />
-                    </cellValueFactory>
-                </TableColumn>
+                <TableColumn fx:id="col_cntrl1" minWidth="5.60003662109375" prefWidth="111.20001220703125" resizable="false" text="Controle 1" />
+                <TableColumn fx:id="col_cntrl2" prefWidth="128.40008544921875" resizable="false" text="Controle 2" />
+                <TableColumn fx:id="col_cntrl3" prefWidth="128.7999267578125" resizable="false" text="Controle 3" />
+                <TableColumn fx:id="col_moyenne" editable="false" prefWidth="261.60009765625" resizable="false" text="Moyenne" />
             </columns>
             <effect>
                 <DropShadow color="#24acf0" radius="21.915" width="68.66" />
