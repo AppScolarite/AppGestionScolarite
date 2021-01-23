@@ -46,6 +46,20 @@ public class NoteRepository {
         }
     }
 
+    /** Enregistre la note d'un contrôle, ou la supprime si elle est vide. */
+    public void enregistrer(String codeMassar, int matiereId, int controle, Double valeur) throws SQLException {
+        try (Connection connection = Database.connect()) {
+            if (valeur == null) {
+                executer(connection, "delete from NOTE where etudiant_ = ? and matiere# = ? and numero_controle = ?",
+                        codeMassar, matiereId, controle);
+            } else if (executer(connection, "update NOTE set Valeur_Note = ? where etudiant_ = ? and matiere# = ? and numero_controle = ?",
+                    valeur, codeMassar, matiereId, controle) == 0) {
+                executer(connection, "insert into NOTE (Valeur_Note, etudiant_, matiere#, numero_controle) values (?, ?, ?, ?)",
+                        valeur, codeMassar, matiereId, controle);
+            }
+        }
+    }
+
     /** Notes d'un étudiant aux contrôles 1 à 3 d'une matière (null = contrôle non passé). */
     public Double[] lister(String codeMassar, int matiereId) throws SQLException {
         String sql = "select numero_controle, Valeur_Note from NOTE where etudiant_ = ? and matiere# = ?";
@@ -60,6 +74,15 @@ public class NoteRepository {
                 }
                 return notes;
             }
+        }
+    }
+
+    private static int executer(Connection connection, String sql, Object... parametres) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            for (int i = 0; i < parametres.length; i++) {
+                statement.setObject(i + 1, parametres[i]);
+            }
+            return statement.executeUpdate();
         }
     }
 }

@@ -53,7 +53,17 @@ public class NotesProfesseurController implements Initializable {
         colonne.setCellValueFactory(c -> new SimpleStringProperty(NoteService.formater(c.getValue().getControle(controle))));
         colonne.setCellFactory(TextFieldTableCell.forTableColumn());
         colonne.setOnEditCommit(e -> {
-            e.getRowValue().setControle(controle, Double.valueOf(e.getNewValue()));
+            NotesEtudiant ligne = e.getRowValue();
+            try {
+                Double note = NoteService.lire(e.getNewValue());
+                notes.enregistrer(ligne.getCodeMassar(), ligne.getMatiereId(), controle, note);
+                ligne.setControle(controle, note);
+            } catch (IllegalArgumentException ex) {
+                Dialogs.erreur("Note invalide", ex.getMessage());
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+                Dialogs.erreur("Note non enregistrée", "La note n'a pas pu être enregistrée.");
+            }
             tableView_GestionNotes.refresh();
         });
     }

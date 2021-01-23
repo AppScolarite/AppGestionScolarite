@@ -14,4 +14,12 @@ public final class Dialogs {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+    public static void erreur(String titre, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titre);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }

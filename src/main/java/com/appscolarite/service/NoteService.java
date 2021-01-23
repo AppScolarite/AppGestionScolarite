@@ -22,6 +22,24 @@ public final class NoteService {
         return nombre == 0 ? null : arrondir(somme / nombre);
     }
 
+    /** Note saisie (virgule acceptée), null si vide ; refuse tout ce qui n'est pas entre 0 et 20. */
+    public static Double lire(String saisie) {
+        String texte = saisie == null ? "" : saisie.trim().replace(',', '.');
+        if (texte.isEmpty()) {
+            return null;
+        }
+        double note;
+        try {
+            note = Double.parseDouble(texte);
+        } catch (NumberFormatException e) {
+            note = Double.NaN;
+        }
+        if (!(note >= 0 && note <= 20)) {
+            throw new IllegalArgumentException("La note doit être un nombre entre 0 et 20.");
+        }
+        return note;
+    }
+
     public static String formater(Double note) {
         return note == null ? "" : String.format(Locale.ROOT, "%.2f", note);
     }
