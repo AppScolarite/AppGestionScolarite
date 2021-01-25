@@ -98,7 +98,12 @@
                 <Font size="18.0" />
             </font>
         </Label>
-        <Label layoutX="361.0" layoutY="447.0" style="-fx-font-weight: bold bolboldd;" text="Moyenne Générale">
+        <Label fx:id="moyenneGenerale" alignment="CENTER" layoutX="287.0" layoutY="160.0" prefHeight="27.0" prefWidth="366.0" style="-fx-font-weight: bold;" textFill="#24acf2">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+        <Label alignment="CENTER" layoutX="306.0" layoutY="447.0" prefWidth="300.0" style="-fx-font-weight: bold;" text="Moyenne de la matière">
             <font>
                 <Font size="21.0" />
             </font>

@@ -1,6 +1,7 @@
 package com.appscolarite.repository;
 
 import com.appscolarite.db.Database;
+import com.appscolarite.model.Matiere;
 import com.appscolarite.model.NotesEtudiant;
 
 import java.sql.Connection;
@@ -71,6 +72,29 @@ public class NoteRepository {
                 Double[] notes = new Double[3];
                 while (rs.next()) {
                     notes[rs.getInt("numero_controle") - 1] = rs.getDouble("Valeur_Note");
+                }
+                return notes;
+            }
+        }
+    }
+
+    /** Toutes les notes d'un étudiant, par matière. */
+    public Map<Matiere, Double[]> listerParMatiere(String codeMassar) throws SQLException {
+        String sql = "select m.id_matiere, m.LBL_Matiere, m.Coeff, n.numero_controle, n.Valeur_Note"
+                + " from NOTE n join MATIERE m on m.id_matiere = n.matiere#"
+                + " where n.etudiant_ = ? order by m.id_matiere";
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, codeMassar);
+            try (ResultSet rs = statement.executeQuery()) {
+                Map<Matiere, Double[]> notes = new LinkedHashMap<>();
+                Matiere matiere = null;
+                while (rs.next()) {
+                    if (matiere == null || matiere.getId() != rs.getInt("id_matiere")) {
+                        matiere = new Matiere(rs.getInt("id_matiere"), rs.getString("LBL_Matiere"), rs.getInt("Coeff"));
+                        notes.put(matiere, new Double[3]);
+                    }
+                    notes.get(matiere)[rs.getInt("numero_controle") - 1] = rs.getDouble("Valeur_Note");
                 }
                 return notes;
             }

@@ -1,8 +1,11 @@
 package com.appscolarite.service;
 
+import com.appscolarite.model.Matiere;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Locale;
+import java.util.Map;
 
 public final class NoteService {
 
@@ -20,6 +23,20 @@ public final class NoteService {
             }
         }
         return nombre == 0 ? null : arrondir(somme / nombre);
+    }
+
+    /** Moyenne des matières pondérée par leur coefficient, null si aucune note. */
+    public static Double moyenneGenerale(Map<Matiere, Double[]> notesParMatiere) {
+        double somme = 0;
+        int coefficients = 0;
+        for (Map.Entry<Matiere, Double[]> entree : notesParMatiere.entrySet()) {
+            Double moyenne = moyenne(entree.getValue());
+            if (moyenne != null) {
+                somme += moyenne * entree.getKey().getCoefficient();
+                coefficients += entree.getKey().getCoefficient();
+            }
+        }
+        return coefficients == 0 ? null : arrondir(somme / coefficients);
     }
 
     /** Note saisie (virgule acceptée), null si vide ; refuse tout ce qui n'est pas entre 0 et 20. */

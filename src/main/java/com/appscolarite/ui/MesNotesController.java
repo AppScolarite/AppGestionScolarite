@@ -33,6 +33,8 @@ public class MesNotesController implements Initializable {
     private Label Cntrol3;
     @FXML
     private Label MyenneLbl;
+    @FXML
+    private Label moyenneGenerale;
 
     private final NoteRepository notes = new NoteRepository();
     private final ProfesseurRepository professeurs = new ProfesseurRepository();
@@ -41,6 +43,8 @@ public class MesNotesController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
             CB_Matiere.getItems().setAll(new MatiereRepository().lister());
+            Double moyenne = NoteService.moyenneGenerale(notes.listerParMatiere(Session.identifiant()));
+            moyenneGenerale.setText(moyenne == null ? "" : "Moyenne générale : " + NoteService.formater(moyenne) + " / 20");
         } catch (SQLException e) {
             e.printStackTrace();
         }
