@@ -21,6 +21,14 @@ public class MatiereRepository {
                 + " where id_matiere not in (select matiere# from ENSEIGNEMENT) order by id_matiere", null);
     }
 
+    /** Matières enseignées dans le groupe de l'étudiant. */
+    public List<Matiere> listerPourEtudiant(String codeMassar) throws SQLException {
+        return requete("select distinct m.id_matiere, m.LBL_Matiere, m.Coeff from MATIERE m"
+                + " join ENSEIGNEMENT en on en.matiere# = m.id_matiere"
+                + " join ETUDIANT e on e.groupe# = en.groupe#"
+                + " where e.code_massar = ? order by m.id_matiere", codeMassar);
+    }
+
     /** Matière enseignée par le professeur, ou null. */
     public Matiere matiereDe(String codeProfesseur) throws SQLException {
         List<Matiere> matieres = requete("select distinct m.id_matiere, m.LBL_Matiere, m.Coeff from MATIERE m"

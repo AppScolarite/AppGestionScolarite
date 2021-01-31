@@ -42,7 +42,7 @@ public class MesNotesController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
-            CB_Matiere.getItems().setAll(new MatiereRepository().lister());
+            CB_Matiere.getItems().setAll(new MatiereRepository().listerPourEtudiant(Session.identifiant()));
             Double moyenne = NoteService.moyenneGenerale(notes.listerParMatiere(Session.identifiant()));
             moyenneGenerale.setText(moyenne == null ? "" : "Moyenne générale : " + NoteService.formater(moyenne) + " / 20");
         } catch (SQLException e) {
@@ -54,8 +54,8 @@ public class MesNotesController implements Initializable {
     private void afficherNotes() throws SQLException {
         Matiere matiere = CB_Matiere.getValue();
         String professeur = professeurs.nomEnseignant(Session.identifiant(), matiere.getId());
-        matiereLbl.setText(professeur == null ? "" : matiere.getLibelle());
-        CoeffLbl.setText(professeur == null ? "" : String.valueOf(matiere.getCoefficient()));
+        matiereLbl.setText(matiere.getLibelle());
+        CoeffLbl.setText(String.valueOf(matiere.getCoefficient()));
         ProfLbl.setText(professeur == null ? "" : professeur);
 
         Double[] valeurs = notes.lister(Session.identifiant(), matiere.getId());
