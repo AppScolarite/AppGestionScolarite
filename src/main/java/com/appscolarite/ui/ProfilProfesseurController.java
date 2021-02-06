@@ -50,7 +50,7 @@ public class ProfilProfesseurController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         date_ctr_esg.setDisable(true);
-        combo_situation.getItems().setAll("Célibataire", "Marié(e)", "Divorcé(e)");
+        combo_situation.getItems().setAll("Celibataire", "Marié(e)", "divorcé(e)");
         combo_contrat.getItems().setAll("CDD", "CDI");
         charger();
     }
@@ -69,8 +69,8 @@ public class ProfilProfesseurController implements Initializable {
             adr_esg.setText(professeur.getAdresse());
             user_txt_esg.setText(professeur.getUsername());
             pw_txt_esg.setText(professeur.getMotDePasse());
-            combo_situation.setPromptText(professeur.getSituationFamiliale());
-            combo_contrat.setPromptText(professeur.getTypeContrat());
+            combo_situation.setValue(professeur.getSituationFamiliale());
+            combo_contrat.setValue(professeur.getTypeContrat());
         } catch (SQLException e) {
             e.printStackTrace();
         }
