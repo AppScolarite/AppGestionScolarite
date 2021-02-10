@@ -58,7 +58,12 @@ public class ProfilAdminController implements Initializable {
     }
 
     @FXML
-    private void enregistrer() throws SQLException {
+    private void enregistrer() {
+        String erreur = Saisie.verifierCompte(date_naiss_admin.getValue(), user_txt_pers.getText(), pw_txt_pers.getText());
+        if (erreur != null) {
+            Dialogs.erreur("Mon profil", erreur);
+            return;
+        }
         Personnel personnel = new Personnel();
         personnel.setId(Integer.parseInt(Session.identifiant()));
         personnel.setDateNaissance(date_naiss_admin.getValue());
@@ -67,7 +72,12 @@ public class ProfilAdminController implements Initializable {
         personnel.setAdresse(adresse_pers.getText());
         personnel.setUsername(user_txt_pers.getText());
         personnel.setMotDePasse(pw_txt_pers.getText());
-        personnels.mettreAJourProfil(personnel);
+        try {
+            personnels.mettreAJourProfil(personnel);
+        } catch (SQLException e) {
+            Dialogs.erreur("Mon profil", "Enregistrement impossible : " + e.getMessage());
+            return;
+        }
         Dialogs.info("Modifié avec succées", "Vos données sont bien à jour .", "Informations actualisées.");
         charger();
     }

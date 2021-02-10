@@ -73,17 +73,26 @@ public class ProfilEtudiantController implements Initializable {
     }
 
     @FXML
-    private void enregistrer() throws SQLException {
+    private void enregistrer() {
+        String erreur = Saisie.verifierCompte(date_naiss_etd.getValue(), user_txt.getText(), pw_txt.getText());
+        if (erreur != null) {
+            Dialogs.erreur("Mon profil", erreur);
+            return;
+        }
         Etudiant etudiant = new Etudiant();
         etudiant.setCodeMassar(cne_etd.getText());
         etudiant.setDateNaissance(date_naiss_etd.getValue());
-        etudiant.setDateInscription(date_insc_etd.getValue());
         etudiant.setEmail(email_etd.getText());
         etudiant.setTelephone(tel_etd.getText());
         etudiant.setAdresse(adr_etd.getText());
         etudiant.setUsername(user_txt.getText());
         etudiant.setMotDePasse(pw_txt.getText());
-        etudiants.mettreAJourProfil(etudiant);
+        try {
+            etudiants.mettreAJourProfil(etudiant);
+        } catch (SQLException e) {
+            Dialogs.erreur("Mon profil", "Enregistrement impossible : " + e.getMessage());
+            return;
+        }
         Dialogs.info("Modifié avec succées", "Vos données sont bien à jour .", "Informations actualisées.");
         charger();
     }

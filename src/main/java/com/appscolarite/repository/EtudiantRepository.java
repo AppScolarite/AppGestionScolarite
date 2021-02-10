@@ -121,18 +121,17 @@ public class EtudiantRepository {
     }
 
     public void mettreAJourProfil(Etudiant etudiant) throws SQLException {
-        String sql = "update ETUDIANT set date_naissance = ?, date_inscription = ?, email = ?, telephone = ?, adresse = ?,"
+        String sql = "update ETUDIANT set date_naissance = ?, email = ?, telephone = ?, adresse = ?,"
                 + " username = ?, mot_de_passe = ? where code_massar = ?";
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setDate(1, Date.valueOf(etudiant.getDateNaissance()));
-            statement.setDate(2, Date.valueOf(etudiant.getDateInscription()));
-            statement.setString(3, etudiant.getEmail());
-            statement.setString(4, etudiant.getTelephone());
-            statement.setString(5, etudiant.getAdresse());
-            statement.setString(6, etudiant.getUsername());
-            statement.setString(7, etudiant.getMotDePasse());
-            statement.setString(8, etudiant.getCodeMassar());
+            statement.setString(2, etudiant.getEmail());
+            statement.setString(3, etudiant.getTelephone());
+            statement.setString(4, etudiant.getAdresse());
+            statement.setString(5, etudiant.getUsername());
+            statement.setString(6, etudiant.getMotDePasse());
+            statement.setString(7, etudiant.getCodeMassar());
             statement.executeUpdate();
         }
     }

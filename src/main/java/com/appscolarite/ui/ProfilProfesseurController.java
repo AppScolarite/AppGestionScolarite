@@ -77,7 +77,15 @@ public class ProfilProfesseurController implements Initializable {
     }
 
     @FXML
-    private void enregistrer() throws SQLException {
+    private void enregistrer() {
+        String erreur = Saisie.verifierCompte(date_naiss_esg.getValue(), user_txt_esg.getText(), pw_txt_esg.getText());
+        if (erreur == null && (combo_contrat.getValue() == null || combo_situation.getValue() == null)) {
+            erreur = "Choisissez le type de contrat et la situation familiale.";
+        }
+        if (erreur != null) {
+            Dialogs.erreur("Mon profil", erreur);
+            return;
+        }
         Professeur professeur = new Professeur();
         professeur.setCode(code_esg.getText());
         professeur.setDateNaissance(date_naiss_esg.getValue());
@@ -88,7 +96,12 @@ public class ProfilProfesseurController implements Initializable {
         professeur.setMotDePasse(pw_txt_esg.getText());
         professeur.setTypeContrat(combo_contrat.getValue());
         professeur.setSituationFamiliale(combo_situation.getValue());
-        professeurs.mettreAJourProfil(professeur);
+        try {
+            professeurs.mettreAJourProfil(professeur);
+        } catch (SQLException e) {
+            Dialogs.erreur("Mon profil", "Enregistrement impossible : " + e.getMessage());
+            return;
+        }
         Dialogs.info("Modifié avec succées", "Vos données sont bien à jour .", "Informations actualisées.");
         charger();
     }
