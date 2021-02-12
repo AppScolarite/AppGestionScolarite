@@ -45,6 +45,18 @@ public class MatiereRepository {
         }
     }
 
+    public boolean estUtilisee(int id) throws SQLException {
+        String sql = "select 1 from ENSEIGNEMENT where matiere# = ? union all select 1 from NOTE where matiere# = ?";
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, id);
+            statement.setInt(2, id);
+            try (ResultSet rs = statement.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
     public void supprimer(int id) throws SQLException {
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement("delete from MATIERE where id_matiere = ?")) {

@@ -61,6 +61,11 @@ public class GestionMatiereController implements Initializable {
         if (matiere == null) {
             return;
         }
+        if (matieres.estUtilisee(matiere.getId())) {
+            Dialogs.erreur("Suppression impossible", "La matière " + matiere.getLibelle()
+                    + " est enseignée ou possède des notes : elle ne peut pas être supprimée.");
+            return;
+        }
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Supression d'une matière !");
         alert.setContentText("Etes vous totalement sur de vouloir supprimer la matière <" + matiere.getId() + "-" + matiere.getLibelle() + "> ??\n");

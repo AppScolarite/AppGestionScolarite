@@ -64,6 +64,11 @@ public class GestionBrancheController implements Initializable {
         if (branche == null) {
             return;
         }
+        if (branches.estUtilisee(branche.getId())) {
+            Dialogs.erreur("Suppression impossible", "La branche " + branche.getLibelle()
+                    + " est utilisée par au moins un groupe : supprimez d'abord ses groupes.");
+            return;
+        }
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Supression d'une branche !");
         alert.setContentText("Etes vous totalement sur de vouloir supprimer une branche <" + branche.getId() + "-" + branche.getLibelle() + "> ??\n");

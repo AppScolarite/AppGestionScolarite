@@ -36,6 +36,16 @@ public class BrancheRepository {
         }
     }
 
+    public boolean estUtilisee(int id) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement("select 1 from GROUPE where branche# = ?")) {
+            statement.setInt(1, id);
+            try (ResultSet rs = statement.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
     public void supprimer(int id) throws SQLException {
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement("delete from BRANCHE where id_branche = ?")) {
