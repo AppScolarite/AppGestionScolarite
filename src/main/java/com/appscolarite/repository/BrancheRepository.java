@@ -25,6 +25,16 @@ public class BrancheRepository {
         }
     }
 
+    public boolean existe(String libelle) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement("select 1 from BRANCHE where libelle_branche = ?")) {
+            statement.setString(1, libelle);
+            try (ResultSet rs = statement.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
     public void ajouter(String libelle, double prerequisNote, String description) throws SQLException {
         String sql = "insert into BRANCHE (libelle_branche, prerequis_note, description_branche) values (?, ?, ?)";
         try (Connection connection = Database.connect();

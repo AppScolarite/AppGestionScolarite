@@ -81,7 +81,29 @@ public class GestionBrancheController implements Initializable {
 
     @FXML
     private void btnAjouter_clicked() throws SQLException {
-        branches.ajouter(txt_branche.getText(), Double.parseDouble(txt_seuil.getText().trim()), txt_description.getText());
+        String libelle = txt_branche.getText().trim();
+        String description = txt_description.getText().trim();
+        double seuil;
+        try {
+            seuil = Double.parseDouble(txt_seuil.getText().trim().replace(',', '.'));
+        } catch (NumberFormatException e) {
+            seuil = -1;
+        }
+        String erreur = null;
+        if (libelle.isEmpty() || libelle.length() > 50) {
+            erreur = "Le libellé est obligatoire (50 caractères au plus).";
+        } else if (!(seuil >= 0 && seuil <= 20)) {
+            erreur = "Le seuil doit être une note entre 0 et 20.";
+        } else if (description.length() > 250) {
+            erreur = "La description fait au plus 250 caractères.";
+        } else if (branches.existe(libelle)) {
+            erreur = "La branche " + libelle + " existe déjà.";
+        }
+        if (erreur != null) {
+            Dialogs.erreur("Nouvelle branche", erreur);
+            return;
+        }
+        branches.ajouter(libelle, seuil, description);
         txt_branche.clear();
         txt_seuil.clear();
         txt_description.clear();

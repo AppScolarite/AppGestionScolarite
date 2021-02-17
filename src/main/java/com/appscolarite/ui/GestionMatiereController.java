@@ -78,7 +78,26 @@ public class GestionMatiereController implements Initializable {
 
     @FXML
     private void ajoutmatiere_clicked() throws SQLException {
-        matieres.ajouter(txt_matiere.getText(), Integer.parseInt(txt_coeff.getText().trim()));
+        String libelle = txt_matiere.getText().trim();
+        int coefficient;
+        try {
+            coefficient = Integer.parseInt(txt_coeff.getText().trim());
+        } catch (NumberFormatException e) {
+            coefficient = 0;
+        }
+        String erreur = null;
+        if (libelle.isEmpty() || libelle.length() > 25) {
+            erreur = "Le libellé est obligatoire (25 caractères au plus).";
+        } else if (coefficient < 1 || coefficient > 10) {
+            erreur = "Le coefficient doit être un entier entre 1 et 10.";
+        } else if (matieres.existe(libelle)) {
+            erreur = "La matière " + libelle + " existe déjà.";
+        }
+        if (erreur != null) {
+            Dialogs.erreur("Nouvelle matière", erreur);
+            return;
+        }
+        matieres.ajouter(libelle, coefficient);
         txt_matiere.clear();
         txt_coeff.clear();
         charger();

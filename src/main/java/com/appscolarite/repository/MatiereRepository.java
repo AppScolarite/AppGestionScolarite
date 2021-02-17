@@ -36,6 +36,16 @@ public class MatiereRepository {
         return matieres.isEmpty() ? null : matieres.get(0);
     }
 
+    public boolean existe(String libelle) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement("select 1 from MATIERE where LBL_Matiere = ?")) {
+            statement.setString(1, libelle);
+            try (ResultSet rs = statement.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
     public void ajouter(String libelle, int coefficient) throws SQLException {
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement("insert into MATIERE (LBL_Matiere, Date_Ajout, Coeff) values (?, getdate(), ?)")) {
