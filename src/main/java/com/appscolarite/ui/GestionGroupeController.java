@@ -1,12 +1,12 @@
 package com.appscolarite.ui;
 
 import com.appscolarite.model.Branche;
-import com.appscolarite.model.Matiere;
+import com.appscolarite.model.Enseignant;
 import com.appscolarite.model.Niveau;
 import com.appscolarite.repository.BrancheRepository;
 import com.appscolarite.repository.GroupeRepository;
-import com.appscolarite.repository.MatiereRepository;
 import com.appscolarite.repository.NiveauRepository;
+import com.appscolarite.repository.ProfesseurRepository;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -27,12 +27,15 @@ import javafx.stage.StageStyle;
 
 import java.net.URL;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 public class GestionGroupeController implements Initializable {
 
     @FXML
-    private ComboBox<Matiere> cb_branche;
+    private ComboBox<Enseignant> cb_branche;
     @FXML
     private ComboBox<Branche> cb_brc;
     @FXML
@@ -46,6 +49,10 @@ public class GestionGroupeController implements Initializable {
     @FXML
     private TextField title;
 
+    private final GroupeRepository groupes = new GroupeRepository();
+    private final List<Enseignant> enseignants = new ArrayList<>();
+    private final List<Enseignant> choisis = new ArrayList<>();
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         floawLayout_matiere.setHgap(10);
@@ -55,36 +62,48 @@ public class GestionGroupeController implements Initializable {
 
     private void charger() {
         try {
-            cb_branche.getItems().setAll(new MatiereRepository().lister());
+            enseignants.clear();
+            enseignants.addAll(new ProfesseurRepository().listerEnseignants());
             cb_brc.getItems().setAll(new BrancheRepository().lister());
             cb_niveau.getItems().setAll(new NiveauRepository().lister());
+            choisis.clear();
             floawLayout_matiere.getChildren().clear();
+            proposer();
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
+    /** Une matière n'est proposée qu'une fois par groupe, avec chacun de ses professeurs. */
+    private void proposer() {
+        cb_branche.getItems().setAll(enseignants.stream()
+                .filter(e -> choisis.stream().noneMatch(c -> c.getMatiereId() == e.getMatiereId()))
+                .collect(Collectors.toList()));
+    }
+
     @FXML
     private void cb_branche_selected() {
         title.setText(titleGrp.getText());
-        Matiere matiere = cb_branche.getValue();
-        if (matiere == null) {
+        Enseignant enseignant = cb_branche.getValue();
+        if (enseignant == null) {
             return;
         }
-        Label pastille = new Label(matiere.getLibelle());
+        choisis.add(enseignant);
+        Label pastille = new Label(enseignant.toString());
         pastille.setAlignment(Pos.CENTER);
         pastille.setFont(Font.font("System", FontWeight.BOLD, 12));
         pastille.setPrefHeight(18.0);
-        pastille.setPrefWidth(pastille.getText().length() + 80);
+        pastille.setPadding(new Insets(0, 12, 0, 12));
         pastille.setBackground(new Background(new BackgroundFill(Color.DODGERBLUE, new CornerRadii(30), Insets.EMPTY)));
         pastille.setOnMouseClicked(e -> {
             floawLayout_matiere.getChildren().remove(pastille);
-            cb_branche.getItems().add(matiere);
+            choisis.remove(enseignant);
+            proposer();
         });
         floawLayout_matiere.getChildren().add(pastille);
         Platform.runLater(() -> {
-            cb_branche.getItems().remove(matiere);
             cb_branche.getSelectionModel().clearSelection();
+            proposer();
         });
     }
 
@@ -98,7 +117,24 @@ public class GestionGroupeController implements Initializable {
 
     @FXML
     private void Nouveau() throws SQLException {
-        new GroupeRepository().ajouter(cb_brc.getValue().getId(), cb_niveau.getValue().getId(), titleGrp.getText());
+        String libelle = titleGrp.getText().trim();
+        String erreur = null;
+        if (cb_brc.getValue() == null || cb_niveau.getValue() == null) {
+            erreur = "Choisissez la branche et le niveau du groupe.";
+        } else if (libelle.isEmpty() || libelle.length() > 10) {
+            erreur = "L'intitulé est obligatoire (10 caractères au plus).";
+        } else if (groupes.existe(libelle)) {
+            erreur = "Le groupe " + libelle + " existe déjà.";
+        }
+        if (erreur != null) {
+            Dialogs.erreur("Nouveau groupe", erreur);
+            return;
+        }
+        groupes.ajouter(cb_brc.getValue().getId(), cb_niveau.getValue().getId(), libelle, choisis);
+        Dialogs.info("Nouveau groupe", "Le groupe " + libelle + " a bien été créé.", choisis.size() + " matière(s) enregistrée(s).");
+        titleGrp.clear();
+        title.clear();
+        charger();
     }
 
     @FXML

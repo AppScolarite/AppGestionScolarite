@@ -1,6 +1,7 @@
 package com.appscolarite.repository;
 
 import com.appscolarite.db.Database;
+import com.appscolarite.model.Enseignant;
 import com.appscolarite.model.GestionProfViewModel;
 import com.appscolarite.model.Groupe;
 import com.appscolarite.model.Professeur;
@@ -42,6 +43,24 @@ public class ProfesseurRepository {
                         rs.getString("Type_Contrat"), rs.getString("LBL_Matiere"), rs.getString("libelle_grp")));
             }
             return lignes;
+        }
+    }
+
+    public List<Enseignant> listerEnseignants() throws SQLException {
+        String sql = "select distinct p.Code_Pro_Nationnal, concat(p.Nom, ' ', p.Prenom) as nom, m.id_matiere, m.LBL_Matiere"
+                + " from PROFESSEUR p"
+                + " join ENSEIGNEMENT en on en.professeur# = p.Code_Pro_Nationnal"
+                + " join MATIERE m on m.id_matiere = en.matiere#"
+                + " order by m.LBL_Matiere, nom";
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet rs = statement.executeQuery()) {
+            List<Enseignant> enseignants = new ArrayList<>();
+            while (rs.next()) {
+                enseignants.add(new Enseignant(rs.getString("Code_Pro_Nationnal"), rs.getString("nom"),
+                        rs.getInt("id_matiere"), rs.getString("LBL_Matiere")));
+            }
+            return enseignants;
         }
     }
 
