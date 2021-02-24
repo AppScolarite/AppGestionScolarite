@@ -148,25 +148,70 @@ public class ProfesseursController implements Initializable {
 
     @FXML
     private void ajouterProf_click() throws SQLException {
-        if (Btn_Ajouter.getText().equals(NOUVEAU)) {
-            professeurs.ajouter(professeurDuFormulaire(), CB_Matieres.getValue().getId(), groupesChoisis());
+        boolean ajout = Btn_Ajouter.getText().equals(NOUVEAU);
+        if (!ajout && !Btn_Ajouter.getText().equals(MODIFIER)) {
+            Dialogs.erreur("Professeurs", "Recherchez d'abord le professeur à modifier par son code.");
+            return;
+        }
+        String erreur = verifier();
+        if (erreur != null) {
+            Dialogs.erreur("Professeurs", erreur);
+            return;
+        }
+        try {
+            if (ajout) {
+                professeurs.ajouter(professeurDuFormulaire(), CB_Matieres.getValue().getId(), groupesChoisis());
+            } else {
+                professeurs.modifier(professeurDuFormulaire(), CB_Matieres.getValue().getId(), groupesChoisis());
+            }
+        } catch (SQLException e) {
+            Dialogs.erreur("Professeurs", "Enregistrement impossible : " + e.getMessage());
+            return;
+        }
+        if (ajout) {
             Dialogs.info("Saisie avec succées", "Un Professeur ajouté", "Professeur a bien été ajouté !! ");
-        } else if (Btn_Ajouter.getText().equals(MODIFIER)) {
-            professeurs.modifier(professeurDuFormulaire(), CB_Matieres.getValue().getId(), groupesChoisis());
+        } else {
             Dialogs.info("Information", "Mis à jour de données.", "Professeur a bien été Modifier !!");
             txtSearch.clear();
-        } else {
-            return;
         }
         vider();
         CB_Matieres.getItems().setAll(matieres.listerNonEnseignees());
     }
 
+    /** Message d'erreur sur le formulaire, ou null s'il est valide. */
+    private String verifier() {
+        String code = txtCodeProf.getText().trim();
+        String cin = txtCIN.getText().trim();
+        String[] nomComplet = txtNomProf.getText().trim().split("\\s+", 2);
+        if (code.isEmpty() || cin.isEmpty()) {
+            return "Le code et le CIN sont obligatoires.";
+        }
+        if (code.length() > 20 || cin.length() > 10) {
+            return "Le code fait au plus 20 caractères et le CIN au plus 10.";
+        }
+        if (nomComplet.length < 2) {
+            return "Saisissez le nom complet : le nom puis le prénom.";
+        }
+        if (nomComplet[0].length() > 25 || nomComplet[1].length() > 25) {
+            return "Le nom et le prénom font au plus 25 caractères chacun.";
+        }
+        if (CB_contrat.getValue() == null || DP_commencement.getValue() == null) {
+            return "Choisissez le type de contrat et la date de commencement.";
+        }
+        if (txtEmail.getText().length() > 100 || txtAdresse.getText().length() > 100 || txtTel.getText().length() > 15) {
+            return "L'email et l'adresse font au plus 100 caractères, le téléphone au plus 15.";
+        }
+        if (CB_Matieres.getValue() == null || groupesChoisis().isEmpty()) {
+            return "Choisissez la matière et au moins un groupe.";
+        }
+        return Saisie.verifierCompte(DP_naissance.getValue(), txtUsername.getText(), txtPassword.getText());
+    }
+
     private Professeur professeurDuFormulaire() {
-        String[] nomComplet = txtNomProf.getText().trim().split(" ", 2);
+        String[] nomComplet = txtNomProf.getText().trim().split("\\s+", 2);
         Professeur professeur = new Professeur();
-        professeur.setCode(txtCodeProf.getText());
-        professeur.setCin(txtCIN.getText());
+        professeur.setCode(txtCodeProf.getText().trim());
+        professeur.setCin(txtCIN.getText().trim());
         professeur.setNom(nomComplet[0]);
         professeur.setPrenom(nomComplet.length > 1 ? nomComplet[1] : "");
         professeur.setDateNaissance(DP_naissance.getValue());
@@ -190,9 +235,11 @@ public class ProfesseursController implements Initializable {
         vider();
         txtSearch.setText(code);
         if (professeur == null) {
+            Dialogs.erreur("Professeurs", "Aucun professeur avec le code " + code + ".");
             return;
         }
         txtCodeProf.setText(professeur.getCode());
+        txtCodeProf.setEditable(false);
         txtCIN.setText(professeur.getCin());
         txtNomProf.setText(professeur.getNom() + " " + professeur.getPrenom());
         DP_naissance.setValue(professeur.getDateNaissance());
@@ -224,6 +271,7 @@ public class ProfesseursController implements Initializable {
         for (TextField champ : List.of(txtCodeProf, txtCIN, txtNomProf, txtEmail, txtTel, txtAdresse, txtUsername, txtPassword, txtSearch)) {
             champ.clear();
         }
+        txtCodeProf.setEditable(true);
         DP_naissance.setValue(null);
         DP_commencement.setValue(null);
         CB_contrat.setValue(null);
