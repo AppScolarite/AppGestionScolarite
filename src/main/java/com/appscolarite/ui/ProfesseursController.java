@@ -154,6 +154,9 @@ public class ProfesseursController implements Initializable {
             return;
         }
         String erreur = verifier();
+        if (erreur == null) {
+            erreur = verifierDoublons(ajout);
+        }
         if (erreur != null) {
             Dialogs.erreur("Professeurs", erreur);
             return;
@@ -205,6 +208,19 @@ public class ProfesseursController implements Initializable {
             return "Choisissez la matière et au moins un groupe.";
         }
         return Saisie.verifierCompte(DP_naissance.getValue(), txtUsername.getText(), txtPassword.getText());
+    }
+
+    private String verifierDoublons(boolean ajout) throws SQLException {
+        String code = txtCodeProf.getText().trim();
+        String cin = txtCIN.getText().trim();
+        if (ajout && professeurs.trouver(code) != null) {
+            return "Le code " + code + " est déjà attribué à un professeur.";
+        }
+        String titulaire = professeurs.codeParCin(cin);
+        if (titulaire != null && !titulaire.equals(code)) {
+            return "Le CIN " + cin + " appartient déjà au professeur " + titulaire + ".";
+        }
+        return null;
     }
 
     private Professeur professeurDuFormulaire() {

@@ -46,6 +46,17 @@ public class ProfesseurRepository {
         }
     }
 
+    /** Code du professeur qui porte ce CIN, ou null. */
+    public String codeParCin(String cin) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement("select Code_Pro_Nationnal from PROFESSEUR where Cin = ?")) {
+            statement.setString(1, cin);
+            try (ResultSet rs = statement.executeQuery()) {
+                return rs.next() ? rs.getString(1) : null;
+            }
+        }
+    }
+
     public List<Enseignant> listerEnseignants() throws SQLException {
         String sql = "select distinct p.Code_Pro_Nationnal, concat(p.Nom, ' ', p.Prenom) as nom, m.id_matiere, m.LBL_Matiere"
                 + " from PROFESSEUR p"
