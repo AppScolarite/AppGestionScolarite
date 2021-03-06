@@ -23,6 +23,15 @@ public class StatistiqueRepository {
         return entier("select count(*) from GROUPE");
     }
 
+    public int nombreEtudiants(String sexe) throws SQLException {
+        return entier("select count(*) from ETUDIANT where sexe = ?", sexe);
+    }
+
+    /** Nombre de notes supérieures ou égales à 10 (reussies) ou inférieures à 10. */
+    public int nombreNotes(boolean reussies) throws SQLException {
+        return entier("select count(*) from NOTE where Valeur_Note " + (reussies ? ">=" : "<") + " 10");
+    }
+
     /** Nombre d'étudiants de chaque groupe, groupes vides compris. */
     public Map<String, Integer> effectifsParGroupe() throws SQLException {
         String sql = "select g.libelle_grp, count(e.code_massar) from GROUPE g"

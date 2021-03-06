@@ -52,13 +52,14 @@ public class StatistiquesAdminController implements Initializable {
     private void charger() {
         try (Connection connection = Database.connect()) {
             camembert(pieChartPersonnel,
-                    new PieChart.Data("Femme", compter(connection, "select count(*) from ETUDIANT where sexe = 'Femme'")),
-                    new PieChart.Data("Homme", compter(connection, "select count(*) from ETUDIANT where sexe = 'Homme'")));
-            Graphiques.colorer(pieChartPersonnel.getData(), "#CB5B5A", "#529EFF");
+                    new PieChart.Data("Homme", statistiques.nombreEtudiants("Homme")),
+                    new PieChart.Data("Femme", statistiques.nombreEtudiants("Femme")));
+            Graphiques.colorer(pieChartPersonnel.getData(), "#5398EC", "#BB5656");
 
             camembert(pieChartMoyenne,
-                    new PieChart.Data("Moyenne >= 10", compter(connection, "select count(*) from NOTE where Valeur_Note >= 10")),
-                    new PieChart.Data("Moyenne < 10", compter(connection, "select count(*) from NOTE where Valeur_Note < 10")));
+                    new PieChart.Data("Notes négatives", statistiques.nombreNotes(false)),
+                    new PieChart.Data("Notes positives", statistiques.nombreNotes(true)));
+            Graphiques.colorer(pieChartMoyenne.getData(), "#EAA029", "#DB5A2A");
 
             camembert(pieChartNote,
                     new PieChart.Data("Etudiant ayant note > = 10", compter(connection, "select distinct count(etudiant_) from NOTE")),
