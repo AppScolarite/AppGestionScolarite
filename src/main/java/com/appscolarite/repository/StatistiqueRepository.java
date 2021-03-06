@@ -1,0 +1,54 @@
+package com.appscolarite.repository;
+
+import com.appscolarite.db.Database;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class StatistiqueRepository {
+
+    public int nombreEtudiants() throws SQLException {
+        return entier("select count(*) from ETUDIANT");
+    }
+
+    public int nombreProfesseurs() throws SQLException {
+        return entier("select count(*) from PROFESSEUR");
+    }
+
+    public int nombreGroupes() throws SQLException {
+        return entier("select count(*) from GROUPE");
+    }
+
+    /** Nombre d'étudiants de chaque groupe, groupes vides compris. */
+    public Map<String, Integer> effectifsParGroupe() throws SQLException {
+        String sql = "select g.libelle_grp, count(e.code_massar) from GROUPE g"
+                + " left join ETUDIANT e on e.groupe# = g.id_groupe"
+                + " group by g.id_groupe, g.libelle_grp order by g.libelle_grp";
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet rs = statement.executeQuery()) {
+            Map<String, Integer> effectifs = new LinkedHashMap<>();
+            while (rs.next()) {
+                effectifs.put(rs.getString(1), rs.getInt(2));
+            }
+            return effectifs;
+        }
+    }
+
+    private static int entier(String sql, Object... parametres) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            for (int i = 0; i < parametres.length; i++) {
+                statement.setObject(i + 1, parametres[i]);
+            }
+            try (ResultSet rs = statement.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+        }
+    }
+}

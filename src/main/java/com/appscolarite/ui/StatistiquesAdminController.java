@@ -1,6 +1,7 @@
 package com.appscolarite.ui;
 
 import com.appscolarite.db.Database;
+import com.appscolarite.repository.StatistiqueRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -15,6 +16,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 // TODO : remplacer les données de démonstration par de vraies statistiques.
@@ -34,6 +36,8 @@ public class StatistiquesAdminController implements Initializable {
     private Label nbreProf;
     @FXML
     private Label nbreGroupe;
+
+    private final StatistiqueRepository statistiques = new StatistiqueRepository();
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -63,19 +67,13 @@ public class StatistiquesAdminController implements Initializable {
             Graphiques.colorer(pieChartNote.getData(), "#00cc00", "#ff4d4d");
 
             barChartPersonnel.getData().clear();
-            String sql = "select g.libelle_grp, count(e.code_massar) from ETUDIANT e join GROUPE g on e.groupe# = g.id_groupe group by g.libelle_grp";
-            try (PreparedStatement statement = connection.prepareStatement(sql);
-                 ResultSet rs = statement.executeQuery()) {
-                while (rs.next()) {
-                    ajouterBarre(rs.getString(1), rs.getInt(2));
-                }
+            for (Map.Entry<String, Integer> groupe : statistiques.effectifsParGroupe().entrySet()) {
+                ajouterBarre(groupe.getKey(), groupe.getValue());
             }
-            ajouterBarre("com 1", 5);
-            ajouterBarre("mtd 4", 8);
 
-            NbreEtudiant.setText(String.valueOf(compter(connection, "select count(*) from ETUDIANT")));
-            nbreProf.setText(String.valueOf(compter(connection, "select count(*) from PROFESSEUR")));
-            nbreGroupe.setText(String.valueOf(compter(connection, "select count(*) from GROUPE")));
+            NbreEtudiant.setText(String.valueOf(statistiques.nombreEtudiants()));
+            nbreProf.setText(String.valueOf(statistiques.nombreProfesseurs()));
+            nbreGroupe.setText(String.valueOf(statistiques.nombreGroupes()));
         } catch (SQLException e) {
             e.printStackTrace();
         }
