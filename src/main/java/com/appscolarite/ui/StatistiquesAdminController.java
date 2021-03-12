@@ -1,7 +1,8 @@
 package com.appscolarite.ui;
 
-import com.appscolarite.db.Database;
+import com.appscolarite.repository.NoteRepository;
 import com.appscolarite.repository.StatistiqueRepository;
+import com.appscolarite.service.StatistiqueService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -12,14 +13,10 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
 
 import java.net.URL;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Map;
 import java.util.ResourceBundle;
 
-// TODO : remplacer les données de démonstration par de vraies statistiques.
 public class StatistiquesAdminController implements Initializable {
 
     @FXML
@@ -50,7 +47,7 @@ public class StatistiquesAdminController implements Initializable {
     }
 
     private void charger() {
-        try (Connection connection = Database.connect()) {
+        try {
             camembert(pieChartPersonnel,
                     new PieChart.Data("Homme", statistiques.nombreEtudiants("Homme")),
                     new PieChart.Data("Femme", statistiques.nombreEtudiants("Femme")));
@@ -61,10 +58,11 @@ public class StatistiquesAdminController implements Initializable {
                     new PieChart.Data("Notes positives", statistiques.nombreNotes(true)));
             Graphiques.colorer(pieChartMoyenne.getData(), "#EAA029", "#DB5A2A");
 
+            int[] etudiants = StatistiqueService.repartir(
+                    StatistiqueService.moyennesGenerales(new NoteRepository().listerParEtudiant()).values());
             camembert(pieChartNote,
-                    new PieChart.Data("Etudiant ayant note > = 10", compter(connection, "select distinct count(etudiant_) from NOTE")),
-                    new PieChart.Data("Etudiant ayant note < 10", compter(connection,
-                            "select count(*) from ETUDIANT where code_massar not in (select etudiant_ from NOTE)")));
+                    new PieChart.Data("Moyenne >= 10", etudiants[0]),
+                    new PieChart.Data("Moyenne < 10", etudiants[1]));
             Graphiques.colorer(pieChartNote.getData(), "#00cc00", "#ff4d4d");
 
             barChartPersonnel.getData().clear();
@@ -77,14 +75,6 @@ public class StatistiquesAdminController implements Initializable {
             nbreGroupe.setText(String.valueOf(statistiques.nombreGroupes()));
         } catch (SQLException e) {
             e.printStackTrace();
-        }
-    }
-
-    private static int compter(Connection connection, String sql) throws SQLException {
-        try (PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet rs = statement.executeQuery()) {
-            rs.next();
-            return rs.getInt(1);
         }
     }
 

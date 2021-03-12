@@ -167,13 +167,13 @@
           </ImageView>
        </graphic></Button>
     <Pane layoutX="498.0" layoutY="577.0" prefHeight="17.0" prefWidth="16.0" style="-fx-background-color: #00cc00; -fx-border-radius: 5px; -fx-background-radius: 5px;" />
-    <Label layoutX="531.0" layoutY="576.0" text="Moyenne &gt; 10" textFill="#464646">
+    <Label layoutX="531.0" layoutY="576.0" text="Moyenne &gt;= 10" textFill="#464646">
        <font>
           <Font name="System Italic" size="14.0" />
        </font>
     </Label>
     <Pane layoutX="498.0" layoutY="603.0" prefHeight="17.0" prefWidth="16.0" style="-fx-background-color: #ff4d4d; -fx-border-radius: 5px; -fx-background-radius: 5px;" />
-    <Label layoutX="531.0" layoutY="602.0" text="Moyenne  &lt; 10" textFill="#464646">
+    <Label layoutX="531.0" layoutY="602.0" text="Moyenne &lt; 10" textFill="#464646">
        <font>
           <Font name="System Italic" size="14.0" />
        </font>

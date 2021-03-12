@@ -9,6 +9,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -98,6 +99,28 @@ public class NoteRepository {
                 }
                 return notes;
             }
+        }
+    }
+
+    /** Notes de tous les étudiants : code Massar → notes par matière. */
+    public Map<String, Map<Matiere, Double[]>> listerParEtudiant() throws SQLException {
+        String sql = "select n.etudiant_, m.id_matiere, m.LBL_Matiere, m.Coeff, n.numero_controle, n.Valeur_Note"
+                + " from NOTE n join MATIERE m on m.id_matiere = n.matiere#";
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet rs = statement.executeQuery()) {
+            Map<Integer, Matiere> matieres = new HashMap<>();
+            Map<String, Map<Matiere, Double[]>> notes = new LinkedHashMap<>();
+            while (rs.next()) {
+                Matiere matiere = matieres.get(rs.getInt("id_matiere"));
+                if (matiere == null) {
+                    matiere = new Matiere(rs.getInt("id_matiere"), rs.getString("LBL_Matiere"), rs.getInt("Coeff"));
+                    matieres.put(matiere.getId(), matiere);
+                }
+                notes.computeIfAbsent(rs.getString("etudiant_"), code -> new LinkedHashMap<>())
+                        .computeIfAbsent(matiere, m -> new Double[3])[rs.getInt("numero_controle") - 1] = rs.getDouble("Valeur_Note");
+            }
+            return notes;
         }
     }
 
