@@ -53,7 +53,7 @@
                         <PropertyValueFactory property="nom_complet_etudiant" />
                     </cellValueFactory>
                 </TableColumn>
-                <TableColumn prefWidth="93.5999755859375" text="Moyenne">
+                <TableColumn fx:id="colMoyenne" prefWidth="93.5999755859375" text="Moyenne">
                     <cellValueFactory>
                         <PropertyValueFactory property="moyenne_generale" />
                     </cellValueFactory>

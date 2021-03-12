@@ -3,6 +3,11 @@ package com.appscolarite.ui;
 import com.appscolarite.Session;
 import com.appscolarite.db.Database;
 import com.appscolarite.model.ClassementViewModel;
+import com.appscolarite.model.Etudiant;
+import com.appscolarite.repository.EtudiantRepository;
+import com.appscolarite.repository.NoteRepository;
+import com.appscolarite.service.NoteService;
+import com.appscolarite.service.StatistiqueService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -10,6 +15,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
 import java.net.URL;
@@ -17,7 +24,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 // TODO : remplacer les données de démonstration par de vraies statistiques.
@@ -29,9 +39,18 @@ public class StatistiquesEtudiantController implements Initializable {
     private BarChart<String, Number> barchartEtudiant;
     @FXML
     private TableView<ClassementViewModel> tblViewCLassement;
+    @FXML
+    private TableColumn<ClassementViewModel, Double> colMoyenne;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        colMoyenne.setCellFactory(colonne -> new TableCell<>() {
+            @Override
+            protected void updateItem(Double moyenne, boolean vide) {
+                super.updateItem(moyenne, vide);
+                setText(vide ? null : NoteService.formater(moyenne));
+            }
+        });
         try (Connection connection = Database.connect()) {
             int positives = compterNotes(connection, ">=");
             int negatives = compterNotes(connection, "<");
@@ -57,6 +76,7 @@ public class StatistiquesEtudiantController implements Initializable {
                     }
                 }
             }
+            chargerClassement();
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -65,7 +85,29 @@ public class StatistiquesEtudiantController implements Initializable {
         ajouterBarre("Docker", 15.0);
         ajouterBarre("WPF", 18.0);
         ajouterBarre("Art of speaking", 11.0);
-        tblViewCLassement.getItems().setAll(classementDeDemonstration());
+    }
+
+    /** Classement du groupe de l'étudiant connecté, sa ligne sélectionnée. */
+    private void chargerClassement() throws SQLException {
+        EtudiantRepository etudiants = new EtudiantRepository();
+        Etudiant connecte = etudiants.trouver(Session.identifiant());
+        Map<String, Double> moyennes = StatistiqueService.moyennesGenerales(new NoteRepository().listerParEtudiant());
+        List<ClassementViewModel> lignes = new ArrayList<>();
+        ClassementViewModel maLigne = null;
+        for (Etudiant etudiant : etudiants.listerParGroupe(connecte.getGroupeId())) {
+            Double moyenne = moyennes.get(etudiant.getCodeMassar());
+            if (moyenne != null) {
+                ClassementViewModel ligne = new ClassementViewModel(etudiant.getNom() + " " + etudiant.getPrenom(), moyenne, 0);
+                lignes.add(ligne);
+                if (etudiant.getCodeMassar().equals(connecte.getCodeMassar())) {
+                    maLigne = ligne;
+                }
+            }
+        }
+        lignes.sort(Comparator.comparing(ClassementViewModel::getNom_complet_etudiant));
+        tblViewCLassement.getItems().setAll(StatistiqueService.classer(lignes));
+        tblViewCLassement.getSelectionModel().select(maLigne);
+        tblViewCLassement.scrollTo(Math.max(0, tblViewCLassement.getItems().indexOf(maLigne) - 10));
     }
 
     private int compterNotes(Connection connection, String comparaison) throws SQLException {
@@ -89,23 +131,5 @@ public class StatistiquesEtudiantController implements Initializable {
         serie.setName(nom);
         serie.getData().add(new XYChart.Data<>("", valeur));
         barchartEtudiant.getData().add(serie);
-    }
-
-    private static List<ClassementViewModel> classementDeDemonstration() {
-        return List.of(
-                new ClassementViewModel("Nourredine Yagoubi", 16.75, 1),
-                new ClassementViewModel("Hicham Oussama Saffih", 15.9, 2),
-                new ClassementViewModel("Amina Essirioui", 15.82, 3),
-                new ClassementViewModel("Nisrine Hadiwi", 15.70, 4),
-                new ClassementViewModel("Ahmed tizniti", 14.20, 5),
-                new ClassementViewModel("Nihal Bkkay", 14.00, 6),
-                new ClassementViewModel("Mustafa nourawi", 13.95, 7),
-                new ClassementViewModel("Roqaya Aamari", 13.93, 8),
-                new ClassementViewModel("Adam abdlawi", 13.00, 9),
-                new ClassementViewModel("Ilyass Bekkal", 12.77, 10),
-                new ClassementViewModel("Imane LLhlo", 11.37, 11),
-                new ClassementViewModel("Noura Blkhir", 11.28, 12),
-                new ClassementViewModel("Anass Boukhari", 10.9, 13),
-                new ClassementViewModel("Mouslim saadani", 9.50, 14));
     }
 }
