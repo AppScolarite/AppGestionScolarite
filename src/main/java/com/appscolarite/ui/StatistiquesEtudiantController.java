@@ -4,6 +4,7 @@ import com.appscolarite.Session;
 import com.appscolarite.db.Database;
 import com.appscolarite.model.ClassementViewModel;
 import com.appscolarite.model.Etudiant;
+import com.appscolarite.model.Matiere;
 import com.appscolarite.repository.EtudiantRepository;
 import com.appscolarite.repository.NoteRepository;
 import com.appscolarite.service.NoteService;
@@ -36,7 +37,7 @@ public class StatistiquesEtudiantController implements Initializable {
     @FXML
     private PieChart pieChartEtudiant;
     @FXML
-    private BarChart<String, Number> barchartEtudiant;
+    private BarChart<Number, String> barchartEtudiant;
     @FXML
     private TableView<ClassementViewModel> tblViewCLassement;
     @FXML
@@ -63,28 +64,28 @@ public class StatistiquesEtudiantController implements Initializable {
             pieChartEtudiant.setStartAngle(180);
             Graphiques.colorer(parts, "#CB5B5A", "#EABD5D");
 
-            barchartEtudiant.setTitle("Mes matiéres & moyennes");
-            barchartEtudiant.setCategoryGap(3);
-            String sql = "select ma.LBL_Matiere as matiere, sum(n.Valeur_Note) / count(*) as moyenne"
-                    + " from NOTE n join MATIERE ma on n.matiere# = ma.id_matiere"
-                    + " where n.etudiant_ = ? group by ma.LBL_Matiere";
-            try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                statement.setString(1, Session.identifiant());
-                try (ResultSet rs = statement.executeQuery()) {
-                    while (rs.next()) {
-                        ajouterBarre(rs.getString("matiere"), rs.getDouble("moyenne"));
-                    }
-                }
-            }
+            chargerMoyennes();
             chargerClassement();
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        ajouterBarre("Java", 10.0);
-        ajouterBarre("Administration System", 11.0);
-        ajouterBarre("Docker", 15.0);
-        ajouterBarre("WPF", 18.0);
-        ajouterBarre("Art of speaking", 11.0);
+    }
+
+    /** Une barre par matière, de la couleur suivante de la palette. */
+    private void chargerMoyennes() throws SQLException {
+        barchartEtudiant.setTitle("Mes matiéres & moyennes");
+        barchartEtudiant.setLegendVisible(false);
+        XYChart.Series<Number, String> serie = new XYChart.Series<>();
+        for (Map.Entry<Matiere, Double[]> matiere : new NoteRepository().listerParMatiere(Session.identifiant()).entrySet()) {
+            Double moyenne = NoteService.moyenne(matiere.getValue());
+            if (moyenne != null) {
+                serie.getData().add(new XYChart.Data<>(moyenne, matiere.getKey().getLibelle()));
+            }
+        }
+        barchartEtudiant.getData().setAll(serie);
+        for (int i = 0; i < serie.getData().size(); i++) {
+            serie.getData().get(i).getNode().setStyle("-fx-bar-fill: CHART_COLOR_" + (i % 8 + 1) + ";");
+        }
     }
 
     /** Classement du groupe de l'étudiant connecté, sa ligne sélectionnée. */
@@ -124,12 +125,5 @@ public class StatistiquesEtudiantController implements Initializable {
                 return rs.getInt(1);
             }
         }
-    }
-
-    private void ajouterBarre(String nom, double valeur) {
-        XYChart.Series<String, Number> serie = new XYChart.Series<>();
-        serie.setName(nom);
-        serie.getData().add(new XYChart.Data<>("", valeur));
-        barchartEtudiant.getData().add(serie);
     }
 }

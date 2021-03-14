@@ -37,13 +37,13 @@
 
 <Pane prefHeight="680.0" prefWidth="922.0" style="-fx-background-color: WHITE;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.StatistiquesEtudiantController">
     <children>
-        <PieChart fx:id="pieChartEtudiant" layoutX="468.0" layoutY="308.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="353.0" prefWidth="435.0" />
-        <BarChart fx:id="barchartEtudiant" layoutX="434.0" layoutY="72.0" prefHeight="304.0" prefWidth="435.0">
+        <PieChart fx:id="pieChartEtudiant" layoutX="468.0" layoutY="365.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="435.0" />
+        <BarChart fx:id="barchartEtudiant" layoutX="434.0" layoutY="72.0" prefHeight="290.0" prefWidth="435.0">
             <xAxis>
-                <CategoryAxis side="BOTTOM" />
+                <NumberAxis autoRanging="false" lowerBound="0" side="BOTTOM" tickUnit="5" upperBound="20" />
             </xAxis>
             <yAxis>
-                <NumberAxis side="LEFT" />
+                <CategoryAxis side="LEFT" />
             </yAxis>
         </BarChart>
         <TableView fx:id="tblViewCLassement" layoutX="23.0" layoutY="106.0" prefHeight="545.0" prefWidth="365.0">
