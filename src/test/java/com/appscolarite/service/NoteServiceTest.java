@@ -33,6 +33,18 @@ class NoteServiceTest {
     }
 
     @Test
+    void moyenneGeneraleArrondieSansErreurDeVirgule() {
+        Map<Matiere, Double[]> notes = new LinkedHashMap<>();
+        notes.put(new Matiere(1, "Français", 5), new Double[]{13.0, 7.5, 18.0});
+        notes.put(new Matiere(2, "Asp.Net", 9), new Double[]{15.0, 11.25, 13.75});
+        notes.put(new Matiere(3, "Java", 6), new Double[]{14.0, 17.0, 10.75});
+        notes.put(new Matiere(4, "Bases de données", 5), new Double[]{11.25, 16.25, 15.5});
+        notes.put(new Matiere(5, "Développement Web", 5), new Double[]{15.0, 10.5, 13.5});
+        notes.put(new Matiere(6, "Génie logiciel", 4), new Double[]{14.0, 8.5, 11.0});
+        assertEquals(13.21, NoteService.moyenneGenerale(notes));
+    }
+
+    @Test
     void saisieDUneNote() {
         assertEquals(12.5, NoteService.lire(" 12,5 "));
         assertNull(NoteService.lire(""));

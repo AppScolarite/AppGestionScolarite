@@ -61,7 +61,8 @@ public final class NoteService {
         return note == null ? "" : String.format(Locale.ROOT, "%.2f", note);
     }
 
+    /** Arrondi à 2 décimales ; le passage par 6 décimales efface l'erreur des doubles (13.204999… → 13.21). */
     private static double arrondir(double valeur) {
-        return BigDecimal.valueOf(valeur).setScale(2, RoundingMode.HALF_UP).doubleValue();
+        return BigDecimal.valueOf(valeur).setScale(6, RoundingMode.HALF_UP).setScale(2, RoundingMode.HALF_UP).doubleValue();
     }
 }
