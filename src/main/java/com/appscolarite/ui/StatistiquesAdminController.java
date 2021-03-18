@@ -51,19 +51,19 @@ public class StatistiquesAdminController implements Initializable {
             camembert(pieChartPersonnel,
                     new PieChart.Data("Homme", statistiques.nombreEtudiants("Homme")),
                     new PieChart.Data("Femme", statistiques.nombreEtudiants("Femme")));
-            Graphiques.colorer(pieChartPersonnel.getData(), "#5398EC", "#BB5656");
+            Graphiques.colorer(pieChartPersonnel, "#5398EC", "#BB5656");
 
             camembert(pieChartMoyenne,
                     new PieChart.Data("Notes négatives", statistiques.nombreNotes(false)),
                     new PieChart.Data("Notes positives", statistiques.nombreNotes(true)));
-            Graphiques.colorer(pieChartMoyenne.getData(), "#EAA029", "#DB5A2A");
+            Graphiques.colorer(pieChartMoyenne, "#EAA029", "#DB5A2A");
 
             int[] etudiants = StatistiqueService.repartir(
                     StatistiqueService.moyennesGenerales(new NoteRepository().listerParEtudiant()).values());
             camembert(pieChartNote,
                     new PieChart.Data("Moyenne >= 10", etudiants[0]),
                     new PieChart.Data("Moyenne < 10", etudiants[1]));
-            Graphiques.colorer(pieChartNote.getData(), "#00cc00", "#ff4d4d");
+            Graphiques.colorer(pieChartNote, "#00cc00", "#ff4d4d");
 
             barChartPersonnel.getData().clear();
             for (Map.Entry<String, Integer> groupe : statistiques.effectifsParGroupe().entrySet()) {

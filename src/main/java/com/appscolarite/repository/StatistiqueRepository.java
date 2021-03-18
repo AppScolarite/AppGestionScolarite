@@ -32,6 +32,11 @@ public class StatistiqueRepository {
         return entier("select count(*) from NOTE where Valeur_Note " + (reussies ? ">=" : "<") + " 10");
     }
 
+    /** Nombre de notes de l'étudiant supérieures ou égales à 10 (reussies) ou inférieures à 10. */
+    public int nombreNotes(String codeMassar, boolean reussies) throws SQLException {
+        return entier("select count(*) from NOTE where etudiant_ = ? and Valeur_Note " + (reussies ? ">=" : "<") + " 10", codeMassar);
+    }
+
     /** Nombre d'étudiants de chaque groupe, groupes vides compris. */
     public Map<String, Integer> effectifsParGroupe() throws SQLException {
         String sql = "select g.libelle_grp, count(e.code_massar) from GROUPE g"
