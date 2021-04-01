@@ -122,7 +122,7 @@ public class EtudiantRepository {
 
     public void mettreAJourProfil(Etudiant etudiant) throws SQLException {
         String sql = "update ETUDIANT set date_naissance = ?, email = ?, telephone = ?, adresse = ?,"
-                + " username = ?, mot_de_passe = ? where code_massar = ?";
+                + " username = ?, mot_de_passe = coalesce(?, mot_de_passe) where code_massar = ?";
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setDate(1, Date.valueOf(etudiant.getDateNaissance()));

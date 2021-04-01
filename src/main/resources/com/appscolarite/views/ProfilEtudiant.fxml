@@ -103,7 +103,7 @@
             </font>
         </Label>
         <TextField fx:id="user_txt" layoutX="668.0" layoutY="349.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
-        <TextField fx:id="pw_txt" layoutX="669.0" layoutY="393.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
+        <TextField fx:id="pw_txt" layoutX="669.0" layoutY="393.0" prefHeight="35.0" prefWidth="191.0" promptText="Inchangé si vide" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
         <Label layoutX="514.0" layoutY="360.0" text="Nom d'utilisateur :" textFill="#6f6f6f">
             <font>
                 <Font size="16.0" />

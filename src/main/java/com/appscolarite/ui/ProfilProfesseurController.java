@@ -68,7 +68,7 @@ public class ProfilProfesseurController implements Initializable {
             txt_sexe_esg.setText(professeur.getSexe());
             adr_esg.setText(professeur.getAdresse());
             user_txt_esg.setText(professeur.getUsername());
-            pw_txt_esg.setText(professeur.getMotDePasse());
+            pw_txt_esg.clear();
             combo_situation.setValue(professeur.getSituationFamiliale());
             combo_contrat.setValue(professeur.getTypeContrat());
         } catch (SQLException e) {
@@ -93,7 +93,7 @@ public class ProfilProfesseurController implements Initializable {
         professeur.setTelephone(tel_esg.getText());
         professeur.setAdresse(adr_esg.getText());
         professeur.setUsername(user_txt_esg.getText());
-        professeur.setMotDePasse(pw_txt_esg.getText());
+        professeur.setMotDePasse(Saisie.nouveauMotDePasse(pw_txt_esg.getText()));
         professeur.setTypeContrat(combo_contrat.getValue());
         professeur.setSituationFamiliale(combo_situation.getValue());
         try {

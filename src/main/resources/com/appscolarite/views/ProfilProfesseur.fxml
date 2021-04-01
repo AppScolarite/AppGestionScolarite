@@ -93,7 +93,7 @@
             </font>
         </Text>
         <TextField fx:id="user_txt_esg" layoutX="658.0" layoutY="431.0" prefHeight="35.0" prefWidth="191.0" promptText="MonPseudo" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
-        <TextField fx:id="pw_txt_esg" layoutX="658.0" layoutY="497.0" prefHeight="35.0" prefWidth="191.0" promptText="MaSecurité" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
+        <TextField fx:id="pw_txt_esg" layoutX="658.0" layoutY="497.0" prefHeight="35.0" prefWidth="191.0" promptText="Inchangé si vide" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
         <Label layoutX="502.0" layoutY="445.0" text="Nom d'utilisateur :" textFill="#6f6f6f">
             <font>
                 <Font size="16.0" />

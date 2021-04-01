@@ -65,7 +65,7 @@ public class ProfilEtudiantController implements Initializable {
             adr_etd.setText(etudiant.getAdresse());
             txt_group.setText(etudiant.getGroupe());
             user_txt.setText(etudiant.getUsername());
-            pw_txt.setText(etudiant.getMotDePasse());
+            pw_txt.clear();
             ck_redouble.setSelected(etudiant.isRedoublant());
         } catch (SQLException e) {
             e.printStackTrace();
@@ -86,7 +86,7 @@ public class ProfilEtudiantController implements Initializable {
         etudiant.setTelephone(tel_etd.getText());
         etudiant.setAdresse(adr_etd.getText());
         etudiant.setUsername(user_txt.getText());
-        etudiant.setMotDePasse(pw_txt.getText());
+        etudiant.setMotDePasse(Saisie.nouveauMotDePasse(pw_txt.getText()));
         try {
             etudiants.mettreAJourProfil(etudiant);
         } catch (SQLException e) {

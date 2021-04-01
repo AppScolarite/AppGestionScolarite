@@ -51,7 +51,7 @@ public class ProfilAdminController implements Initializable {
             txt_sexe_pers.setText(personnel.getSexe());
             adresse_pers.setText(personnel.getAdresse());
             user_txt_pers.setText(personnel.getUsername());
-            pw_txt_pers.setText(personnel.getMotDePasse());
+            pw_txt_pers.clear();
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -71,7 +71,7 @@ public class ProfilAdminController implements Initializable {
         personnel.setTelephone(tel_pers.getText());
         personnel.setAdresse(adresse_pers.getText());
         personnel.setUsername(user_txt_pers.getText());
-        personnel.setMotDePasse(pw_txt_pers.getText());
+        personnel.setMotDePasse(Saisie.nouveauMotDePasse(pw_txt_pers.getText()));
         try {
             personnels.mettreAJourProfil(personnel);
         } catch (SQLException e) {

@@ -100,7 +100,7 @@ public class ProfesseurRepository {
     /** Met à jour la fiche et remplace ses enseignements par ceux donnés. */
     public void modifier(Professeur professeur, int matiereId, List<Groupe> groupes) throws SQLException {
         String sql = "update PROFESSEUR set Cin = ?, Nom = ?, Prenom = ?, Date_Naissance = ?, Date_Commencement_Contrat = ?, Type_Contrat = ?,"
-                + " Email = ?, Telephone = ?, sexe = ?, Adresse = ?, Situation_Familliale = ?, username = ?, mot_de_passe = ?"
+                + " Email = ?, Telephone = ?, sexe = ?, Adresse = ?, Situation_Familliale = ?, username = ?, mot_de_passe = coalesce(?, mot_de_passe)"
                 + " where Code_Pro_Nationnal = ?";
         enregistrer(sql, professeur, matiereId, groupes);
     }
@@ -162,7 +162,7 @@ public class ProfesseurRepository {
     }
 
     public void mettreAJourProfil(Professeur professeur) throws SQLException {
-        String sql = "update PROFESSEUR set Date_Naissance = ?, Email = ?, Telephone = ?, Adresse = ?, username = ?, mot_de_passe = ?,"
+        String sql = "update PROFESSEUR set Date_Naissance = ?, Email = ?, Telephone = ?, Adresse = ?, username = ?, mot_de_passe = coalesce(?, mot_de_passe),"
                 + " Type_Contrat = ?, Situation_Familliale = ? where Code_Pro_Nationnal = ?";
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement(sql)) {

@@ -4,6 +4,7 @@ import com.appscolarite.model.Etudiant;
 import com.appscolarite.model.Groupe;
 import com.appscolarite.repository.EtudiantRepository;
 import com.appscolarite.repository.GroupeRepository;
+import com.appscolarite.service.MotDePasseService;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -71,7 +72,7 @@ public class InscrireController implements Initializable {
         etudiant.setAdresse(txtAdresse.getText());
         etudiant.setGroupeId(CBGroupe.getValue().getId());
         etudiant.setUsername(txtUsername.getText());
-        etudiant.setMotDePasse(txtPassword12.getText());
+        etudiant.setMotDePasse(MotDePasseService.hacher(txtPassword12.getText()));
         etudiants.inscrire(etudiant);
 
         Alert alert = new Alert(Alert.AlertType.INFORMATION);

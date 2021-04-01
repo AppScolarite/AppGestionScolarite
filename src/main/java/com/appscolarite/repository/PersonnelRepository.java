@@ -38,7 +38,7 @@ public class PersonnelRepository {
 
     public void mettreAJourProfil(Personnel personnel) throws SQLException {
         String sql = "update PERSONNEL set date_naissance_personnel = ?, email_personnel = ?, telephone_personnel = ?, adresse = ?,"
-                + " username = ?, mot_de_passe = ? where id_personnel = ?";
+                + " username = ?, mot_de_passe = coalesce(?, mot_de_passe) where id_personnel = ?";
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setDate(1, Date.valueOf(personnel.getDateNaissance()));

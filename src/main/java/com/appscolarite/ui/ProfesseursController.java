@@ -153,7 +153,7 @@ public class ProfesseursController implements Initializable {
             Dialogs.erreur("Professeurs", "Recherchez d'abord le professeur à modifier par son code.");
             return;
         }
-        String erreur = verifier();
+        String erreur = verifier(ajout);
         if (erreur == null) {
             erreur = verifierDoublons(ajout);
         }
@@ -182,7 +182,7 @@ public class ProfesseursController implements Initializable {
     }
 
     /** Message d'erreur sur le formulaire, ou null s'il est valide. */
-    private String verifier() {
+    private String verifier(boolean ajout) {
         String code = txtCodeProf.getText().trim();
         String cin = txtCIN.getText().trim();
         String[] nomComplet = txtNomProf.getText().trim().split("\\s+", 2);
@@ -206,6 +206,9 @@ public class ProfesseursController implements Initializable {
         }
         if (CB_Matieres.getValue() == null || groupesChoisis().isEmpty()) {
             return "Choisissez la matière et au moins un groupe.";
+        }
+        if (ajout && txtPassword.getText().isEmpty()) {
+            return "Le mot de passe est obligatoire pour un nouveau professeur.";
         }
         return Saisie.verifierCompte(DP_naissance.getValue(), txtUsername.getText(), txtPassword.getText());
     }
@@ -239,7 +242,7 @@ public class ProfesseursController implements Initializable {
         professeur.setAdresse(txtAdresse.getText());
         professeur.setSituationFamiliale(RB_Ccelib.isSelected() ? RB_Ccelib.getText() : RB_Div.isSelected() ? RB_Div.getText() : RB_Marie.getText());
         professeur.setUsername(txtUsername.getText());
-        professeur.setMotDePasse(txtPassword.getText());
+        professeur.setMotDePasse(Saisie.nouveauMotDePasse(txtPassword.getText()));
         return professeur;
     }
 
@@ -270,7 +273,7 @@ public class ProfesseursController implements Initializable {
         RB_Div.setSelected(RB_Div.getText().equals(professeur.getSituationFamiliale()));
         RB_Marie.setSelected(RB_Marie.getText().equals(professeur.getSituationFamiliale()));
         txtUsername.setText(professeur.getUsername());
-        txtPassword.setText(professeur.getMotDePasse());
+        txtPassword.clear();
 
         for (Groupe groupe : groupes.listerParProfesseur(code)) {
             ajouterPastille(groupe);
