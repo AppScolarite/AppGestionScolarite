@@ -20,6 +20,7 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
@@ -44,7 +45,7 @@
         <TextField fx:id="txtTel" layoutX="293.0" layoutY="339.0" prefHeight="38.0" prefWidth="214.0" promptText="Téléphone" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
         <TextField fx:id="txtAdresse" layoutX="84.0" layoutY="392.0" prefHeight="38.0" prefWidth="461.0" promptText="Adresse" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
         <TextField fx:id="txtUsername" layoutX="562.0" layoutY="393.0" prefHeight="38.0" prefWidth="176.0" promptText="Username" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
-        <TextField fx:id="txtPassword" layoutX="745.0" layoutY="393.0" prefHeight="38.0" prefWidth="125.0" promptText="MotDePasse" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
+        <PasswordField fx:id="txtPassword" layoutX="745.0" layoutY="393.0" prefHeight="38.0" prefWidth="125.0" promptText="MotDePasse" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
         <DatePicker fx:id="DP_naissance" layoutX="327.0" layoutY="267.0" prefHeight="38.0" prefWidth="176.0" promptText="Date naissance" style="-fx-border-color: #24ACF2;" styleClass="my-date-picker" stylesheets="@../css/MaterialDesign.css" />
         <DatePicker fx:id="DP_commencement" layoutX="685.0" layoutY="195.0" prefHeight="38.0" prefWidth="176.0" promptText="Date commencement" style="-fx-border-color: #24ACF2;" styleClass="my-date-picker" stylesheets="@../css/MaterialDesign.css" />
         <ComboBox fx:id="CB_contrat" layoutX="529.0" layoutY="195.0" prefHeight="38.0" prefWidth="123.0" promptText="Type contrat" style="-fx-border-color: #24ACF2;" styleClass="combo-box" stylesheets="@../css/MaterialDesign.css">

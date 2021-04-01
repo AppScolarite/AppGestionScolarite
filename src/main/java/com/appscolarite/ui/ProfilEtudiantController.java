@@ -9,6 +9,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
@@ -39,7 +40,7 @@ public class ProfilEtudiantController implements Initializable {
     @FXML
     private TextField user_txt;
     @FXML
-    private TextField pw_txt;
+    private PasswordField pw_txt;
     @FXML
     private CheckBox ck_redouble;
 

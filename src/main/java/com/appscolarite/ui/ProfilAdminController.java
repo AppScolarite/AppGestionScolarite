@@ -8,6 +8,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
@@ -26,7 +27,7 @@ public class ProfilAdminController implements Initializable {
     @FXML
     private TextField user_txt_pers;
     @FXML
-    private TextField pw_txt_pers;
+    private PasswordField pw_txt_pers;
     @FXML
     private TextField email_pers;
     @FXML

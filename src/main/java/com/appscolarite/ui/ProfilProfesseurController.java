@@ -9,6 +9,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
@@ -41,7 +42,7 @@ public class ProfilProfesseurController implements Initializable {
     @FXML
     private TextField user_txt_esg;
     @FXML
-    private TextField pw_txt_esg;
+    private PasswordField pw_txt_esg;
     @FXML
     private TextArea adr_esg;
 
