@@ -3,9 +3,11 @@ package com.appscolarite.ui;
 import com.appscolarite.model.Groupe;
 import com.appscolarite.model.Matiere;
 import com.appscolarite.model.Professeur;
+import com.appscolarite.model.Role;
 import com.appscolarite.repository.GroupeRepository;
 import com.appscolarite.repository.MatiereRepository;
 import com.appscolarite.repository.ProfesseurRepository;
+import com.appscolarite.repository.UtilisateurRepository;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -223,6 +225,9 @@ public class ProfesseursController implements Initializable {
         String titulaire = professeurs.codeParCin(cin);
         if (titulaire != null && !titulaire.equals(code)) {
             return "Le CIN " + cin + " appartient déjà au professeur " + titulaire + ".";
+        }
+        if (new UtilisateurRepository().estPris(txtUsername.getText(), Role.PROFESSEUR, ajout ? null : code)) {
+            return "Le nom d'utilisateur " + txtUsername.getText() + " est déjà utilisé.";
         }
         return null;
     }

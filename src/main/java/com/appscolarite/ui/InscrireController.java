@@ -4,6 +4,7 @@ import com.appscolarite.model.Etudiant;
 import com.appscolarite.model.Groupe;
 import com.appscolarite.repository.EtudiantRepository;
 import com.appscolarite.repository.GroupeRepository;
+import com.appscolarite.repository.UtilisateurRepository;
 import com.appscolarite.service.MotDePasseService;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -58,6 +59,10 @@ public class InscrireController implements Initializable {
 
     @FXML
     public void sinscrire_Click() throws SQLException {
+        if (new UtilisateurRepository().estPris(txtUsername.getText(), null, null)) {
+            Dialogs.erreur("Inscription", "Le nom d'utilisateur " + txtUsername.getText() + " est déjà utilisé.");
+            return;
+        }
         String[] nomComplet = txtNomComplet.getText().trim().split(" ", 2);
 
         Etudiant etudiant = new Etudiant();

@@ -2,7 +2,9 @@ package com.appscolarite.ui;
 
 import com.appscolarite.Session;
 import com.appscolarite.model.Professeur;
+import com.appscolarite.model.Role;
 import com.appscolarite.repository.ProfesseurRepository;
+import com.appscolarite.repository.UtilisateurRepository;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
@@ -98,6 +100,10 @@ public class ProfilProfesseurController implements Initializable {
         professeur.setTypeContrat(combo_contrat.getValue());
         professeur.setSituationFamiliale(combo_situation.getValue());
         try {
+            if (new UtilisateurRepository().estPris(user_txt_esg.getText(), Role.PROFESSEUR, Session.identifiant())) {
+                Dialogs.erreur("Mon profil", "Le nom d'utilisateur " + user_txt_esg.getText() + " est déjà utilisé.");
+                return;
+            }
             professeurs.mettreAJourProfil(professeur);
         } catch (SQLException e) {
             Dialogs.erreur("Mon profil", "Enregistrement impossible : " + e.getMessage());

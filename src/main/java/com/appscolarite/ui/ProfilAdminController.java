@@ -2,7 +2,9 @@ package com.appscolarite.ui;
 
 import com.appscolarite.Session;
 import com.appscolarite.model.Personnel;
+import com.appscolarite.model.Role;
 import com.appscolarite.repository.PersonnelRepository;
+import com.appscolarite.repository.UtilisateurRepository;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.DatePicker;
@@ -74,6 +76,10 @@ public class ProfilAdminController implements Initializable {
         personnel.setUsername(user_txt_pers.getText());
         personnel.setMotDePasse(Saisie.nouveauMotDePasse(pw_txt_pers.getText()));
         try {
+            if (new UtilisateurRepository().estPris(user_txt_pers.getText(), Role.ADMIN, Session.identifiant())) {
+                Dialogs.erreur("Mon profil", "Le nom d'utilisateur " + user_txt_pers.getText() + " est déjà utilisé.");
+                return;
+            }
             personnels.mettreAJourProfil(personnel);
         } catch (SQLException e) {
             Dialogs.erreur("Mon profil", "Enregistrement impossible : " + e.getMessage());

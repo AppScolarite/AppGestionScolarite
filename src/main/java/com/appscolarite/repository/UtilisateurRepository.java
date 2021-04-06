@@ -23,6 +23,24 @@ public class UtilisateurRepository {
                     + " select 'ETUDIANT', code_massar, concat(nom, ' ', prenom), mot_de_passe"
                     + " from ETUDIANT where username = ?";
 
+    /** Vrai si un autre compte, quel que soit son profil, utilise déjà ce nom d'utilisateur (casse ignorée). */
+    public boolean estPris(String username, Role role, String identifiant) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(SQL_TROUVER)) {
+            for (int i = 1; i <= 3; i++) {
+                statement.setString(i, username);
+            }
+            try (ResultSet rs = statement.executeQuery()) {
+                while (rs.next()) {
+                    if (Role.valueOf(rs.getString("role")) != role || !rs.getString("identifiant").equals(identifiant)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+    }
+
     /** Compte dont le nom d'utilisateur et le mot de passe (comparé à son hachage) correspondent. */
     public Optional<Utilisateur> trouver(String username, String motDePasse) throws SQLException {
         try (Connection connection = Database.connect();

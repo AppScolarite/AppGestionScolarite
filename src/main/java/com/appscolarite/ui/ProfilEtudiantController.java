@@ -2,7 +2,9 @@ package com.appscolarite.ui;
 
 import com.appscolarite.Session;
 import com.appscolarite.model.Etudiant;
+import com.appscolarite.model.Role;
 import com.appscolarite.repository.EtudiantRepository;
+import com.appscolarite.repository.UtilisateurRepository;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.CheckBox;
@@ -89,6 +91,10 @@ public class ProfilEtudiantController implements Initializable {
         etudiant.setUsername(user_txt.getText());
         etudiant.setMotDePasse(Saisie.nouveauMotDePasse(pw_txt.getText()));
         try {
+            if (new UtilisateurRepository().estPris(user_txt.getText(), Role.ETUDIANT, Session.identifiant())) {
+                Dialogs.erreur("Mon profil", "Le nom d'utilisateur " + user_txt.getText() + " est déjà utilisé.");
+                return;
+            }
             etudiants.mettreAJourProfil(etudiant);
         } catch (SQLException e) {
             Dialogs.erreur("Mon profil", "Enregistrement impossible : " + e.getMessage());
