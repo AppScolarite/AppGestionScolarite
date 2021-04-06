@@ -1,7 +1,9 @@
 package com.appscolarite.ui;
 
 import com.appscolarite.Session;
+import com.appscolarite.model.Role;
 import com.appscolarite.model.Utilisateur;
+import com.appscolarite.repository.EtudiantRepository;
 import com.appscolarite.repository.UtilisateurRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -40,6 +42,11 @@ public class LoginController {
     public void signIn_CLick() throws SQLException {
         Optional<Utilisateur> utilisateur = utilisateurs.trouver(txtUsername.getText(), txtPassword.getText());
         wrongLbl.setVisible(utilisateur.isEmpty());
+        if (utilisateur.isPresent() && utilisateur.get().getRole() == Role.ETUDIANT
+                && !new EtudiantRepository().inscriptionValidee(utilisateur.get().getIdentifiant())) {
+            Dialogs.info("Connexion", "Inscription en attente.", "Votre inscription doit être validée par l'administration.");
+            return;
+        }
         if (utilisateur.isPresent()) {
             Session.ouvrir(utilisateur.get());
             Navigator.open("Home", StageStyle.TRANSPARENT);

@@ -101,7 +101,7 @@ public class EtudiantRepository {
 
     public void inscrire(Etudiant etudiant) throws SQLException {
         String sql = "insert into ETUDIANT (code_massar, nom, prenom, date_naissance, email, telephone, a_deja_redouble,"
-                + " sexe, adresse, groupe#, username, mot_de_passe) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                + " sexe, adresse, groupe#, username, mot_de_passe, inscription_validee) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)";
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, etudiant.getCodeMassar());
@@ -117,6 +117,16 @@ public class EtudiantRepository {
             statement.setString(11, etudiant.getUsername());
             statement.setString(12, etudiant.getMotDePasse());
             statement.executeUpdate();
+        }
+    }
+
+    public boolean inscriptionValidee(String codeMassar) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement("select inscription_validee from ETUDIANT where code_massar = ?")) {
+            statement.setString(1, codeMassar);
+            try (ResultSet rs = statement.executeQuery()) {
+                return rs.next() && rs.getBoolean(1);
+            }
         }
     }
 
