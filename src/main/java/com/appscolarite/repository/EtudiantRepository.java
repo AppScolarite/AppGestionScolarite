@@ -19,7 +19,7 @@ public class EtudiantRepository {
 
     public List<Etudiant> listerParGroupe(int groupeId) throws SQLException {
         try (Connection connection = Database.connect();
-             PreparedStatement statement = connection.prepareStatement("select * from ETUDIANT where groupe# = ? order by code_massar")) {
+             PreparedStatement statement = connection.prepareStatement("select * from ETUDIANT where groupe# = ? and inscription_validee = 1 order by code_massar")) {
             statement.setInt(1, groupeId);
             try (ResultSet rs = statement.executeQuery()) {
                 List<Etudiant> etudiants = new ArrayList<>();

@@ -23,7 +23,7 @@ public class NoteRepository {
                 + " from ETUDIANT e"
                 + " join ENSEIGNEMENT en on en.groupe# = e.groupe# and en.professeur# = ?"
                 + " left join NOTE n on n.etudiant_ = e.code_massar and n.matiere# = en.matiere#"
-                + " where e.groupe# = ?"
+                + " where e.groupe# = ? and e.inscription_validee = 1"
                 + " order by e.code_massar";
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement(sql)) {

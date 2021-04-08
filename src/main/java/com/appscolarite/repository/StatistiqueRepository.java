@@ -12,7 +12,7 @@ import java.util.Map;
 public class StatistiqueRepository {
 
     public int nombreEtudiants() throws SQLException {
-        return entier("select count(*) from ETUDIANT");
+        return entier("select count(*) from ETUDIANT where inscription_validee = 1");
     }
 
     public int nombreProfesseurs() throws SQLException {
@@ -24,7 +24,7 @@ public class StatistiqueRepository {
     }
 
     public int nombreEtudiants(String sexe) throws SQLException {
-        return entier("select count(*) from ETUDIANT where sexe = ?", sexe);
+        return entier("select count(*) from ETUDIANT where inscription_validee = 1 and sexe = ?", sexe);
     }
 
     /** Nombre de notes supérieures ou égales à 10 (reussies) ou inférieures à 10. */
@@ -40,7 +40,7 @@ public class StatistiqueRepository {
     /** Nombre d'étudiants de chaque groupe, groupes vides compris. */
     public Map<String, Integer> effectifsParGroupe() throws SQLException {
         String sql = "select g.libelle_grp, count(e.code_massar) from GROUPE g"
-                + " left join ETUDIANT e on e.groupe# = g.id_groupe"
+                + " left join ETUDIANT e on e.groupe# = g.id_groupe and e.inscription_validee = 1"
                 + " group by g.id_groupe, g.libelle_grp order by g.libelle_grp";
         try (Connection connection = Database.connect();
              PreparedStatement statement = connection.prepareStatement(sql);
