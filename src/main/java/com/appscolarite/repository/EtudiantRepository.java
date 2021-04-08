@@ -76,26 +76,31 @@ public class EtudiantRepository {
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, codeMassar);
             try (ResultSet rs = statement.executeQuery()) {
-                if (!rs.next()) {
-                    return null;
-                }
-                Etudiant etudiant = new Etudiant();
-                etudiant.setCodeMassar(rs.getString("code_massar"));
-                etudiant.setNom(rs.getString("nom"));
-                etudiant.setPrenom(rs.getString("prenom"));
-                etudiant.setDateNaissance(rs.getObject("date_naissance", LocalDate.class));
-                etudiant.setDateInscription(rs.getObject("date_inscription", LocalDate.class));
-                etudiant.setEmail(rs.getString("email"));
-                etudiant.setTelephone(rs.getString("telephone"));
-                etudiant.setRedoublant(rs.getBoolean("a_deja_redouble"));
-                etudiant.setSexe(rs.getString("sexe"));
-                etudiant.setAdresse(rs.getString("adresse"));
-                etudiant.setGroupeId(rs.getInt("groupe#"));
-                etudiant.setGroupe(rs.getString("libelle_grp"));
-                etudiant.setUsername(rs.getString("username"));
-                etudiant.setMotDePasse(rs.getString("mot_de_passe"));
-                return etudiant;
+                return rs.next() ? lire(rs) : null;
             }
+        }
+    }
+
+    /** Inscriptions en attente de validation, les plus anciennes d'abord. */
+    public List<Etudiant> listerEnAttente() throws SQLException {
+        String sql = "select e.*, g.libelle_grp from ETUDIANT e left join GROUPE g on g.id_groupe = e.groupe#"
+                + " where e.inscription_validee = 0 order by e.date_inscription, e.code_massar";
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet rs = statement.executeQuery()) {
+            List<Etudiant> etudiants = new ArrayList<>();
+            while (rs.next()) {
+                etudiants.add(lire(rs));
+            }
+            return etudiants;
+        }
+    }
+
+    public void validerInscription(String codeMassar) throws SQLException {
+        try (Connection connection = Database.connect();
+             PreparedStatement statement = connection.prepareStatement("update ETUDIANT set inscription_validee = 1 where code_massar = ?")) {
+            statement.setString(1, codeMassar);
+            statement.executeUpdate();
         }
     }
 
@@ -144,5 +149,24 @@ public class EtudiantRepository {
             statement.setString(7, etudiant.getCodeMassar());
             statement.executeUpdate();
         }
+    }
+
+    private static Etudiant lire(ResultSet rs) throws SQLException {
+        Etudiant etudiant = new Etudiant();
+        etudiant.setCodeMassar(rs.getString("code_massar"));
+        etudiant.setNom(rs.getString("nom"));
+        etudiant.setPrenom(rs.getString("prenom"));
+        etudiant.setDateNaissance(rs.getObject("date_naissance", LocalDate.class));
+        etudiant.setDateInscription(rs.getObject("date_inscription", LocalDate.class));
+        etudiant.setEmail(rs.getString("email"));
+        etudiant.setTelephone(rs.getString("telephone"));
+        etudiant.setRedoublant(rs.getBoolean("a_deja_redouble"));
+        etudiant.setSexe(rs.getString("sexe"));
+        etudiant.setAdresse(rs.getString("adresse"));
+        etudiant.setGroupeId(rs.getInt("groupe#"));
+        etudiant.setGroupe(rs.getString("libelle_grp"));
+        etudiant.setUsername(rs.getString("username"));
+        etudiant.setMotDePasse(rs.getString("mot_de_passe"));
+        return etudiant;
     }
 }

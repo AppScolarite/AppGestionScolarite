@@ -111,5 +111,6 @@
                 </ImageView>
             </graphic>
         </Button>
+        <Button fx:id="btnInscriptions" layoutX="610.0" layoutY="114.0" mnemonicParsing="false" onAction="#inscriptions_click" prefHeight="30.0" text="Inscriptions" />
     </children>
 </Pane>

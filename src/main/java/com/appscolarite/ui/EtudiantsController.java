@@ -8,6 +8,7 @@ import com.appscolarite.repository.GroupeRepository;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
@@ -41,6 +42,8 @@ public class EtudiantsController implements Initializable {
     private TableColumn<GestionEtudiantsViewModel, String> col_adrs;
     @FXML
     private TableColumn<GestionEtudiantsViewModel, String> col_sexe;
+    @FXML
+    private Button btnInscriptions;
 
     private final EtudiantRepository etudiants = new EtudiantRepository();
 
@@ -48,6 +51,7 @@ public class EtudiantsController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
             CB_grp_gestionEtudiant.getItems().setAll(new GroupeRepository().lister());
+            compterInscriptions();
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -98,6 +102,21 @@ public class EtudiantsController implements Initializable {
             etudiants.supprimer(etudiant.getCode_massar());
             tableView_GestionEtudiant.getItems().remove(etudiant);
         }
+    }
+
+    private void compterInscriptions() throws SQLException {
+        btnInscriptions.setText("Inscriptions en attente : " + etudiants.listerEnAttente().size());
+    }
+
+    @FXML
+    private void inscriptions_click() {
+        Navigator.open("Inscriptions", StageStyle.TRANSPARENT).setOnHidden(e -> {
+            try {
+                compterInscriptions();
+            } catch (SQLException ex) {
+                Dialogs.erreur("Inscriptions", ex.getMessage());
+            }
+        });
     }
 
     @FXML
