@@ -7,14 +7,11 @@ import com.appscolarite.repository.EtudiantRepository;
 import com.appscolarite.repository.GroupeRepository;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.TextFieldTableCell;
-import javafx.scene.layout.Region;
 import javafx.stage.StageStyle;
 
 import java.net.URL;
@@ -93,12 +90,9 @@ public class EtudiantsController implements Initializable {
         if (etudiant == null) {
             return;
         }
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Supression d'un étudiant !");
-        alert.setContentText("Etes vous totalement sur de vouloir supprimer l'étudiant <" + etudiant.getCode_massar() + "-" + etudiant.getNom()
-                + " " + etudiant.getPrenom() + "> ??\n Toutes ses notes seront ainsi supprimer !!");
-        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
-        if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+        if (Dialogs.confirmer("Supression d'un étudiant !", "Etes vous totalement sur de vouloir supprimer l'étudiant <"
+                + etudiant.getCode_massar() + "-" + etudiant.getNom() + " " + etudiant.getPrenom()
+                + "> ??\n Toutes ses notes seront ainsi supprimer !!")) {
             etudiants.supprimer(etudiant.getCode_massar());
             tableView_GestionEtudiant.getItems().remove(etudiant);
         }

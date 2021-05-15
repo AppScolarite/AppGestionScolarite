@@ -4,8 +4,6 @@ import com.appscolarite.model.Etudiant;
 import com.appscolarite.repository.EtudiantRepository;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -69,11 +67,8 @@ public class InscriptionsController implements Initializable {
         if (etudiant == null) {
             return;
         }
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Refuser et supprimer l'inscription de "
-                + etudiant.getNom() + " " + etudiant.getPrenom() + " (" + etudiant.getCodeMassar() + ") ?");
-        alert.setTitle("Inscriptions");
-        alert.setHeaderText(null);
-        if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+        if (Dialogs.confirmer("Inscriptions", "Refuser et supprimer l'inscription de "
+                + etudiant.getNom() + " " + etudiant.getPrenom() + " (" + etudiant.getCodeMassar() + ") ?")) {
             etudiants.supprimer(etudiant.getCodeMassar());
             charger();
         }

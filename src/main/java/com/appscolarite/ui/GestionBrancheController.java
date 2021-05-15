@@ -4,14 +4,11 @@ import com.appscolarite.model.Branche;
 import com.appscolarite.repository.BrancheRepository;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 
 import java.net.URL;
@@ -69,11 +66,8 @@ public class GestionBrancheController implements Initializable {
                     + " est utilisée par au moins un groupe : supprimez d'abord ses groupes.");
             return;
         }
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Supression d'une branche !");
-        alert.setContentText("Etes vous totalement sur de vouloir supprimer une branche <" + branche.getId() + "-" + branche.getLibelle() + "> ??\n");
-        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
-        if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+        if (Dialogs.confirmer("Supression d'une branche !",
+                "Etes vous totalement sur de vouloir supprimer une branche <" + branche.getId() + "-" + branche.getLibelle() + "> ??")) {
             branches.supprimer(branche.getId());
             charger();
         }

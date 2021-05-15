@@ -4,12 +4,9 @@ import com.appscolarite.model.GestionProfViewModel;
 import com.appscolarite.repository.ProfesseurRepository;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.Region;
 
 import java.net.URL;
 import java.sql.SQLException;
@@ -59,12 +56,8 @@ public class ListeProfesseursController implements Initializable {
         if (professeur == null) {
             return;
         }
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Supression d'un enseignant !");
-        alert.setContentText("Etes vous totalement sur de vouloir supprimer l'enseignant <" + professeur.getNomCodeProf() + "-"
-                + professeur.getNomComplet() + " " + professeur.getCIN() + "> ??\n");
-        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
-        if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+        if (Dialogs.confirmer("Supression d'un enseignant !", "Etes vous totalement sur de vouloir supprimer l'enseignant <"
+                + professeur.getNomCodeProf() + "-" + professeur.getNomComplet() + " " + professeur.getCIN() + "> ??")) {
             professeurs.supprimer(professeur.getNomCodeProf());
             charger();
         }

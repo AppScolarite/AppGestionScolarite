@@ -4,13 +4,10 @@ import com.appscolarite.model.Matiere;
 import com.appscolarite.repository.MatiereRepository;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 
 import java.net.URL;
@@ -66,11 +63,8 @@ public class GestionMatiereController implements Initializable {
                     + " est enseignée ou possède des notes : elle ne peut pas être supprimée.");
             return;
         }
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Supression d'une matière !");
-        alert.setContentText("Etes vous totalement sur de vouloir supprimer la matière <" + matiere.getId() + "-" + matiere.getLibelle() + "> ??\n");
-        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
-        if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+        if (Dialogs.confirmer("Supression d'une matière !",
+                "Etes vous totalement sur de vouloir supprimer la matière <" + matiere.getId() + "-" + matiere.getLibelle() + "> ??")) {
             matieres.supprimer(matiere.getId());
             charger();
         }

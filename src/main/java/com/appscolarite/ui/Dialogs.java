@@ -1,7 +1,10 @@
 package com.appscolarite.ui;
 
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.layout.Region;
+
+import java.sql.SQLException;
 
 public final class Dialogs {
 
@@ -9,15 +12,32 @@ public final class Dialogs {
     }
 
     public static void info(String titre, String entete, String message) {
-        afficher(Alert.AlertType.INFORMATION, titre, entete, message);
+        afficher(new Alert(Alert.AlertType.INFORMATION), titre, entete, message);
     }
 
     public static void erreur(String titre, String message) {
-        afficher(Alert.AlertType.ERROR, titre, null, message);
+        afficher(new Alert(Alert.AlertType.ERROR), titre, null, message);
     }
 
-    private static void afficher(Alert.AlertType type, String titre, String entete, String message) {
-        Alert alert = new Alert(type);
+    /** Erreur technique : la base de données est mise en avant si elle est en cause. */
+    public static void erreur(Throwable e) {
+        Throwable cause = e;
+        while (!(cause instanceof SQLException) && cause.getCause() != null) {
+            cause = cause.getCause();
+        }
+        String entete = cause instanceof SQLException
+                ? "La base de données est inaccessible ou a refusé l'opération."
+                : "Une erreur inattendue s'est produite.";
+        afficher(new Alert(Alert.AlertType.ERROR), "Erreur", entete, cause.getMessage());
+    }
+
+    public static boolean confirmer(String titre, String message) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        afficher(alert, titre, null, message);
+        return alert.getResult() == ButtonType.OK;
+    }
+
+    private static void afficher(Alert alert, String titre, String entete, String message) {
         alert.setTitle(titre);
         alert.setHeaderText(entete);
         alert.setContentText(message);
