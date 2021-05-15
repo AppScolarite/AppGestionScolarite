@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressIndicator;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -24,6 +25,8 @@ public class HomeController implements Initializable {
     private VBox VboxMenu;
     @FXML
     private Pane contenu;
+    @FXML
+    private ProgressIndicator chargement;
     @FXML
     private Label userLBL;
     @FXML
@@ -52,6 +55,7 @@ public class HomeController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         Navigator.setContenu(contenu);
+        Taches.setIndicateur(chargement);
         userLBL.setText(Session.nomComplet());
 
         if (Session.est(Role.ETUDIANT)) {

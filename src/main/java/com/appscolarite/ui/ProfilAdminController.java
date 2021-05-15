@@ -45,8 +45,8 @@ public class ProfilAdminController implements Initializable {
     }
 
     private void charger() {
-        try {
-            Personnel personnel = personnels.trouver(Integer.parseInt(Session.identifiant()));
+        int id = Integer.parseInt(Session.identifiant());
+        Taches.lancer(() -> personnels.trouver(id), personnel -> {
             complet_esg1.setText(personnel.getNom() + " " + personnel.getPrenom());
             date_naiss_admin.setValue(personnel.getDateNaissance());
             email_pers.setText(personnel.getEmail());
@@ -55,9 +55,7 @@ public class ProfilAdminController implements Initializable {
             adresse_pers.setText(personnel.getAdresse());
             user_txt_pers.setText(personnel.getUsername());
             pw_txt_pers.clear();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        });
     }
 
     @FXML

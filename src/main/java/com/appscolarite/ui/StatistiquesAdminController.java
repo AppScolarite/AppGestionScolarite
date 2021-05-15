@@ -13,7 +13,6 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
 
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.Map;
 import java.util.ResourceBundle;
 
@@ -47,35 +46,30 @@ public class StatistiquesAdminController implements Initializable {
     }
 
     private void charger() {
-        try {
-            camembert(pieChartPersonnel,
-                    new PieChart.Data("Homme", statistiques.nombreEtudiants("Homme")),
-                    new PieChart.Data("Femme", statistiques.nombreEtudiants("Femme")));
+        Taches.lancer(() -> new int[]{statistiques.nombreEtudiants("Homme"), statistiques.nombreEtudiants("Femme")}, n -> {
+            camembert(pieChartPersonnel, new PieChart.Data("Homme", n[0]), new PieChart.Data("Femme", n[1]));
             Graphiques.colorer(pieChartPersonnel, "#5398EC", "#BB5656");
-
-            camembert(pieChartMoyenne,
-                    new PieChart.Data("Notes négatives", statistiques.nombreNotes(false)),
-                    new PieChart.Data("Notes positives", statistiques.nombreNotes(true)));
+        });
+        Taches.lancer(() -> new int[]{statistiques.nombreNotes(false), statistiques.nombreNotes(true)}, n -> {
+            camembert(pieChartMoyenne, new PieChart.Data("Notes négatives", n[0]), new PieChart.Data("Notes positives", n[1]));
             Graphiques.colorer(pieChartMoyenne, "#EAA029", "#DB5A2A");
-
-            int[] etudiants = StatistiqueService.repartir(
-                    StatistiqueService.moyennesGenerales(new NoteRepository().listerParEtudiant()).values());
-            camembert(pieChartNote,
-                    new PieChart.Data("Moyenne >= 10", etudiants[0]),
-                    new PieChart.Data("Moyenne < 10", etudiants[1]));
+        });
+        Taches.lancer(() -> StatistiqueService.repartir(
+                StatistiqueService.moyennesGenerales(new NoteRepository().listerParEtudiant()).values()), n -> {
+            camembert(pieChartNote, new PieChart.Data("Moyenne >= 10", n[0]), new PieChart.Data("Moyenne < 10", n[1]));
             Graphiques.colorer(pieChartNote, "#00cc00", "#ff4d4d");
-
+        });
+        Taches.lancer(statistiques::effectifsParGroupe, effectifs -> {
             barChartPersonnel.getData().clear();
-            for (Map.Entry<String, Integer> groupe : statistiques.effectifsParGroupe().entrySet()) {
+            for (Map.Entry<String, Integer> groupe : effectifs.entrySet()) {
                 ajouterBarre(groupe.getKey(), groupe.getValue());
             }
-
-            NbreEtudiant.setText(String.valueOf(statistiques.nombreEtudiants()));
-            nbreProf.setText(String.valueOf(statistiques.nombreProfesseurs()));
-            nbreGroupe.setText(String.valueOf(statistiques.nombreGroupes()));
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        });
+        Taches.lancer(() -> new int[]{statistiques.nombreEtudiants(), statistiques.nombreProfesseurs(), statistiques.nombreGroupes()}, n -> {
+            NbreEtudiant.setText(String.valueOf(n[0]));
+            nbreProf.setText(String.valueOf(n[1]));
+            nbreGroupe.setText(String.valueOf(n[2]));
+        });
     }
 
     private static void camembert(PieChart graphique, PieChart.Data... parts) {

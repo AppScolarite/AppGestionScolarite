@@ -59,8 +59,8 @@ public class ProfilProfesseurController implements Initializable {
     }
 
     private void charger() {
-        try {
-            Professeur professeur = professeurs.trouver(Session.identifiant());
+        String code = Session.identifiant();
+        Taches.lancer(() -> professeurs.trouver(code), professeur -> {
             cin_esg.setText(professeur.getCin());
             code_esg.setText(professeur.getCode());
             complet_esg.setText(professeur.getNom() + " " + professeur.getPrenom());
@@ -74,9 +74,7 @@ public class ProfilProfesseurController implements Initializable {
             pw_txt_esg.clear();
             combo_situation.setValue(professeur.getSituationFamiliale());
             combo_contrat.setValue(professeur.getTypeContrat());
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        });
     }
 
     @FXML

@@ -47,33 +47,36 @@ public class StatistiquesEtudiantController implements Initializable {
                 setText(vide ? null : NoteService.formater(moyenne));
             }
         });
-        try {
-            StatistiqueRepository statistiques = new StatistiqueRepository();
-            int negatives = statistiques.nombreNotes(Session.identifiant(), false);
-            int positives = statistiques.nombreNotes(Session.identifiant(), true);
-            if (negatives + positives > 0) {
-                pieChartEtudiant.setData(FXCollections.observableArrayList(
-                        new PieChart.Data("Notes négatives", negatives),
-                        new PieChart.Data("Notes positives", positives)));
-            }
-            pieChartEtudiant.setTitle(negatives + positives > 0 ? "Mes notes" : "Mes notes : aucune note");
-            pieChartEtudiant.setClockwise(true);
-            pieChartEtudiant.setStartAngle(180);
-            Graphiques.colorer(pieChartEtudiant, "#CB5B5A", "#EABD5D");
+        String code = Session.identifiant();
+        StatistiqueRepository statistiques = new StatistiqueRepository();
+        Taches.lancer(() -> new int[]{statistiques.nombreNotes(code, false), statistiques.nombreNotes(code, true)},
+                this::afficherNotes);
+        Taches.lancer(() -> new NoteRepository().listerParMatiere(code), this::afficherMoyennes);
+        Taches.lancer(() -> classer(code), this::afficherClassement);
+    }
 
-            chargerMoyennes();
-            chargerClassement();
-        } catch (SQLException e) {
-            e.printStackTrace();
+    private void afficherNotes(int[] notes) {
+        int negatives = notes[0];
+        int positives = notes[1];
+        if (negatives + positives > 0) {
+            pieChartEtudiant.setData(FXCollections.observableArrayList(
+                    new PieChart.Data("Notes négatives", negatives),
+                    new PieChart.Data("Notes positives", positives)));
         }
+        pieChartEtudiant.setTitle(negatives + positives > 0 ? "Mes notes" : "Mes notes : aucune note");
+        pieChartEtudiant.setClockwise(true);
+        pieChartEtudiant.setStartAngle(180);
+        Graphiques.colorer(pieChartEtudiant, "#CB5B5A", "#EABD5D");
     }
 
     /** Une barre par matière, de la couleur suivante de la palette. */
-    private void chargerMoyennes() throws SQLException {
+    private void afficherMoyennes(Map<Matiere, Double[]> notesParMatiere) {
         barchartEtudiant.setTitle("Mes matiéres & moyennes");
         barchartEtudiant.setLegendVisible(false);
+        // Animé, l'axe des matières reste sans libellés quand les données arrivent après l'affichage.
+        barchartEtudiant.setAnimated(false);
         XYChart.Series<Number, String> serie = new XYChart.Series<>();
-        for (Map.Entry<Matiere, Double[]> matiere : new NoteRepository().listerParMatiere(Session.identifiant()).entrySet()) {
+        for (Map.Entry<Matiere, Double[]> matiere : notesParMatiere.entrySet()) {
             Double moyenne = NoteService.moyenne(matiere.getValue());
             if (moyenne != null) {
                 serie.getData().add(new XYChart.Data<>(moyenne, matiere.getKey().getLibelle()));
@@ -85,26 +88,37 @@ public class StatistiquesEtudiantController implements Initializable {
         }
     }
 
-    /** Classement du groupe de l'étudiant connecté, sa ligne sélectionnée. */
-    private void chargerClassement() throws SQLException {
+    /** Classement du groupe de l'étudiant, sa ligne repérée. */
+    private static Classement classer(String code) throws SQLException {
         EtudiantRepository etudiants = new EtudiantRepository();
-        Etudiant connecte = etudiants.trouver(Session.identifiant());
+        Etudiant connecte = etudiants.trouver(code);
         Map<String, Double> moyennes = StatistiqueService.moyennesGenerales(new NoteRepository().listerParEtudiant());
         List<ClassementViewModel> lignes = new ArrayList<>();
-        ClassementViewModel maLigne = null;
+        Classement classement = new Classement();
         for (Etudiant etudiant : etudiants.listerParGroupe(connecte.getGroupeId())) {
             Double moyenne = moyennes.get(etudiant.getCodeMassar());
             if (moyenne != null) {
                 ClassementViewModel ligne = new ClassementViewModel(etudiant.getNom() + " " + etudiant.getPrenom(), moyenne, 0);
                 lignes.add(ligne);
-                if (etudiant.getCodeMassar().equals(connecte.getCodeMassar())) {
-                    maLigne = ligne;
+                if (etudiant.getCodeMassar().equals(code)) {
+                    classement.maLigne = ligne;
                 }
             }
         }
         lignes.sort(Comparator.comparing(ClassementViewModel::getNom_complet_etudiant));
-        tblViewCLassement.getItems().setAll(StatistiqueService.classer(lignes));
-        tblViewCLassement.getSelectionModel().select(maLigne);
-        tblViewCLassement.scrollTo(Math.max(0, tblViewCLassement.getItems().indexOf(maLigne) - 10));
+        classement.lignes = StatistiqueService.classer(lignes);
+        return classement;
+    }
+
+    /** Classement affiché, la ligne de l'étudiant sélectionnée. */
+    private void afficherClassement(Classement classement) {
+        tblViewCLassement.getItems().setAll(classement.lignes);
+        tblViewCLassement.getSelectionModel().select(classement.maLigne);
+        tblViewCLassement.scrollTo(Math.max(0, tblViewCLassement.getItems().indexOf(classement.maLigne) - 10));
+    }
+
+    private static final class Classement {
+        private List<ClassementViewModel> lignes;
+        private ClassementViewModel maLigne;
     }
 }

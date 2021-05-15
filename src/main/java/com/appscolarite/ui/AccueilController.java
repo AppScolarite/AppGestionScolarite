@@ -21,7 +21,7 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.StageStyle;
 
 import java.net.URL;
-import java.sql.SQLException;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class AccueilController implements Initializable {
@@ -60,23 +60,23 @@ public class AccueilController implements Initializable {
         vbox_messagerie.getChildren().clear();
         vbox_messagerie.setPrefHeight(hauteurInitiale);
         vbox_messagerie.setSpacing(30);
-        try {
-            if (Session.est(Role.ETUDIANT)) {
-                for (AlerteControle alerte : alertes.listerPourEtudiant(Session.identifiant())) {
-                    img3_Accueil.setVisible(true);
-                    ajouter(String.format("Pour les étudiants du groupe : %s ,Vous avez un controle le %s , à partir de %s jusqu'à %s , la date reste alors %s !\n"
-                                    + "Plus d'information : %s",
-                            alerte.getGroupe(), alerte.getDate(), alerte.getHeureDebut(), alerte.getHeureFin(), alerte.getStatut(), alerte.getDescription()),
-                            Color.valueOf("#24ACF2"));
+        boolean etudiant = Session.est(Role.ETUDIANT);
+        String identifiant = Session.identifiant();
+        Taches.lancer(() -> etudiant ? alertes.listerPourEtudiant(identifiant) : List.<AlerteControle>of(), liste -> {
+            for (AlerteControle alerte : liste) {
+                img3_Accueil.setVisible(true);
+                ajouter(String.format("Pour les étudiants du groupe : %s ,Vous avez un controle le %s , à partir de %s jusqu'à %s , la date reste alors %s !\n"
+                                + "Plus d'information : %s",
+                        alerte.getGroupe(), alerte.getDate(), alerte.getHeureDebut(), alerte.getHeureFin(), alerte.getStatut(), alerte.getDescription()),
+                        Color.valueOf("#24ACF2"));
+            }
+            Taches.lancer(actualites::lister, publiees -> {
+                for (Actualite actualite : publiees) {
+                    ajouter("sujet : " + actualite.getSujet() + "\n\n" + actualite.getDescription() + "\n\nPar Mr/Mme : " + actualite.getAuteur(),
+                            Color.BLACK);
                 }
-            }
-            for (Actualite actualite : actualites.lister()) {
-                ajouter("sujet : " + actualite.getSujet() + "\n\n" + actualite.getDescription() + "\n\nPar Mr/Mme : " + actualite.getAuteur(),
-                        Color.BLACK);
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+            });
+        });
     }
 
     private void ajouter(String texte, Color couleurOmbre) {

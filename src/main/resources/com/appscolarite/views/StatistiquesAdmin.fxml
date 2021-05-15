@@ -59,7 +59,7 @@
                         <Font name="System Italic" size="14.0" />
                     </font>
                 </Label>
-                <Label fx:id="NbreEtudiant" layoutX="152.0" layoutY="40.0" text="23" textFill="WHITE" underline="true">
+                <Label fx:id="NbreEtudiant" layoutX="152.0" layoutY="40.0" text="…" textFill="WHITE" underline="true">
                     <font>
                         <Font name="System Bold Italic" size="25.0" />
                     </font>
@@ -81,7 +81,7 @@
                         <Font name="System Italic" size="14.0" />
                     </font>
                 </Label>
-                <Label fx:id="nbreProf" layoutX="152.0" layoutY="40.0" text="23" textFill="WHITE" underline="true">
+                <Label fx:id="nbreProf" layoutX="152.0" layoutY="40.0" text="…" textFill="WHITE" underline="true">
                     <font>
                         <Font name="System Bold Italic" size="25.0" />
                     </font>
@@ -103,7 +103,7 @@
                         <Font name="System Italic" size="14.0" />
                     </font>
                 </Label>
-                <Label fx:id="nbreGroupe" layoutX="152.0" layoutY="40.0" text="23" textFill="WHITE" underline="true">
+                <Label fx:id="nbreGroupe" layoutX="152.0" layoutY="40.0" text="…" textFill="WHITE" underline="true">
                     <font>
                         <Font name="System Bold Italic" size="25.0" />
                     </font>

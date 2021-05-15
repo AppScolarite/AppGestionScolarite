@@ -12,7 +12,6 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class MesNotesController implements Initializable {
@@ -41,27 +40,25 @@ public class MesNotesController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        try {
-            CB_Matiere.getItems().setAll(new MatiereRepository().listerPourEtudiant(Session.identifiant()));
-            Double moyenne = NoteService.moyenneGenerale(notes.listerParMatiere(Session.identifiant()));
-            moyenneGenerale.setText(moyenne == null ? "" : "Moyenne générale : " + NoteService.formater(moyenne) + " / 20");
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        String code = Session.identifiant();
+        Taches.lancer(() -> new MatiereRepository().listerPourEtudiant(code), matieres -> CB_Matiere.getItems().setAll(matieres));
+        Taches.lancer(() -> NoteService.moyenneGenerale(notes.listerParMatiere(code)), moyenne ->
+                moyenneGenerale.setText(moyenne == null ? "" : "Moyenne générale : " + NoteService.formater(moyenne) + " / 20"));
     }
 
     @FXML
-    private void afficherNotes() throws SQLException {
+    private void afficherNotes() {
         Matiere matiere = CB_Matiere.getValue();
-        String professeur = professeurs.nomEnseignant(Session.identifiant(), matiere.getId());
+        String code = Session.identifiant();
         matiereLbl.setText(matiere.getLibelle());
         CoeffLbl.setText(String.valueOf(matiere.getCoefficient()));
-        ProfLbl.setText(professeur == null ? "" : professeur);
-
-        Double[] valeurs = notes.lister(Session.identifiant(), matiere.getId());
-        Cntrol1.setText(NoteService.formater(valeurs[0]));
-        Cntrol2.setText(NoteService.formater(valeurs[1]));
-        Cntrol3.setText(NoteService.formater(valeurs[2]));
-        MyenneLbl.setText(NoteService.formater(NoteService.moyenne(valeurs)));
+        Taches.lancer(() -> professeurs.nomEnseignant(code, matiere.getId()), professeur ->
+                ProfLbl.setText(professeur == null ? "" : professeur));
+        Taches.lancer(() -> notes.lister(code, matiere.getId()), valeurs -> {
+            Cntrol1.setText(NoteService.formater(valeurs[0]));
+            Cntrol2.setText(NoteService.formater(valeurs[1]));
+            Cntrol3.setText(NoteService.formater(valeurs[2]));
+            MyenneLbl.setText(NoteService.formater(NoteService.moyenne(valeurs)));
+        });
     }
 }

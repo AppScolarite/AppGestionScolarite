@@ -56,8 +56,8 @@ public class ProfilEtudiantController implements Initializable {
     }
 
     private void charger() {
-        try {
-            Etudiant etudiant = etudiants.trouver(Session.identifiant());
+        String code = Session.identifiant();
+        Taches.lancer(() -> etudiants.trouver(code), etudiant -> {
             cne_etd.setText(etudiant.getCodeMassar());
             complet_etd.setText(etudiant.getNom() + " " + etudiant.getPrenom());
             date_naiss_etd.setValue(etudiant.getDateNaissance());
@@ -70,9 +70,7 @@ public class ProfilEtudiantController implements Initializable {
             user_txt.setText(etudiant.getUsername());
             pw_txt.clear();
             ck_redouble.setSelected(etudiant.isRedoublant());
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        });
     }
 
     @FXML

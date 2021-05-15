@@ -78,7 +78,7 @@
                 <Font size="16.0" />
             </font>
         </Label>
-        <Text fx:id="txt_sexe" layoutX="718.0" layoutY="276.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Homme">
+        <Text fx:id="txt_sexe" layoutX="718.0" layoutY="276.0" strokeType="OUTSIDE" strokeWidth="0.0" text="">
             <font>
                 <Font size="17.0" />
             </font>
@@ -98,7 +98,7 @@
                 <Font size="16.0" />
             </font>
         </Label>
-        <Label fx:id="txt_group" layoutX="715.0" layoutY="303.0" text="Groupe1">
+        <Label fx:id="txt_group" layoutX="715.0" layoutY="303.0" text="">
             <font>
                 <Font size="17.0" />
             </font>

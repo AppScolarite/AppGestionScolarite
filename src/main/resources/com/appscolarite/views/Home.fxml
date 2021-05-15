@@ -15,6 +15,7 @@
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressIndicator?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
@@ -268,6 +269,7 @@
         <Pane layoutX="259.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="676.0" prefWidth="71.0" style="-fx-background-color: white; -fx-border-radius: 30px; -fx-background-radius: 30px;" />
         <Pane layoutX="1180.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="676.0" prefWidth="71.0" style="-fx-background-color: white; -fx-border-radius: 30px; -fx-background-radius: 30px;" />
         <Pane fx:id="contenu" layoutX="289.0" layoutY="-4.0" prefHeight="680.0" prefWidth="922.0" />
+        <ProgressIndicator fx:id="chargement" layoutX="720.0" layoutY="306.0" mouseTransparent="true" prefHeight="60.0" prefWidth="60.0" visible="false" />
         <Button fx:id="btnClose" alignment="BASELINE_LEFT" graphicTextGap="22.0" layoutX="1206.0" layoutY="7.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#fermer" prefHeight="25.0" prefWidth="29.0" style="-fx-background-color: transparent; -fx-padding: 0;" stylesheets="@../css/style.css">
             <graphic>
                 <ImageView fitHeight="29.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
