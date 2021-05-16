@@ -24,6 +24,11 @@ public final class Taches {
 
     /** Exécute travail en arrière-plan puis suite sur le thread JavaFX ; une erreur est affichée. */
     public static <T> void lancer(Callable<T> travail, Consumer<T> suite) {
+        lancer(null, travail, suite);
+    }
+
+    /** Pareil, avec bloque désactivé pendant la requête (pas de double clic). */
+    public static <T> void lancer(Node bloque, Callable<T> travail, Consumer<T> suite) {
         Task<T> tache = new Task<>() {
             @Override
             protected T call() throws Exception {
@@ -31,23 +36,29 @@ public final class Taches {
             }
         };
         tache.setOnSucceeded(e -> {
-            terminer();
+            terminer(bloque);
             suite.accept(tache.getValue());
         });
         tache.setOnFailed(e -> {
-            terminer();
+            terminer(bloque);
             Dialogs.erreur(tache.getException());
         });
         enCours++;
         afficherIndicateur();
+        if (bloque != null) {
+            bloque.setDisable(true);
+        }
         Thread thread = new Thread(tache);
         thread.setDaemon(true);
         thread.start();
     }
 
-    private static void terminer() {
+    private static void terminer(Node bloque) {
         enCours--;
         afficherIndicateur();
+        if (bloque != null) {
+            bloque.setDisable(false);
+        }
     }
 
     private static void afficherIndicateur() {

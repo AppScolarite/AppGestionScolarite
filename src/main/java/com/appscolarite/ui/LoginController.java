@@ -15,13 +15,13 @@ import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
-import java.sql.SQLException;
-import java.util.Optional;
 
 public class LoginController {
 
     @FXML
     private ImageView btnClose;
+    @FXML
+    private Button btnSignin;
     @FXML
     private Button btnSignup;
     @FXML
@@ -39,19 +39,33 @@ public class LoginController {
     }
 
     @FXML
-    public void signIn_CLick() throws SQLException {
-        Optional<Utilisateur> utilisateur = utilisateurs.trouver(txtUsername.getText(), txtPassword.getText());
-        wrongLbl.setVisible(utilisateur.isEmpty());
-        if (utilisateur.isPresent() && utilisateur.get().getRole() == Role.ETUDIANT
-                && !new EtudiantRepository().inscriptionValidee(utilisateur.get().getIdentifiant())) {
-            Dialogs.info("Connexion", "Inscription en attente.", "Votre inscription doit être validée par l'administration.");
-            return;
-        }
-        if (utilisateur.isPresent()) {
-            Session.ouvrir(utilisateur.get());
-            Navigator.open("Home", StageStyle.TRANSPARENT);
-            ((Stage) btnSignup.getScene().getWindow()).close();
-        }
+    public void signIn_CLick() {
+        String username = txtUsername.getText();
+        String motDePasse = txtPassword.getText();
+        Taches.lancer(btnSignin, () -> utilisateurs.trouver(username, motDePasse), trouve -> {
+            wrongLbl.setVisible(trouve.isEmpty());
+            if (trouve.isEmpty()) {
+                return;
+            }
+            Utilisateur utilisateur = trouve.get();
+            if (utilisateur.getRole() != Role.ETUDIANT) {
+                ouvrir(utilisateur);
+                return;
+            }
+            Taches.lancer(btnSignin, () -> new EtudiantRepository().inscriptionValidee(utilisateur.getIdentifiant()), validee -> {
+                if (validee) {
+                    ouvrir(utilisateur);
+                } else {
+                    Dialogs.info("Connexion", "Inscription en attente.", "Votre inscription doit être validée par l'administration.");
+                }
+            });
+        });
+    }
+
+    private void ouvrir(Utilisateur utilisateur) {
+        Session.ouvrir(utilisateur);
+        Navigator.open("Home", StageStyle.TRANSPARENT);
+        ((Stage) btnSignup.getScene().getWindow()).close();
     }
 
     @FXML

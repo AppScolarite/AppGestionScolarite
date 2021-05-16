@@ -54,7 +54,7 @@ public class InscrireController implements Initializable {
     }
 
     @FXML
-    public void sinscrire_Click() throws SQLException {
+    public void sinscrire_Click() {
         String erreur = verifier();
         if (erreur != null) {
             Dialogs.erreur("Inscription", erreur);
@@ -74,16 +74,20 @@ public class InscrireController implements Initializable {
         etudiant.setAdresse(txtAdresse.getText());
         etudiant.setGroupeId(CBGroupe.getValue().getId());
         etudiant.setUsername(txtUsername.getText());
-        etudiant.setMotDePasse(MotDePasseService.hacher(txtPassword12.getText()));
-        etudiants.inscrire(etudiant);
-
-        Dialogs.info("Inscription", "Votre inscription a bien été enregistrée.",
-                "Elle doit être validée par l'administration avant votre première connexion.");
-        ((Stage) btnSignin.getScene().getWindow()).close();
+        String motDePasse = txtPassword12.getText();
+        Taches.lancer(btnSignin, () -> inscrire(etudiant, motDePasse), refus -> {
+            if (refus != null) {
+                Dialogs.erreur("Inscription", refus);
+                return;
+            }
+            Dialogs.info("Inscription", "Votre inscription a bien été enregistrée.",
+                    "Elle doit être validée par l'administration avant votre première connexion.");
+            ((Stage) btnSignin.getScene().getWindow()).close();
+        });
     }
 
     /** Message d'erreur sur le formulaire, ou null s'il est valide. */
-    private String verifier() throws SQLException {
+    private String verifier() {
         String code = txtMassar.getText().trim();
         if (code.isEmpty() || code.length() > 20 || txtNomComplet.getText().trim().split("\\s+", 2).length < 2) {
             return "Le code Massar, le nom et le prénom sont obligatoires.";
@@ -94,16 +98,19 @@ public class InscrireController implements Initializable {
         if (txtPassword12.getText().isEmpty()) {
             return "Le mot de passe est obligatoire.";
         }
-        String erreur = Saisie.verifierCompte(DateNaissance.getValue(), txtUsername.getText(), txtPassword12.getText());
-        if (erreur != null) {
-            return erreur;
+        return Saisie.verifierCompte(DateNaissance.getValue(), txtUsername.getText(), txtPassword12.getText());
+    }
+
+    /** Inscrit l'étudiant, ou renvoie pourquoi c'est refusé (code Massar ou nom d'utilisateur déjà pris). */
+    private String inscrire(Etudiant etudiant, String motDePasse) throws SQLException {
+        if (etudiants.trouver(etudiant.getCodeMassar()) != null) {
+            return "Le code Massar " + etudiant.getCodeMassar() + " est déjà inscrit.";
         }
-        if (etudiants.trouver(code) != null) {
-            return "Le code Massar " + code + " est déjà inscrit.";
+        if (new UtilisateurRepository().estPris(etudiant.getUsername(), null, null)) {
+            return "Le nom d'utilisateur " + etudiant.getUsername() + " est déjà utilisé.";
         }
-        if (new UtilisateurRepository().estPris(txtUsername.getText(), null, null)) {
-            return "Le nom d'utilisateur " + txtUsername.getText() + " est déjà utilisé.";
-        }
+        etudiant.setMotDePasse(MotDePasseService.hacher(motDePasse));
+        etudiants.inscrire(etudiant);
         return null;
     }
 
