@@ -37,11 +37,8 @@ public class NotesProfesseurController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        try {
-            CB_grp_gestionNotes.getItems().setAll(new GroupeRepository().listerParProfesseur(Session.identifiant()));
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        String code = Session.identifiant();
+        Taches.lancer(() -> new GroupeRepository().listerParProfesseur(code), groupes -> CB_grp_gestionNotes.getItems().setAll(groupes));
         rendreModifiable(col_cntrl1, 1);
         rendreModifiable(col_cntrl2, 2);
         rendreModifiable(col_cntrl3, 3);
@@ -61,7 +58,6 @@ public class NotesProfesseurController implements Initializable {
             } catch (IllegalArgumentException ex) {
                 Dialogs.erreur("Note invalide", ex.getMessage());
             } catch (SQLException ex) {
-                ex.printStackTrace();
                 Dialogs.erreur("Note non enregistrée", "La note n'a pas pu être enregistrée.");
             }
             tableView_GestionNotes.refresh();
@@ -69,7 +65,9 @@ public class NotesProfesseurController implements Initializable {
     }
 
     @FXML
-    private void CB_grp_gestionNotes_selected() throws SQLException {
-        tableView_GestionNotes.getItems().setAll(notes.listerPourProfesseur(Session.identifiant(), CB_grp_gestionNotes.getValue().getId()));
+    private void CB_grp_gestionNotes_selected() {
+        String code = Session.identifiant();
+        int groupe = CB_grp_gestionNotes.getValue().getId();
+        Taches.lancer(() -> notes.listerPourProfesseur(code, groupe), lignes -> tableView_GestionNotes.getItems().setAll(lignes));
     }
 }

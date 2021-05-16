@@ -43,11 +43,7 @@ public class GestionBrancheController implements Initializable {
     }
 
     private void charger() {
-        try {
-            brancheTableView.getItems().setAll(branches.lister());
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        Taches.lancer(branches::lister, liste -> brancheTableView.getItems().setAll(liste));
     }
 
     @FXML

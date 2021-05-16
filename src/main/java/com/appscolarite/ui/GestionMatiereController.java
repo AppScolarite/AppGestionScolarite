@@ -40,11 +40,7 @@ public class GestionMatiereController implements Initializable {
     }
 
     private void charger() {
-        try {
-            matiereTableView.getItems().setAll(matieres.lister());
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        Taches.lancer(matieres::lister, liste -> matiereTableView.getItems().setAll(liste));
     }
 
     @FXML

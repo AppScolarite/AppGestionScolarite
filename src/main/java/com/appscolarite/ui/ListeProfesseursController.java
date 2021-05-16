@@ -43,11 +43,7 @@ public class ListeProfesseursController implements Initializable {
     }
 
     private void charger() {
-        try {
-            TableViewProfs.getItems().setAll(professeurs.listerEnseignements());
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        Taches.lancer(professeurs::listerEnseignements, liste -> TableViewProfs.getItems().setAll(liste));
     }
 
     @FXML

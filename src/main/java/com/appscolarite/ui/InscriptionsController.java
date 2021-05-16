@@ -44,11 +44,7 @@ public class InscriptionsController implements Initializable {
     }
 
     private void charger() {
-        try {
-            tableInscriptions.getItems().setAll(etudiants.listerEnAttente());
-        } catch (SQLException e) {
-            Dialogs.erreur("Inscriptions", "Chargement impossible : " + e.getMessage());
-        }
+        Taches.lancer(etudiants::listerEnAttente, liste -> tableInscriptions.getItems().setAll(liste));
     }
 
     @FXML

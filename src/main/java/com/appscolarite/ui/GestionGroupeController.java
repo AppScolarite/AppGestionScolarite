@@ -61,17 +61,15 @@ public class GestionGroupeController implements Initializable {
     }
 
     private void charger() {
-        try {
+        choisis.clear();
+        floawLayout_matiere.getChildren().clear();
+        Taches.lancer(new ProfesseurRepository()::listerEnseignants, liste -> {
             enseignants.clear();
-            enseignants.addAll(new ProfesseurRepository().listerEnseignants());
-            cb_brc.getItems().setAll(new BrancheRepository().lister());
-            cb_niveau.getItems().setAll(new NiveauRepository().lister());
-            choisis.clear();
-            floawLayout_matiere.getChildren().clear();
+            enseignants.addAll(liste);
             proposer();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        });
+        Taches.lancer(new BrancheRepository()::lister, liste -> cb_brc.getItems().setAll(liste));
+        Taches.lancer(new NiveauRepository()::lister, liste -> cb_niveau.getItems().setAll(liste));
     }
 
     /** Une matière n'est proposée qu'une fois par groupe, avec chacun de ses professeurs. */

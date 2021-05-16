@@ -50,11 +50,7 @@ public class InscrireController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        try {
-            CBGroupe.getItems().setAll(new GroupeRepository().lister());
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        Taches.lancer(new GroupeRepository()::lister, groupes -> CBGroupe.getItems().setAll(groupes));
     }
 
     @FXML

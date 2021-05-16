@@ -46,12 +46,8 @@ public class EtudiantsController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        try {
-            CB_grp_gestionEtudiant.getItems().setAll(new GroupeRepository().lister());
-            compterInscriptions();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        Taches.lancer(new GroupeRepository()::lister, groupes -> CB_grp_gestionEtudiant.getItems().setAll(groupes));
+        compterInscriptions();
         tableView_GestionEtudiant.setEditable(true);
         rendreModifiable(col_nom, "nom");
         rendreModifiable(col_prenom, "prenom");
@@ -69,19 +65,22 @@ public class EtudiantsController implements Initializable {
             try {
                 etudiants.modifierChamp(e.getRowValue().getCode_massar(), champ, valeur);
             } catch (SQLException ex) {
-                ex.printStackTrace();
+                Dialogs.erreur(ex);
             }
         });
     }
 
     @FXML
-    private void CB_grp_gestionEtudiant_selected() throws SQLException {
-        tableView_GestionEtudiant.getItems().clear();
-        for (Etudiant e : etudiants.listerParGroupe(CB_grp_gestionEtudiant.getValue().getId())) {
-            tableView_GestionEtudiant.getItems().add(new GestionEtudiantsViewModel(e.getCodeMassar(), e.getNom(), e.getPrenom(),
-                    Date.valueOf(e.getDateInscription()), e.getEmail(), e.getTelephone(), e.isRedoublant() ? "oui" : "non",
-                    e.getAdresse(), e.getSexe()));
-        }
+    private void CB_grp_gestionEtudiant_selected() {
+        int groupe = CB_grp_gestionEtudiant.getValue().getId();
+        Taches.lancer(() -> etudiants.listerParGroupe(groupe), liste -> {
+            tableView_GestionEtudiant.getItems().clear();
+            for (Etudiant e : liste) {
+                tableView_GestionEtudiant.getItems().add(new GestionEtudiantsViewModel(e.getCodeMassar(), e.getNom(), e.getPrenom(),
+                        Date.valueOf(e.getDateInscription()), e.getEmail(), e.getTelephone(), e.isRedoublant() ? "oui" : "non",
+                        e.getAdresse(), e.getSexe()));
+            }
+        });
     }
 
     @FXML
@@ -98,19 +97,13 @@ public class EtudiantsController implements Initializable {
         }
     }
 
-    private void compterInscriptions() throws SQLException {
-        btnInscriptions.setText("Inscriptions en attente : " + etudiants.listerEnAttente().size());
+    private void compterInscriptions() {
+        Taches.lancer(() -> etudiants.listerEnAttente().size(), n -> btnInscriptions.setText("Inscriptions en attente : " + n));
     }
 
     @FXML
     private void inscriptions_click() {
-        Navigator.open("Inscriptions", StageStyle.TRANSPARENT).setOnHidden(e -> {
-            try {
-                compterInscriptions();
-            } catch (SQLException ex) {
-                Dialogs.erreur("Inscriptions", ex.getMessage());
-            }
-        });
+        Navigator.open("Inscriptions", StageStyle.TRANSPARENT).setOnHidden(e -> compterInscriptions());
     }
 
     @FXML

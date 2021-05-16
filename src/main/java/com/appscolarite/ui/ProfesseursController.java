@@ -100,12 +100,8 @@ public class ProfesseursController implements Initializable {
         CB_Groupes.setPromptText("-Choisir-");
         floawLayout_groupe.setHgap(10);
         floawLayout_groupe.setVgap(10);
-        try {
-            CB_Matieres.getItems().setAll(matieres.listerNonEnseignees());
-            CB_Groupes.getItems().setAll(groupes.lister());
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        Taches.lancer(matieres::listerNonEnseignees, liste -> CB_Matieres.getItems().setAll(liste));
+        Taches.lancer(groupes::lister, liste -> CB_Groupes.getItems().setAll(liste));
     }
 
     @FXML

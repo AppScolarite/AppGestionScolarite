@@ -38,11 +38,7 @@ public class AlerteControleController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        try {
-            cb_groupesAlert.getItems().setAll(new GroupeRepository().lister());
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        Taches.lancer(new GroupeRepository()::lister, groupes -> cb_groupesAlert.getItems().setAll(groupes));
     }
 
     @FXML
