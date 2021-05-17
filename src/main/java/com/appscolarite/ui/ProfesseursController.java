@@ -146,38 +146,34 @@ public class ProfesseursController implements Initializable {
     }
 
     @FXML
-    private void ajouterProf_click() throws SQLException {
+    private void ajouterProf_click() {
         boolean ajout = Btn_Ajouter.getText().equals(NOUVEAU);
         if (!ajout && !Btn_Ajouter.getText().equals(MODIFIER)) {
             Dialogs.erreur("Professeurs", "Recherchez d'abord le professeur à modifier par son code.");
             return;
         }
         String erreur = verifier(ajout);
-        if (erreur == null) {
-            erreur = verifierDoublons(ajout);
-        }
         if (erreur != null) {
             Dialogs.erreur("Professeurs", erreur);
             return;
         }
-        try {
-            if (ajout) {
-                professeurs.ajouter(professeurDuFormulaire(), CB_Matieres.getValue().getId(), groupesChoisis());
-            } else {
-                professeurs.modifier(professeurDuFormulaire(), CB_Matieres.getValue().getId(), groupesChoisis());
+        Professeur professeur = professeurDuFormulaire();
+        int matiere = CB_Matieres.getValue().getId();
+        List<Groupe> choisis = groupesChoisis();
+        Taches.lancer(Btn_Ajouter, () -> enregistrer(professeur, matiere, choisis, ajout), refus -> {
+            if (refus != null) {
+                Dialogs.erreur("Professeurs", refus);
+                return;
             }
-        } catch (SQLException e) {
-            Dialogs.erreur("Professeurs", "Enregistrement impossible : " + e.getMessage());
-            return;
-        }
-        if (ajout) {
-            Dialogs.info("Saisie avec succées", "Un Professeur ajouté", "Professeur a bien été ajouté !! ");
-        } else {
-            Dialogs.info("Information", "Mis à jour de données.", "Professeur a bien été Modifier !!");
-            txtSearch.clear();
-        }
-        vider();
-        CB_Matieres.getItems().setAll(matieres.listerNonEnseignees());
+            if (ajout) {
+                Dialogs.info("Saisie avec succées", "Un Professeur ajouté", "Professeur a bien été ajouté !! ");
+            } else {
+                Dialogs.info("Information", "Mis à jour de données.", "Professeur a bien été Modifier !!");
+                txtSearch.clear();
+            }
+            vider();
+            Taches.lancer(matieres::listerNonEnseignees, liste -> CB_Matieres.getItems().setAll(liste));
+        });
     }
 
     /** Message d'erreur sur le formulaire, ou null s'il est valide. */
@@ -212,9 +208,10 @@ public class ProfesseursController implements Initializable {
         return Saisie.verifierCompte(DP_naissance.getValue(), txtUsername.getText(), txtPassword.getText());
     }
 
-    private String verifierDoublons(boolean ajout) throws SQLException {
-        String code = txtCodeProf.getText().trim();
-        String cin = txtCIN.getText().trim();
+    /** Enregistre le professeur, ou renvoie pourquoi c'est refusé (code, CIN ou nom d'utilisateur déjà pris). */
+    private String enregistrer(Professeur professeur, int matiere, List<Groupe> choisis, boolean ajout) throws SQLException {
+        String code = professeur.getCode();
+        String cin = professeur.getCin();
         if (ajout && professeurs.trouver(code) != null) {
             return "Le code " + code + " est déjà attribué à un professeur.";
         }
@@ -222,8 +219,13 @@ public class ProfesseursController implements Initializable {
         if (titulaire != null && !titulaire.equals(code)) {
             return "Le CIN " + cin + " appartient déjà au professeur " + titulaire + ".";
         }
-        if (new UtilisateurRepository().estPris(txtUsername.getText(), Role.PROFESSEUR, ajout ? null : code)) {
-            return "Le nom d'utilisateur " + txtUsername.getText() + " est déjà utilisé.";
+        if (new UtilisateurRepository().estPris(professeur.getUsername(), Role.PROFESSEUR, ajout ? null : code)) {
+            return "Le nom d'utilisateur " + professeur.getUsername() + " est déjà utilisé.";
+        }
+        if (ajout) {
+            professeurs.ajouter(professeur, matiere, choisis);
+        } else {
+            professeurs.modifier(professeur, matiere, choisis);
         }
         return null;
     }
@@ -249,10 +251,13 @@ public class ProfesseursController implements Initializable {
     }
 
     @FXML
-    private void chercherProf_click() throws SQLException {
+    private void chercherProf_click() {
         Btn_Ajouter.setText(MODIFIER);
         String code = txtSearch.getText();
-        Professeur professeur = professeurs.trouver(code);
+        Taches.lancer(Btn_Rechercher, () -> professeurs.trouver(code), professeur -> afficher(code, professeur));
+    }
+
+    private void afficher(String code, Professeur professeur) {
         vider();
         txtSearch.setText(code);
         if (professeur == null) {
@@ -277,15 +282,14 @@ public class ProfesseursController implements Initializable {
         txtUsername.setText(professeur.getUsername());
         txtPassword.clear();
 
-        for (Groupe groupe : groupes.listerParProfesseur(code)) {
-            ajouterPastille(groupe);
-        }
-        Matiere matiere = matieres.matiereDe(code);
-        if (matiere != null) {
-            CB_Matieres.getItems().removeIf(m -> m.getId() == matiere.getId());
-            CB_Matieres.getItems().add(0, matiere);
-            CB_Matieres.setValue(matiere);
-        }
+        Taches.lancer(() -> groupes.listerParProfesseur(code), liste -> liste.forEach(this::ajouterPastille));
+        Taches.lancer(() -> matieres.matiereDe(code), matiere -> {
+            if (matiere != null) {
+                CB_Matieres.getItems().removeIf(m -> m.getId() == matiere.getId());
+                CB_Matieres.getItems().add(0, matiere);
+                CB_Matieres.setValue(matiere);
+            }
+        });
     }
 
     private void vider() {

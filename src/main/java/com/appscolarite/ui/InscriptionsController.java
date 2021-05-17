@@ -11,7 +11,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
 import java.net.URL;
-import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
 
@@ -48,25 +47,29 @@ public class InscriptionsController implements Initializable {
     }
 
     @FXML
-    private void valider() throws SQLException {
+    private void valider() {
         Etudiant etudiant = tableInscriptions.getSelectionModel().getSelectedItem();
         if (etudiant == null) {
             return;
         }
-        etudiants.validerInscription(etudiant.getCodeMassar());
-        charger();
+        Taches.lancer(() -> {
+            etudiants.validerInscription(etudiant.getCodeMassar());
+            return null;
+        }, fait -> charger());
     }
 
     @FXML
-    private void refuser() throws SQLException {
+    private void refuser() {
         Etudiant etudiant = tableInscriptions.getSelectionModel().getSelectedItem();
         if (etudiant == null) {
             return;
         }
         if (Dialogs.confirmer("Inscriptions", "Refuser et supprimer l'inscription de "
                 + etudiant.getNom() + " " + etudiant.getPrenom() + " (" + etudiant.getCodeMassar() + ") ?")) {
-            etudiants.supprimer(etudiant.getCodeMassar());
-            charger();
+            Taches.lancer(() -> {
+                etudiants.supprimer(etudiant.getCodeMassar());
+                return null;
+            }, fait -> charger());
         }
     }
 

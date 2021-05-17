@@ -9,7 +9,6 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class ListeProfesseursController implements Initializable {
@@ -47,15 +46,17 @@ public class ListeProfesseursController implements Initializable {
     }
 
     @FXML
-    private void supprimerProf() throws SQLException {
+    private void supprimerProf() {
         GestionProfViewModel professeur = TableViewProfs.getSelectionModel().getSelectedItem();
         if (professeur == null) {
             return;
         }
         if (Dialogs.confirmer("Supression d'un enseignant !", "Etes vous totalement sur de vouloir supprimer l'enseignant <"
                 + professeur.getNomCodeProf() + "-" + professeur.getNomComplet() + " " + professeur.getCIN() + "> ??")) {
-            professeurs.supprimer(professeur.getNomCodeProf());
-            charger();
+            Taches.lancer(() -> {
+                professeurs.supprimer(professeur.getNomCodeProf());
+                return null;
+            }, fait -> charger());
         }
     }
 

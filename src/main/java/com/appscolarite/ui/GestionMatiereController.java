@@ -11,7 +11,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class GestionMatiereController implements Initializable {
@@ -49,25 +48,27 @@ public class GestionMatiereController implements Initializable {
     }
 
     @FXML
-    private void supprimerMatiere() throws SQLException {
+    private void supprimerMatiere() {
         Matiere matiere = matiereTableView.getSelectionModel().getSelectedItem();
         if (matiere == null) {
             return;
         }
-        if (matieres.estUtilisee(matiere.getId())) {
-            Dialogs.erreur("Suppression impossible", "La matière " + matiere.getLibelle()
-                    + " est enseignée ou possède des notes : elle ne peut pas être supprimée.");
-            return;
-        }
-        if (Dialogs.confirmer("Supression d'une matière !",
-                "Etes vous totalement sur de vouloir supprimer la matière <" + matiere.getId() + "-" + matiere.getLibelle() + "> ??")) {
-            matieres.supprimer(matiere.getId());
-            charger();
-        }
+        Taches.lancer(() -> matieres.estUtilisee(matiere.getId()), utilisee -> {
+            if (utilisee) {
+                Dialogs.erreur("Suppression impossible", "La matière " + matiere.getLibelle()
+                        + " est enseignée ou possède des notes : elle ne peut pas être supprimée.");
+            } else if (Dialogs.confirmer("Supression d'une matière !",
+                    "Etes vous totalement sur de vouloir supprimer la matière <" + matiere.getId() + "-" + matiere.getLibelle() + "> ??")) {
+                Taches.lancer(() -> {
+                    matieres.supprimer(matiere.getId());
+                    return null;
+                }, fait -> charger());
+            }
+        });
     }
 
     @FXML
-    private void ajoutmatiere_clicked() throws SQLException {
+    private void ajoutmatiere_clicked() {
         String libelle = txt_matiere.getText().trim();
         int coefficient;
         try {
@@ -80,16 +81,26 @@ public class GestionMatiereController implements Initializable {
             erreur = "Le libellé est obligatoire (25 caractères au plus).";
         } else if (coefficient < 1 || coefficient > 10) {
             erreur = "Le coefficient doit être un entier entre 1 et 10.";
-        } else if (matieres.existe(libelle)) {
-            erreur = "La matière " + libelle + " existe déjà.";
         }
         if (erreur != null) {
             Dialogs.erreur("Nouvelle matière", erreur);
             return;
         }
-        matieres.ajouter(libelle, coefficient);
-        txt_matiere.clear();
-        txt_coeff.clear();
-        charger();
+        int coeff = coefficient;
+        Taches.lancer(() -> {
+            if (matieres.existe(libelle)) {
+                return "La matière " + libelle + " existe déjà.";
+            }
+            matieres.ajouter(libelle, coeff);
+            return null;
+        }, refus -> {
+            if (refus != null) {
+                Dialogs.erreur("Nouvelle matière", refus);
+                return;
+            }
+            txt_matiere.clear();
+            txt_coeff.clear();
+            charger();
+        });
     }
 }

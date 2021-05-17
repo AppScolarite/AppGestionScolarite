@@ -16,7 +16,6 @@ import javafx.stage.StageStyle;
 
 import java.net.URL;
 import java.sql.Date;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class EtudiantsController implements Initializable {
@@ -62,11 +61,11 @@ public class EtudiantsController implements Initializable {
         colonne.setCellFactory(TextFieldTableCell.forTableColumn());
         colonne.setOnEditCommit(e -> {
             Object valeur = champ.equals("a_deja_redouble") ? e.getNewValue().equals("oui") : e.getNewValue();
-            try {
-                etudiants.modifierChamp(e.getRowValue().getCode_massar(), champ, valeur);
-            } catch (SQLException ex) {
-                Dialogs.erreur(ex);
-            }
+            String code = e.getRowValue().getCode_massar();
+            Taches.lancer(() -> {
+                etudiants.modifierChamp(code, champ, valeur);
+                return null;
+            }, fait -> { });
         });
     }
 
@@ -84,7 +83,7 @@ public class EtudiantsController implements Initializable {
     }
 
     @FXML
-    private void supprimer_click() throws SQLException {
+    private void supprimer_click() {
         GestionEtudiantsViewModel etudiant = tableView_GestionEtudiant.getSelectionModel().getSelectedItem();
         if (etudiant == null) {
             return;
@@ -92,8 +91,10 @@ public class EtudiantsController implements Initializable {
         if (Dialogs.confirmer("Supression d'un étudiant !", "Etes vous totalement sur de vouloir supprimer l'étudiant <"
                 + etudiant.getCode_massar() + "-" + etudiant.getNom() + " " + etudiant.getPrenom()
                 + "> ??\n Toutes ses notes seront ainsi supprimer !!")) {
-            etudiants.supprimer(etudiant.getCode_massar());
-            tableView_GestionEtudiant.getItems().remove(etudiant);
+            Taches.lancer(() -> {
+                etudiants.supprimer(etudiant.getCode_massar());
+                return null;
+            }, fait -> tableView_GestionEtudiant.getItems().remove(etudiant));
         }
     }
 

@@ -12,7 +12,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class GestionBrancheController implements Initializable {
@@ -52,25 +51,27 @@ public class GestionBrancheController implements Initializable {
     }
 
     @FXML
-    private void supprimerBranche() throws SQLException {
+    private void supprimerBranche() {
         Branche branche = brancheTableView.getSelectionModel().getSelectedItem();
         if (branche == null) {
             return;
         }
-        if (branches.estUtilisee(branche.getId())) {
-            Dialogs.erreur("Suppression impossible", "La branche " + branche.getLibelle()
-                    + " est utilisée par au moins un groupe : supprimez d'abord ses groupes.");
-            return;
-        }
-        if (Dialogs.confirmer("Supression d'une branche !",
-                "Etes vous totalement sur de vouloir supprimer une branche <" + branche.getId() + "-" + branche.getLibelle() + "> ??")) {
-            branches.supprimer(branche.getId());
-            charger();
-        }
+        Taches.lancer(() -> branches.estUtilisee(branche.getId()), utilisee -> {
+            if (utilisee) {
+                Dialogs.erreur("Suppression impossible", "La branche " + branche.getLibelle()
+                        + " est utilisée par au moins un groupe : supprimez d'abord ses groupes.");
+            } else if (Dialogs.confirmer("Supression d'une branche !",
+                    "Etes vous totalement sur de vouloir supprimer une branche <" + branche.getId() + "-" + branche.getLibelle() + "> ??")) {
+                Taches.lancer(() -> {
+                    branches.supprimer(branche.getId());
+                    return null;
+                }, fait -> charger());
+            }
+        });
     }
 
     @FXML
-    private void btnAjouter_clicked() throws SQLException {
+    private void btnAjouter_clicked() {
         String libelle = txt_branche.getText().trim();
         String description = txt_description.getText().trim();
         double seuil;
@@ -86,17 +87,27 @@ public class GestionBrancheController implements Initializable {
             erreur = "Le seuil doit être une note entre 0 et 20.";
         } else if (description.length() > 250) {
             erreur = "La description fait au plus 250 caractères.";
-        } else if (branches.existe(libelle)) {
-            erreur = "La branche " + libelle + " existe déjà.";
         }
         if (erreur != null) {
             Dialogs.erreur("Nouvelle branche", erreur);
             return;
         }
-        branches.ajouter(libelle, seuil, description);
-        txt_branche.clear();
-        txt_seuil.clear();
-        txt_description.clear();
-        charger();
+        double note = seuil;
+        Taches.lancer(() -> {
+            if (branches.existe(libelle)) {
+                return "La branche " + libelle + " existe déjà.";
+            }
+            branches.ajouter(libelle, note, description);
+            return null;
+        }, refus -> {
+            if (refus != null) {
+                Dialogs.erreur("Nouvelle branche", refus);
+                return;
+            }
+            txt_branche.clear();
+            txt_seuil.clear();
+            txt_description.clear();
+            charger();
+        });
     }
 }

@@ -26,7 +26,6 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -114,25 +113,37 @@ public class GestionGroupeController implements Initializable {
     }
 
     @FXML
-    private void Nouveau() throws SQLException {
+    private void Nouveau() {
         String libelle = titleGrp.getText().trim();
         String erreur = null;
         if (cb_brc.getValue() == null || cb_niveau.getValue() == null) {
             erreur = "Choisissez la branche et le niveau du groupe.";
         } else if (libelle.isEmpty() || libelle.length() > 10) {
             erreur = "L'intitulé est obligatoire (10 caractères au plus).";
-        } else if (groupes.existe(libelle)) {
-            erreur = "Le groupe " + libelle + " existe déjà.";
         }
         if (erreur != null) {
             Dialogs.erreur("Nouveau groupe", erreur);
             return;
         }
-        groupes.ajouter(cb_brc.getValue().getId(), cb_niveau.getValue().getId(), libelle, choisis);
-        Dialogs.info("Nouveau groupe", "Le groupe " + libelle + " a bien été créé.", choisis.size() + " matière(s) enregistrée(s).");
-        titleGrp.clear();
-        title.clear();
-        charger();
+        int branche = cb_brc.getValue().getId();
+        int niveau = cb_niveau.getValue().getId();
+        List<Enseignant> matieres = new ArrayList<>(choisis);
+        Taches.lancer(() -> {
+            if (groupes.existe(libelle)) {
+                return "Le groupe " + libelle + " existe déjà.";
+            }
+            groupes.ajouter(branche, niveau, libelle, matieres);
+            return null;
+        }, refus -> {
+            if (refus != null) {
+                Dialogs.erreur("Nouveau groupe", refus);
+                return;
+            }
+            Dialogs.info("Nouveau groupe", "Le groupe " + libelle + " a bien été créé.", matieres.size() + " matière(s) enregistrée(s).");
+            titleGrp.clear();
+            title.clear();
+            charger();
+        });
     }
 
     @FXML
