@@ -16,7 +16,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class ProfilProfesseurController implements Initializable {
@@ -97,17 +96,20 @@ public class ProfilProfesseurController implements Initializable {
         professeur.setMotDePasse(Saisie.nouveauMotDePasse(pw_txt_esg.getText()));
         professeur.setTypeContrat(combo_contrat.getValue());
         professeur.setSituationFamiliale(combo_situation.getValue());
-        try {
-            if (new UtilisateurRepository().estPris(user_txt_esg.getText(), Role.PROFESSEUR, Session.identifiant())) {
-                Dialogs.erreur("Mon profil", "Le nom d'utilisateur " + user_txt_esg.getText() + " est déjà utilisé.");
-                return;
+        String identifiant = Session.identifiant();
+        Taches.lancer(() -> {
+            if (new UtilisateurRepository().estPris(professeur.getUsername(), Role.PROFESSEUR, identifiant)) {
+                return "Le nom d'utilisateur " + professeur.getUsername() + " est déjà utilisé.";
             }
             professeurs.mettreAJourProfil(professeur);
-        } catch (SQLException e) {
-            Dialogs.erreur("Mon profil", "Enregistrement impossible : " + e.getMessage());
-            return;
-        }
-        Dialogs.info("Modifié avec succées", "Vos données sont bien à jour .", "Informations actualisées.");
-        charger();
+            return null;
+        }, refus -> {
+            if (refus != null) {
+                Dialogs.erreur("Mon profil", refus);
+                return;
+            }
+            Dialogs.info("Modifié avec succées", "Vos données sont bien à jour .", "Informations actualisées.");
+            charger();
+        });
     }
 }

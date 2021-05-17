@@ -14,7 +14,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class AlerteControleController implements Initializable {
@@ -42,12 +41,18 @@ public class AlerteControleController implements Initializable {
     }
 
     @FXML
-    private void exam_soumis() throws SQLException {
+    private void exam_soumis() {
         String statut = radio_modif.isSelected() ? radio_modif.getText() : radio_fix.getText();
         String description = "Par Mr/Mme " + Session.nomComplet() + "\n" + txt_description.getText();
-        alertes.ajouter(new AlerteControle(cb_groupesAlert.getValue().getId(), null, date_control.getValue(),
-                heureDebut_controle.getText(), heureFin_controle.getText(), statut, description));
+        AlerteControle alerte = new AlerteControle(cb_groupesAlert.getValue().getId(), null, date_control.getValue(),
+                heureDebut_controle.getText(), heureFin_controle.getText(), statut, description);
+        Taches.lancer(() -> {
+            alertes.ajouter(alerte);
+            return null;
+        }, fait -> vider());
+    }
 
+    private void vider() {
         cb_groupesAlert.getSelectionModel().clearSelection();
         date_control.setValue(null);
         heureDebut_controle.clear();

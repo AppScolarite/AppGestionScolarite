@@ -10,7 +10,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
-import java.sql.SQLException;
 
 public class AjoutActualiteController {
 
@@ -29,9 +28,14 @@ public class AjoutActualiteController {
     }
 
     @FXML
-    private void btn_send_click() throws SQLException {
-        new ActualiteRepository().ajouter(txt_Sujet.getText(), txt_Description.getText(), Integer.parseInt(Session.identifiant()));
-        btnClose_Click();
+    private void btn_send_click() {
+        String sujet = txt_Sujet.getText();
+        String description = txt_Description.getText();
+        int auteur = Integer.parseInt(Session.identifiant());
+        Taches.lancer(btn_send, () -> {
+            new ActualiteRepository().ajouter(sujet, description, auteur);
+            return null;
+        }, fait -> btnClose_Click());
     }
 
     @FXML

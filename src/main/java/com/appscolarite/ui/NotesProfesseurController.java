@@ -15,7 +15,6 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.TextFieldTableCell;
 
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class NotesProfesseurController implements Initializable {
@@ -51,16 +50,22 @@ public class NotesProfesseurController implements Initializable {
         colonne.setCellFactory(TextFieldTableCell.forTableColumn());
         colonne.setOnEditCommit(e -> {
             NotesEtudiant ligne = e.getRowValue();
+            // La cellule réaffiche la note en base jusqu'à l'enregistrement.
+            tableView_GestionNotes.refresh();
+            Double note;
             try {
-                Double note = NoteService.lire(e.getNewValue());
-                notes.enregistrer(ligne.getCodeMassar(), ligne.getMatiereId(), controle, note);
-                ligne.setControle(controle, note);
+                note = NoteService.lire(e.getNewValue());
             } catch (IllegalArgumentException ex) {
                 Dialogs.erreur("Note invalide", ex.getMessage());
-            } catch (SQLException ex) {
-                Dialogs.erreur("Note non enregistrée", "La note n'a pas pu être enregistrée.");
+                return;
             }
-            tableView_GestionNotes.refresh();
+            Taches.lancer(() -> {
+                notes.enregistrer(ligne.getCodeMassar(), ligne.getMatiereId(), controle, note);
+                return note;
+            }, enregistree -> {
+                ligne.setControle(controle, enregistree);
+                tableView_GestionNotes.refresh();
+            });
         });
     }
 
