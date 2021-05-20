@@ -21,14 +21,20 @@ public final class Dialogs {
 
     /** Erreur technique : la base de données est mise en avant si elle est en cause. */
     public static void erreur(Throwable e) {
-        Throwable cause = e;
-        while (!(cause instanceof SQLException) && cause.getCause() != null) {
-            cause = cause.getCause();
-        }
+        Throwable cause = cause(e);
         String entete = cause instanceof SQLException
                 ? "La base de données est inaccessible ou a refusé l'opération."
                 : "Une erreur inattendue s'est produite.";
         afficher(new Alert(Alert.AlertType.ERROR), "Erreur", entete, cause.getMessage());
+    }
+
+    /** L'erreur SQL à l'origine de e, sinon sa cause la plus profonde. */
+    static Throwable cause(Throwable e) {
+        Throwable cause = e;
+        while (!(cause instanceof SQLException) && cause.getCause() != null) {
+            cause = cause.getCause();
+        }
+        return cause;
     }
 
     public static boolean confirmer(String titre, String message) {

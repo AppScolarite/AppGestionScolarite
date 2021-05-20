@@ -1,6 +1,5 @@
 package com.appscolarite;
 
-import com.appscolarite.db.Database;
 import com.appscolarite.ui.Dialogs;
 import com.appscolarite.ui.Navigator;
 import javafx.application.Application;
@@ -11,15 +10,6 @@ import javafx.stage.StageStyle;
 
 public class App extends Application {
     private double x, y;
-
-    @Override
-    public void init() {
-        try {
-            Database.migrate();
-        } catch (RuntimeException e) {
-            e.printStackTrace();
-        }
-    }
 
     @Override
     public void start(Stage primaryStage) {

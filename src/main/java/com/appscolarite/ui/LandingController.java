@@ -1,20 +1,21 @@
 package com.appscolarite.ui;
 
-import javafx.animation.KeyFrame;
-import javafx.animation.KeyValue;
-import javafx.animation.Timeline;
+import com.appscolarite.db.Database;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.ProgressBar;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import javafx.util.Duration;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/** Écran de démarrage : affiché le temps de préparer la base (migrations Flyway). */
 public class LandingController implements Initializable {
+
+    private static final long DUREE_MINIMALE = 1500;
 
     @FXML
     private Button btnClose;
@@ -34,13 +35,35 @@ public class LandingController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        Timeline timeline = new Timeline(
-                new KeyFrame(Duration.ZERO, new KeyValue(progressBar.progressProperty(), 0)),
-                new KeyFrame(Duration.seconds(10), e -> {
-                    goTologin();
-                    btnClose_Click();
-                }, new KeyValue(progressBar.progressProperty(), 1))
-        );
-        timeline.play();
+        progressBar.setProgress(ProgressBar.INDETERMINATE_PROGRESS);
+        preparerBase();
+    }
+
+    private void preparerBase() {
+        Task<Void> migration = new Task<>() {
+            @Override
+            protected Void call() throws InterruptedException {
+                long debut = System.currentTimeMillis();
+                Database.migrate();
+                // Base déjà à jour : l'écran ne ferait que clignoter.
+                Thread.sleep(Math.max(0, DUREE_MINIMALE - (System.currentTimeMillis() - debut)));
+                return null;
+            }
+        };
+        migration.setOnSucceeded(e -> {
+            goTologin();
+            btnClose_Click();
+        });
+        migration.setOnFailed(e -> {
+            if (Dialogs.confirmer("Démarrage", "La base de données est inaccessible :\n"
+                    + Dialogs.cause(migration.getException()).getMessage() + "\n\nRéessayer ?")) {
+                preparerBase();
+            } else {
+                btnClose_Click();
+            }
+        });
+        Thread thread = new Thread(migration);
+        thread.setDaemon(true);
+        thread.start();
     }
 }
