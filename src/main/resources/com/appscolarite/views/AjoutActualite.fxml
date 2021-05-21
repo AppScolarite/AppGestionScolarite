@@ -15,7 +15,7 @@
       <DropShadow />
    </effect>
    <children>
-      <TextArea fx:id="txt_Description" layoutX="30.0" layoutY="100.0" onKeyPressed="#description_keyPressed" prefHeight="197.0" prefWidth="542.0" promptText="Description de l'actualité ..." text="Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus porro iste earum, sequi aliquid aut cumque voluptatem perspiciatis qui debitis.&#10;Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus porro iste earum, sequi " wrapText="true">
+      <TextArea fx:id="txt_Description" layoutX="30.0" layoutY="100.0" prefHeight="197.0" prefWidth="542.0" promptText="Description de l'actualité ..." wrapText="true">
          <font>
             <Font name="Arial" size="17.0" />
          </font></TextArea>

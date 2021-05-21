@@ -29,8 +29,16 @@ public class AjoutActualiteController {
 
     @FXML
     private void btn_send_click() {
-        String sujet = txt_Sujet.getText();
-        String description = txt_Description.getText();
+        String sujet = txt_Sujet.getText().trim();
+        String description = txt_Description.getText().trim();
+        if (sujet.isEmpty() || sujet.length() > 25) {
+            Dialogs.erreur("Nouvelle actualité", "Le sujet est obligatoire (25 caractères au plus).");
+            return;
+        }
+        if (description.isEmpty() || description.length() > 250) {
+            Dialogs.erreur("Nouvelle actualité", "La description est obligatoire (250 caractères au plus).");
+            return;
+        }
         int auteur = Integer.parseInt(Session.identifiant());
         Taches.lancer(btn_send, () -> {
             new ActualiteRepository().ajouter(sujet, description, auteur);
@@ -39,14 +47,11 @@ public class AjoutActualiteController {
     }
 
     @FXML
-    private void description_keyPressed() {
-        int restants = 250 - (txt_Description.getText().length() + 1);
-        if (restants < 0) {
-            btn_send.setDisable(true);
-            lbl_limit.setTextFill(Color.RED);
-        } else {
-            lbl_limit.setTextFill(Color.valueOf("#0075f3"));
+    private void initialize() {
+        txt_Description.textProperty().addListener((propriete, avant, texte) -> {
+            int restants = 250 - texte.length();
             lbl_limit.setText(String.valueOf(restants));
-        }
+            lbl_limit.setTextFill(restants < 0 ? Color.RED : Color.valueOf("#0075f3"));
+        });
     }
 }

@@ -3,6 +3,9 @@ package com.appscolarite.ui;
 import com.appscolarite.service.MotDePasseService;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 final class Saisie {
 
@@ -21,6 +24,19 @@ final class Saisie {
             return "Le mot de passe fait entre 6 et 50 caractères.";
         }
         return null;
+    }
+
+    /** Heure saisie « 9:30 », « 9h30 » ou « 15h », ou null si elle est invalide. */
+    static LocalTime heure(String saisie) {
+        String texte = saisie.trim().toLowerCase().replace('h', ':');
+        if (texte.endsWith(":")) {
+            texte += "00";
+        }
+        try {
+            return LocalTime.parse(texte, DateTimeFormatter.ofPattern("H:mm"));
+        } catch (DateTimeParseException e) {
+            return null;
+        }
     }
 
     /** Hachage du nouveau mot de passe, ou null pour garder l'actuel. */
