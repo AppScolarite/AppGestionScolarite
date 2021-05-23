@@ -17,6 +17,7 @@ import javafx.stage.StageStyle;
 import java.net.URL;
 import java.sql.Date;
 import java.util.ResourceBundle;
+import java.util.function.BiConsumer;
 
 public class EtudiantsController implements Initializable {
 
@@ -48,25 +49,54 @@ public class EtudiantsController implements Initializable {
         Taches.lancer(new GroupeRepository()::lister, groupes -> CB_grp_gestionEtudiant.getItems().setAll(groupes));
         compterInscriptions();
         tableView_GestionEtudiant.setEditable(true);
-        rendreModifiable(col_nom, "nom");
-        rendreModifiable(col_prenom, "prenom");
-        rendreModifiable(col_mail, "email");
-        rendreModifiable(col_tlph, "telephone");
-        rendreModifiable(col_doublant, "a_deja_redouble");
-        rendreModifiable(col_adrs, "adresse");
-        rendreModifiable(col_sexe, "sexe");
+        rendreModifiable(col_nom, "nom", GestionEtudiantsViewModel::setNom);
+        rendreModifiable(col_prenom, "prenom", GestionEtudiantsViewModel::setPrenom);
+        rendreModifiable(col_mail, "email", GestionEtudiantsViewModel::setEmail);
+        rendreModifiable(col_tlph, "telephone", GestionEtudiantsViewModel::setTelephone);
+        rendreModifiable(col_doublant, "a_deja_redouble", GestionEtudiantsViewModel::setA_deja_redouble);
+        rendreModifiable(col_adrs, "adresse", GestionEtudiantsViewModel::setAdresse);
+        rendreModifiable(col_sexe, "sexe", GestionEtudiantsViewModel::setSexe);
     }
 
-    private void rendreModifiable(TableColumn<GestionEtudiantsViewModel, String> colonne, String champ) {
+    private void rendreModifiable(TableColumn<GestionEtudiantsViewModel, String> colonne, String champ,
+                                  BiConsumer<GestionEtudiantsViewModel, String> modifier) {
         colonne.setCellFactory(TextFieldTableCell.forTableColumn());
         colonne.setOnEditCommit(e -> {
-            Object valeur = champ.equals("a_deja_redouble") ? e.getNewValue().equals("oui") : e.getNewValue();
-            String code = e.getRowValue().getCode_massar();
+            GestionEtudiantsViewModel ligne = e.getRowValue();
+            String valeur = e.getNewValue().trim();
+            // La cellule réaffiche la valeur en base jusqu'à l'enregistrement.
+            tableView_GestionEtudiant.refresh();
+            String erreur = verifier(champ, valeur);
+            if (erreur != null) {
+                Dialogs.erreur("Modification d'un étudiant", erreur);
+                return;
+            }
+            Object enBase = champ.equals("a_deja_redouble") ? valeur.equals("oui") : valeur;
             Taches.lancer(() -> {
-                etudiants.modifierChamp(code, champ, valeur);
+                etudiants.modifierChamp(ligne.getCode_massar(), champ, enBase);
                 return null;
-            }, fait -> { });
+            }, fait -> {
+                modifier.accept(ligne, valeur);
+                tableView_GestionEtudiant.refresh();
+            });
         });
+    }
+
+    /** Message d'erreur sur la valeur saisie dans le tableau, ou null si elle est valide. */
+    private static String verifier(String champ, String valeur) {
+        switch (champ) {
+            case "nom":
+            case "prenom":
+                return valeur.isEmpty() || valeur.length() > 25 ? "Le nom et le prénom sont obligatoires (25 caractères au plus)." : null;
+            case "telephone":
+                return valeur.length() > 15 ? "Le téléphone fait au plus 15 caractères." : null;
+            case "a_deja_redouble":
+                return valeur.equals("oui") || valeur.equals("non") ? null : "Redoublant : saisissez oui ou non.";
+            case "sexe":
+                return valeur.equals("Homme") || valeur.equals("Femme") ? null : "Sexe : saisissez Homme ou Femme.";
+            default:
+                return valeur.length() > 100 ? "L'email et l'adresse font au plus 100 caractères." : null;
+        }
     }
 
     @FXML
