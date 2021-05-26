@@ -193,7 +193,7 @@ public class ProfesseursController implements Initializable {
         if (nomComplet[0].length() > 25 || nomComplet[1].length() > 25) {
             return "Le nom et le prénom font au plus 25 caractères chacun.";
         }
-        if (CB_contrat.getValue() == null || DP_commencement.getValue() == null) {
+        if (CB_contrat.getValue() == null || Saisie.date(DP_commencement) == null) {
             return "Choisissez le type de contrat et la date de commencement.";
         }
         if (txtEmail.getText().length() > 100 || txtAdresse.getText().length() > 100 || txtTel.getText().length() > 15) {
@@ -205,7 +205,7 @@ public class ProfesseursController implements Initializable {
         if (ajout && txtPassword.getText().isEmpty()) {
             return "Le mot de passe est obligatoire pour un nouveau professeur.";
         }
-        return Saisie.verifierCompte(DP_naissance.getValue(), txtUsername.getText(), txtPassword.getText());
+        return Saisie.verifierCompte(Saisie.date(DP_naissance), txtUsername.getText(), txtPassword.getText());
     }
 
     /** Enregistre le professeur, ou renvoie pourquoi c'est refusé (code, CIN ou nom d'utilisateur déjà pris). */

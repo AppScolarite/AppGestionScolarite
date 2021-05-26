@@ -74,7 +74,7 @@ public class ProfilEtudiantController implements Initializable {
 
     @FXML
     private void enregistrer() {
-        String erreur = Saisie.verifierCompte(date_naiss_etd.getValue(), user_txt.getText(), pw_txt.getText());
+        String erreur = Saisie.verifierCompte(Saisie.date(date_naiss_etd), user_txt.getText(), pw_txt.getText());
         if (erreur != null) {
             Dialogs.erreur("Mon profil", erreur);
             return;

@@ -1,6 +1,7 @@
 package com.appscolarite.ui;
 
 import com.appscolarite.service.MotDePasseService;
+import javafx.scene.control.DatePicker;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -24,6 +25,16 @@ final class Saisie {
             return "Le mot de passe fait entre 6 et 50 caractères.";
         }
         return null;
+    }
+
+    /** Date du champ, y compris tapée sans appuyer sur Entrée (ignorée sinon par JavaFX 11) ; null si vide ou invalide. */
+    static LocalDate date(DatePicker champ) {
+        try {
+            champ.setValue(champ.getConverter().fromString(champ.getEditor().getText()));
+        } catch (DateTimeParseException e) {
+            champ.setValue(null);
+        }
+        return champ.getValue();
     }
 
     /** Heure saisie « 9:30 », « 9h30 » ou « 15h », ou null si elle est invalide. */

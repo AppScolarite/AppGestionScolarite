@@ -54,7 +54,7 @@ public class AlerteControleController implements Initializable {
         LocalTime debut = Saisie.heure(heureDebut_controle.getText());
         LocalTime fin = Saisie.heure(heureFin_controle.getText());
         String erreur = null;
-        if (cb_groupesAlert.getValue() == null || date_control.getValue() == null) {
+        if (cb_groupesAlert.getValue() == null || Saisie.date(date_control) == null) {
             erreur = "Choisissez le groupe et la date du contrôle.";
         } else if (date_control.getValue().isBefore(LocalDate.now())) {
             erreur = "La date du contrôle est déjà passée.";

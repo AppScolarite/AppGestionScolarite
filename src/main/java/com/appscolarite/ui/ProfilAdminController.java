@@ -59,7 +59,7 @@ public class ProfilAdminController implements Initializable {
 
     @FXML
     private void enregistrer() {
-        String erreur = Saisie.verifierCompte(date_naiss_admin.getValue(), user_txt_pers.getText(), pw_txt_pers.getText());
+        String erreur = Saisie.verifierCompte(Saisie.date(date_naiss_admin), user_txt_pers.getText(), pw_txt_pers.getText());
         if (erreur != null) {
             Dialogs.erreur("Mon profil", erreur);
             return;

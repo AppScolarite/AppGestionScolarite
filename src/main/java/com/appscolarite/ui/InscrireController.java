@@ -98,7 +98,7 @@ public class InscrireController implements Initializable {
         if (txtPassword12.getText().isEmpty()) {
             return "Le mot de passe est obligatoire.";
         }
-        return Saisie.verifierCompte(DateNaissance.getValue(), txtUsername.getText(), txtPassword12.getText());
+        return Saisie.verifierCompte(Saisie.date(DateNaissance), txtUsername.getText(), txtPassword12.getText());
     }
 
     /** Inscrit l'étudiant, ou renvoie pourquoi c'est refusé (code Massar ou nom d'utilisateur déjà pris). */

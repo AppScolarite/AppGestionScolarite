@@ -78,7 +78,7 @@ public class ProfilProfesseurController implements Initializable {
 
     @FXML
     private void enregistrer() {
-        String erreur = Saisie.verifierCompte(date_naiss_esg.getValue(), user_txt_esg.getText(), pw_txt_esg.getText());
+        String erreur = Saisie.verifierCompte(Saisie.date(date_naiss_esg), user_txt_esg.getText(), pw_txt_esg.getText());
         if (erreur == null && (combo_contrat.getValue() == null || combo_situation.getValue() == null)) {
             erreur = "Choisissez le type de contrat et la situation familiale.";
         }
