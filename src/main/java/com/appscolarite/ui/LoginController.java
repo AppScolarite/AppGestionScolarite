@@ -69,6 +69,12 @@ public class LoginController {
     }
 
     @FXML
+    private void motDePasseOublie() {
+        Dialogs.info("Mot de passe oublié", "Adressez-vous à l'administration de l'établissement.",
+                "La réinitialisation en ligne n'est pas encore disponible.");
+    }
+
+    @FXML
     public void Inscrire_Click() {
         Navigator.open("inscrire", StageStyle.UNDECORATED);
     }
