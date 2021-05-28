@@ -11,6 +11,7 @@ public final class Taches {
 
     private static Node indicateur;
     private static int enCours;
+    private static boolean erreurAffichee;
 
     private Taches() {
     }
@@ -41,7 +42,12 @@ public final class Taches {
         });
         tache.setOnFailed(e -> {
             terminer(bloque);
-            Dialogs.erreur(tache.getException());
+            // Base arrêtée : toutes les requêtes de l'écran échouent ensemble, un seul message suffit.
+            if (!erreurAffichee) {
+                erreurAffichee = true;
+                Dialogs.erreur(tache.getException());
+                erreurAffichee = false;
+            }
         });
         enCours++;
         afficherIndicateur();
