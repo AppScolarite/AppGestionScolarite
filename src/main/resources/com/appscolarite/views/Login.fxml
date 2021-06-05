@@ -28,7 +28,7 @@
                 </Label>
                 <Label alignment="CENTER" layoutX="79.0" layoutY="380.0" prefHeight="34.0" prefWidth="238.0" text="Moyen rapide et souple facilitant plusieur fonctionalités scolaire !" textAlignment="CENTER" textFill="WHITE" wrapText="true">
                     <font>
-                        <Font name="Segoe UI" size="12.0" />
+                        <Font name="Lato Regular" size="12.0" />
                     </font>
                 </Label>
             </children>
@@ -43,19 +43,19 @@
                         <Cursor fx:constant="HAND" />
                     </cursor>
                     <font>
-                        <Font name="Segoe UI" size="12.0" />
+                        <Font name="Lato Regular" size="12.0" />
                     </font>
                 </Label>
                 <Button fx:id="btnSignup" layoutX="4.0" layoutY="296.0" mnemonicParsing="false" onAction="#Inscrire_Click" prefHeight="34.0" prefWidth="275.0" stylesheets="@../css/LoginStyling.css" text="S'inscrire" />
                 <Separator layoutY="270.0" prefHeight="7.0" prefWidth="275.0" />
                 <Label alignment="CENTER" layoutX="122.0" layoutY="262.0" prefHeight="23.0" prefWidth="31.0" style="-fx-background-color: #fff;" text="Ou" textFill="#5b5a5a">
                     <font>
-                        <Font name="Segoe UI" size="12.0" />
+                        <Font name="Lato Regular" size="12.0" />
                     </font>
                 </Label>
                 <Label fx:id="lblErrors" alignment="CENTER" layoutX="8.0" layoutY="95.0" prefHeight="23.0" prefWidth="275.0" textFill="#ff6354">
                     <font>
-                        <Font name="Segoe UI" size="10.0" />
+                        <Font name="Lato Regular" size="10.0" />
                     </font>
                 </Label>
                 <Label fx:id="wrongLbl" layoutX="54.0" layoutY="166.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="27.0" prefWidth="190.0" text="username/password incorrect" textFill="RED" visible="false" />

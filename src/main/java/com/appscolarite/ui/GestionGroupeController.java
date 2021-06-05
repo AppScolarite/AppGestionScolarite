@@ -88,7 +88,7 @@ public class GestionGroupeController implements Initializable {
         choisis.add(enseignant);
         Label pastille = new Label(enseignant.toString());
         pastille.setAlignment(Pos.CENTER);
-        pastille.setFont(Font.font("System", FontWeight.BOLD, 12));
+        pastille.setFont(Font.font("Lato", FontWeight.BOLD, 12));
         pastille.setPrefHeight(18.0);
         pastille.setPadding(new Insets(0, 12, 0, 12));
         pastille.setBackground(new Background(new BackgroundFill(Color.DODGERBLUE, new CornerRadii(30), Insets.EMPTY)));

@@ -62,7 +62,7 @@
         <RadioButton fx:id="RB_Div" layoutX="697.0" layoutY="328.0" mnemonicParsing="false" text="divorcé(e)" toggleGroup="$sexe" />
         <Button fx:id="Btn_Ajouter" layoutX="330.0" layoutY="615.0" mnemonicParsing="false" onAction="#ajouterProf_click" prefHeight="46.0" prefWidth="242.0" style="-fx-border-radius: 10px;" text="Nouveau Professeur">
             <font>
-                <Font size="20.0" />
+                <Font name="Lato Regular" size="20.0" />
             </font>
             <graphic>
                 <ImageView fx:id="iconBtnProf" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
@@ -74,7 +74,7 @@
         </Button>
         <Hyperlink layoutX="728.0" layoutY="635.0" onAction="#listProf_click" prefHeight="38.0" prefWidth="174.0" text="Liste des professeurs" textFill="#0075f3" underline="true">
             <font>
-                <Font name="Arial Black" size="13.0" />
+                <Font name="Lato Black" size="13.0" />
             </font>
         </Hyperlink>
         <TextField fx:id="txtSearch" layoutX="375.0" layoutY="105.0" prefHeight="38.0" prefWidth="181.0" promptText="Code Prof" visible="false" />
@@ -116,7 +116,7 @@
                 <!--                             <Insets />-->
                 <!--                         </FlowPane.margin>-->
                 <!--                         <font>-->
-                <!--                             <Font name="System Bold" size="12.0" />-->
+                <!--                             <Font name="Lato Bold" size="12.0" />-->
                 <!--                         </font>-->
                 <!--                     </Label>-->
             </children>

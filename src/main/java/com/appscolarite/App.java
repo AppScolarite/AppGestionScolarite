@@ -5,10 +5,14 @@ import com.appscolarite.ui.Navigator;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Parent;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 public class App extends Application {
+    private static final String[] POLICES = {
+            "Lato-Regular", "Lato-Italic", "Lato-Bold", "Lato-BoldItalic", "Lato-Black", "RussoOne-Regular"};
+
     private double x, y;
 
     @Override
@@ -18,6 +22,9 @@ public class App extends Application {
             e.printStackTrace();
             Platform.runLater(() -> Dialogs.erreur(e));
         });
+        for (String police : POLICES) {
+            Font.loadFont(App.class.getResource("/com/appscolarite/fonts/" + police + ".ttf").toExternalForm(), 12);
+        }
         Parent root = Navigator.load("LandingPage");
         primaryStage.initStyle(StageStyle.TRANSPARENT);
         root.setOnMousePressed(event -> {

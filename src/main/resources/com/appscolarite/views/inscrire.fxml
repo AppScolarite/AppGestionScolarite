@@ -22,20 +22,20 @@
             <children>
                 <Button fx:id="btnSignin" layoutX="255.0" layoutY="368.0" mnemonicParsing="false" onAction="#sinscrire_Click" prefHeight="43.0" prefWidth="192.0" stylesheets="@../css/LoginStyling.css" text="S'inscrire">
                <font>
-                  <Font size="19.0" />
+                  <Font name="Lato Regular" size="19.0" />
                </font></Button>
                 <Button fx:id="btnSignup" layoutX="586.0" layoutY="385.0" mnemonicParsing="false" onAction="#GoBackSignIn_click" prefHeight="34.0" prefWidth="99.0" stylesheets="@../css/LoginStyling.css" text="S'authentifier" />
                 <Separator layoutX="562.0" layoutY="364.0" orientation="VERTICAL" prefHeight="55.0" prefWidth="31.0" />
                 <Label alignment="CENTER" layoutX="545.0" layoutY="391.0" prefHeight="23.0" prefWidth="31.0" style="-fx-background-color: #fff;" text="Ou" textFill="#5b5a5a">
                     <font>
-                        <Font name="Segoe UI" size="12.0" />
+                        <Font name="Lato Regular" size="12.0" />
                     </font>
                 </Label>
                 <Label fx:id="lblErrors" alignment="CENTER" layoutX="8.0" layoutY="95.0" prefHeight="23.0" prefWidth="275.0" textFill="#ff0000">
                     <font>
 
 
-                        <Font name="Segoe UI" size="10.0" />
+                        <Font name="Lato Regular" size="10.0" />
                     </font>
                 </Label>
                 <TextField fx:id="txtTelephone" layoutX="28.0" layoutY="289.0" prefHeight="40.0" prefWidth="230.0" promptText="Telephone" />

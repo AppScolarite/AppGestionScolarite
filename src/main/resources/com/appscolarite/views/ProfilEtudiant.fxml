@@ -40,89 +40,89 @@
     <children>
         <Label fx:id="complet_etd" layoutX="505.0" layoutY="120.0" prefHeight="40.0" prefWidth="298.0" text="Nom Complet" textFill="#6f6f6f" underline="true">
             <font>
-                <Font size="28.0" />
+                <Font name="Lato Regular" size="28.0" />
             </font>
         </Label>
         <Label fx:id="cne_etd" layoutX="711.0" layoutY="641.0" text="CNE" textFill="#6f6f6f">
             <font>
-                <Font size="20.0" />
+                <Font name="Lato Regular" size="20.0" />
             </font>
         </Label>
         <DatePicker fx:id="date_naiss_etd" layoutX="227.0" layoutY="252.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" styleClass="my-date-picker" stylesheets="@../css/MaterialDesign.css" />
         <Label layoutX="82.0" layoutY="257.0" text="Date de naissance :" textFill="#6f6f6f">
             <font>
-                <Font size="16.0" />
+                <Font name="Lato Regular" size="16.0" />
             </font>
         </Label>
         <Pane layoutX="477.0" layoutY="230.0" prefHeight="322.0" prefWidth="3.0" style="-fx-background-color: #24ACF2;" />
         <DatePicker fx:id="date_insc_etd" editable="false" layoutX="227.0" layoutY="297.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" styleClass="my-date-picker" stylesheets="@../css/MaterialDesign.css" />
         <Label layoutX="82.0" layoutY="302.0" text="Date d'inscription :" textFill="#6f6f6f">
             <font>
-                <Font size="16.0" />
+                <Font name="Lato Regular" size="16.0" />
             </font>
         </Label>
         <TextField fx:id="email_etd" layoutX="227.0" layoutY="343.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
         <TextField fx:id="tel_etd" layoutX="227.0" layoutY="395.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
         <Label layoutX="164.0" layoutY="355.0" text="Email :" textFill="#6f6f6f">
             <font>
-                <Font size="16.0" />
+                <Font name="Lato Regular" size="16.0" />
             </font>
         </Label>
         <Label layoutX="126.0" layoutY="404.0" text="Téléphone :" textFill="#6f6f6f">
             <font>
-                <Font size="16.0" />
+                <Font name="Lato Regular" size="16.0" />
             </font>
         </Label>
         <Label layoutX="597.0" layoutY="263.0" text="Sexe :" textFill="#6f6f6f">
             <font>
-                <Font size="16.0" />
+                <Font name="Lato Regular" size="16.0" />
             </font>
         </Label>
         <Text fx:id="txt_sexe" layoutX="718.0" layoutY="276.0" strokeType="OUTSIDE" strokeWidth="0.0" text="">
             <font>
-                <Font size="17.0" />
+                <Font name="Lato Regular" size="17.0" />
             </font>
         </Text>
         <Label layoutX="551.0" layoutY="279.0" textFill="#6f6f6f">
             <font>
-                <Font size="16.0" />
+                <Font name="Lato Regular" size="16.0" />
             </font>
         </Label>
         <Label layoutX="143.0" layoutY="471.0" text="Adresse :" textFill="#6f6f6f">
             <font>
-                <Font size="16.0" />
+                <Font name="Lato Regular" size="16.0" />
             </font>
         </Label>
         <Label layoutX="579.0" layoutY="303.0" text="Groupe :" textFill="#6f6f6f">
             <font>
-                <Font size="16.0" />
+                <Font name="Lato Regular" size="16.0" />
             </font>
         </Label>
         <Label fx:id="txt_group" layoutX="715.0" layoutY="303.0" text="">
             <font>
-                <Font size="17.0" />
+                <Font name="Lato Regular" size="17.0" />
             </font>
         </Label>
         <TextField fx:id="user_txt" layoutX="668.0" layoutY="349.0" prefHeight="35.0" prefWidth="191.0" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
         <PasswordField fx:id="pw_txt" layoutX="669.0" layoutY="393.0" prefHeight="35.0" prefWidth="191.0" promptText="Inchangé si vide" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
         <Label layoutX="514.0" layoutY="360.0" text="Nom d'utilisateur :" textFill="#6f6f6f">
             <font>
-                <Font size="16.0" />
+                <Font name="Lato Regular" size="16.0" />
             </font>
         </Label>
         <Label layoutX="540.0" layoutY="405.0" text="Mot de passe :" textFill="#6f6f6f">
             <font>
-                <Font size="16.0" />
+                <Font name="Lato Regular" size="16.0" />
             </font>
         </Label>
         <CheckBox fx:id="ck_redouble" layoutX="649.0" layoutY="475.0" mnemonicParsing="false" prefHeight="20.0" prefWidth="161.0" text="Redoublant ">
             <font>
-                <Font size="14.0" />
+                <Font name="Lato Regular" size="14.0" />
             </font>
         </CheckBox>
         <Button fx:id="modifier_etd" layoutX="364.0" layoutY="583.0" mnemonicParsing="false" onAction="#enregistrer" prefHeight="46.0" prefWidth="234.0" style="-fx-border-radius: 10px;" stylesheets="@../css/LoginStyling.css" text="Mettre à jour mes données" textFill="WHITE">
             <font>
-                <Font name="System Bold" size="14.0" />
+                <Font name="Lato Bold" size="14.0" />
             </font>
         </Button>
         <TextArea fx:id="adr_etd" layoutX="223.0" layoutY="458.0" prefHeight="90.0" prefWidth="200.0" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />

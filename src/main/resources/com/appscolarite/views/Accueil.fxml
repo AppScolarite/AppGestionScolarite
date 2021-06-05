@@ -54,7 +54,7 @@
         </Label>
         <Label fx:id="labelinfo_Accueil" layoutX="170.0" layoutY="133.0" prefHeight="43.0" prefWidth="608.0" text="Il n'y a actuellement aucune actualité dans la fil des &quot;news&quot; ." textAlignment="CENTER" wrapText="true">
             <font>
-                <Font name="Montserrat-Regular" size="20.0" />
+                <Font name="Lato Regular" size="20.0" />
             </font>
         </Label>
         <Button fx:id="btn_AjoutNews" layoutX="413.0" layoutY="97.0" mnemonicParsing="false" onAction="#btn_AjoutNews_click" prefHeight="36.0" prefWidth="95.0" stylesheets="@../css/LoginStyling.css" text="Actualités" underline="true">

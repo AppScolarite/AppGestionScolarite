@@ -92,7 +92,7 @@ public class AccueilController implements Initializable {
         zone.setMinHeight(150);
         zone.setEditable(false);
         zone.setWrapText(true);
-        zone.setFont(Font.font("Arial", FontWeight.BOLD, 14));
+        zone.setFont(Font.font("Lato", FontWeight.BOLD, 14));
         DropShadow ombre = new DropShadow();
         ombre.setColor(couleurOmbre);
         zone.setEffect(ombre);

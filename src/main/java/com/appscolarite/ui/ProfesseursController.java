@@ -129,7 +129,7 @@ public class ProfesseursController implements Initializable {
         Label pastille = new Label(groupe.getLibelle());
         pastille.setUserData(groupe);
         pastille.setAlignment(Pos.CENTER);
-        pastille.setFont(Font.font("System", FontWeight.BOLD, 12));
+        pastille.setFont(Font.font("Lato", FontWeight.BOLD, 12));
         pastille.setPrefHeight(18.0);
         pastille.setPrefWidth(pastille.getText().length() + 80);
         pastille.setBackground(new Background(new BackgroundFill(Color.DODGERBLUE, new CornerRadii(30), Insets.EMPTY)));

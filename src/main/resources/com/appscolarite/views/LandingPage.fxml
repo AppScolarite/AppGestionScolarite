@@ -35,17 +35,17 @@
         </Button>
         <Label layoutX="29.0" layoutY="77.0" prefHeight="138.0" prefWidth="577.0" text="Adaptée à la majorité des besoins de différent user.&#10;En étant étudiant, professeur ou méme administrateur/personnel de l'établissement !" textAlignment="CENTER" wrapText="true">
             <font>
-                <Font name="Montserrat-Regular" size="20.0" />
+                <Font name="Lato Regular" size="20.0" />
             </font>
         </Label>
         <Label layoutX="307.0" layoutY="300.0" prefHeight="74.0" prefWidth="578.0" text="Gagnez énormement de temps grace aux simplifactions et à la souplesse de notre application." textAlignment="CENTER" wrapText="true">
             <font>
-                <Font name="Montserrat-Regular" size="20.0" />
+                <Font name="Lato Regular" size="20.0" />
             </font>
         </Label>
         <Label layoutX="28.0" layoutY="456.0" prefHeight="95.0" prefWidth="578.0" text="Statistiques graphiques, calcule &amp; fonctionnalités avancées et vue anglobante sur toutes vos informations !" textAlignment="CENTER" wrapText="true">
             <font>
-                <Font name="Montserrat-Regular" size="20.0" />
+                <Font name="Lato Regular" size="20.0" />
             </font>
         </Label>
         <ProgressBar fx:id="progressBar" layoutX="293.0" layoutY="613.0" prefHeight="10.0" prefWidth="334.0" progress="0.0" />

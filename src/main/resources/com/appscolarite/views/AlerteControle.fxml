@@ -40,7 +40,7 @@
         <ComboBox fx:id="cb_groupesAlert" layoutX="369.0" layoutY="132.0" prefWidth="150.0" promptText="Groupe" style="-fx-border-color: #24ACF2;" styleClass="combo-box" stylesheets="@../css/MaterialDesign.css" />
         <Label layoutX="122.0" layoutY="135.0" text="Rappeler les étudiants du groupe ">
             <font>
-                <Font name="Arial Bold Italic" size="15.0" />
+                <Font name="Lato Bold Italic" size="15.0" />
             </font>
         </Label>
         <Label layoutX="315.0" layoutY="25.0" text="Alerter les étudians" textFill="#6f6f6f" underline="true">
@@ -50,30 +50,30 @@
         </Label>
         <Label layoutX="536.0" layoutY="134.0" text="qu'il y aura un examen / controle , pour le ">
             <font>
-                <Font name="Arial Bold Italic" size="15.0" />
+                <Font name="Lato Bold Italic" size="15.0" />
             </font>
         </Label>
         <DatePicker fx:id="date_control" layoutX="52.0" layoutY="197.0" promptText="15/06/2020" style="-fx-border-color: #24ACF2;" styleClass="my-date-picker" stylesheets="@../css/MaterialDesign.css" />
         <Label layoutX="587.0" layoutY="201.0" text=", et que la date y demeurera">
             <font>
-                <Font name="Arial Bold Italic" size="15.0" />
+                <Font name="Lato Bold Italic" size="15.0" />
             </font>
         </Label>
         <RadioButton fx:id="radio_modif" layoutX="139.0" layoutY="257.0" mnemonicParsing="false" text="Modifiable" />
         <RadioButton fx:id="radio_fix" layoutX="238.0" layoutY="257.0" mnemonicParsing="false" text="Fixe" />
         <Label layoutX="111.0" layoutY="352.0" text="Plus de détail :">
             <font>
-                <Font name="Arial Bold Italic" size="15.0" />
+                <Font name="Lato Bold Italic" size="15.0" />
             </font>
         </Label>
         <Label layoutX="290.0" layoutY="257.0" text=".">
             <font>
-                <Font name="Arial Bold Italic" size="15.0" />
+                <Font name="Lato Bold Italic" size="15.0" />
             </font>
         </Label>
         <TextArea fx:id="txt_description" layoutX="52.0" layoutY="383.0" prefHeight="217.0" prefWidth="820.0" promptText="Plus d'info à propos du déroulement du control et sa répartition ...." style="-fx-border-color: #24ACF2;">
             <font>
-                <Font name="Arial Bold Italic" size="15.0" />
+                <Font name="Lato Bold Italic" size="15.0" />
             </font>
             <effect>
                 <DropShadow color="#24acf2" radius="18.9375" width="56.75" />
@@ -81,24 +81,24 @@
         </TextArea>
         <Button layoutX="777.0" layoutY="623.0" mnemonicParsing="false" onAction="#exam_soumis" prefHeight="27.0" prefWidth="95.0" style="-fx-border-radius: 10px;" stylesheets="@../css/LoginStyling.css" text="Soumettre !">
             <font>
-                <Font name="Arial Black" size="12.0" />
+                <Font name="Lato Black" size="12.0" />
             </font>
         </Button>
         <Label layoutX="243.0" layoutY="201.0" text=", à partir de l'heure">
             <font>
-                <Font name="Arial Bold Italic" size="15.0" />
+                <Font name="Lato Bold Italic" size="15.0" />
             </font>
         </Label>
         <TextField fx:id="heureDebut_controle" layoutX="387.0" layoutY="197.0" prefHeight="25.0" prefWidth="58.0" promptText="15h" />
         <Label layoutX="456.0" layoutY="200.0" text="jusqu'à">
             <font>
-                <Font name="Arial Bold Italic" size="15.0" />
+                <Font name="Lato Bold Italic" size="15.0" />
             </font>
         </Label>
         <TextField fx:id="heureFin_controle" layoutX="518.0" layoutY="196.0" prefHeight="25.0" prefWidth="58.0" promptText="16h30" />
         <Label layoutX="54.0" layoutY="257.0" text="cependant">
             <font>
-                <Font name="Arial Bold Italic" size="15.0" />
+                <Font name="Lato Bold Italic" size="15.0" />
             </font>
         </Label>
         <ImageView fitHeight="110.0" fitWidth="150.0" layoutX="419.0" layoutY="241.0" pickOnBounds="true" preserveRatio="true" rotate="-10.0">

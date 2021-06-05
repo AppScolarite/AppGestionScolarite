@@ -47,12 +47,12 @@
         </Label>
         <Label layoutX="20.0" layoutY="108.0" text="Libellé :">
             <font>
-                <Font name="Arial Bold Italic" size="13.0" />
+                <Font name="Lato Bold Italic" size="13.0" />
             </font>
         </Label>
         <Label layoutX="21.0" layoutY="160.0" text="Seuil :">
             <font>
-                <Font name="Arial Bold Italic" size="13.0" />
+                <Font name="Lato Bold Italic" size="13.0" />
             </font>
         </Label>
         <TextField fx:id="txt_branche" layoutX="82.0" layoutY="105.0" promptText="branche" />
@@ -60,7 +60,7 @@
         <Button layoutX="120.0" layoutY="361.0" mnemonicParsing="false" onAction="#btnAjouter_clicked" text="Ajouter" />
         <Label layoutX="37.0" layoutY="388.0" prefHeight="38.0" prefWidth="245.0" text="Les reférents des branches sont générés automatiquement dans le systeme . " textAlignment="CENTER" wrapText="true">
             <font>
-                <Font name="Arial" size="11.0" />
+                <Font name="Lato Regular" size="11.0" />
             </font>
         </Label>
         <ImageView fitHeight="26.0" fitWidth="30.0" layoutX="28.0" layoutY="391.0" pickOnBounds="true" preserveRatio="true">
@@ -70,7 +70,7 @@
         </ImageView>
         <Label layoutX="21.0" layoutY="210.0" text="Détail :">
             <font>
-                <Font name="Arial Bold Italic" size="13.0" />
+                <Font name="Lato Bold Italic" size="13.0" />
             </font>
         </Label>
         <TextArea fx:id="txt_description" layoutX="79.0" layoutY="207.0" prefHeight="146.0" prefWidth="189.0" promptText="Description" />
