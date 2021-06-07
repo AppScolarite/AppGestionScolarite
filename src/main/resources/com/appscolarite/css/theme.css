@@ -1,0 +1,144 @@
+/* Thème commun à toutes les fenêtres (ajouté par Navigator). */
+
+.root {
+    -violet: #8560FF;
+    -violet-clair: #F4F1FF;
+    -violet-fonce: #2F2B43;
+    -bleu: #24ACF2;
+    -bleu-bouton: #355ECE;
+    -bleu-texte: #0C3988;
+    -bleu-cadre: #0075F3;
+    -texte-menu: #E7E5E5;
+
+    -fx-font-family: "Lato";
+    -fx-accent: -violet;
+    -fx-focus-color: -violet;
+    -fx-faint-focus-color: #8560FF22;
+}
+
+/* Fonds */
+
+.panneau {
+    -fx-background-color: white;
+}
+
+.principal {
+    -fx-background-color: -violet;
+    -fx-background-radius: 30;
+}
+
+.feuille {
+    -fx-background-color: white;
+    -fx-background-radius: 30;
+}
+
+.bandeau {
+    -fx-background-color: -violet;
+}
+
+.fenetre {
+    -fx-background-color: white;
+    -fx-background-radius: 30;
+    -fx-border-color: -bleu-cadre;
+    -fx-border-radius: 30;
+    -fx-border-width: 5;
+}
+
+.separateur {
+    -fx-background-color: -bleu;
+}
+
+.cadre {
+    -fx-border-color: -bleu;
+}
+
+.pastille {
+    -fx-background-color: -violet;
+    -fx-background-radius: 30;
+    -fx-padding: 0 12 0 12;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Boutons */
+
+.button, .toggle-button {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: -bleu-bouton;
+    -fx-border-radius: 10;
+    -fx-text-fill: -bleu-texte;
+}
+
+.button:hover, .toggle-button:hover, .toggle-button:selected {
+    -fx-background-color: -bleu-bouton;
+    -fx-text-fill: white;
+}
+
+.button:pressed, .toggle-button:pressed {
+    -fx-background-color: -bleu-texte;
+}
+
+.menu, .menu:hover, .menu:pressed {
+    -fx-background-color: -violet;
+    -fx-border-color: transparent;
+    -fx-text-fill: -texte-menu;
+}
+
+.menu:hover {
+    -fx-background-color: #3333FF;
+}
+
+.menu:pressed {
+    -fx-background-color: -violet-fonce;
+}
+
+.icone, .icone:hover, .icone:pressed {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Champs de saisie : simple trait bleu */
+
+.text-field, .combo-box, .date-picker, .text-area {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: -bleu;
+    -fx-border-width: 0 0 1 0;
+}
+
+.date-picker > .text-field {
+    -fx-border-width: 0;
+}
+
+.text-area.cadre {
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+}
+
+/* Tableaux */
+
+.table-view {
+    -fx-border-color: -bleu;
+}
+
+.table-view .column-header-background, .table-view .column-header {
+    -fx-background-color: -violet-clair;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -violet-fonce;
+    -fx-font-weight: bold;
+}
+
+/* Barres de défilement */
+
+.scroll-bar .thumb {
+    -fx-background-color: #C9BDFF;
+    -fx-background-radius: 5;
+}
+
+.scroll-bar, .scroll-bar .track {
+    -fx-background-color: transparent;
+}

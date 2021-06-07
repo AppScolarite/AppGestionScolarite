@@ -12,7 +12,6 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -24,13 +23,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.FlowPane;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 
 import java.net.URL;
 import java.sql.SQLException;
@@ -129,10 +122,9 @@ public class ProfesseursController implements Initializable {
         Label pastille = new Label(groupe.getLibelle());
         pastille.setUserData(groupe);
         pastille.setAlignment(Pos.CENTER);
-        pastille.setFont(Font.font("Lato", FontWeight.BOLD, 12));
         pastille.setPrefHeight(18.0);
         pastille.setPrefWidth(pastille.getText().length() + 80);
-        pastille.setBackground(new Background(new BackgroundFill(Color.DODGERBLUE, new CornerRadii(30), Insets.EMPTY)));
+        pastille.getStyleClass().add("pastille");
         pastille.setOnMouseClicked(e -> floawLayout_groupe.getChildren().remove(pastille));
         floawLayout_groupe.getChildren().add(pastille);
     }

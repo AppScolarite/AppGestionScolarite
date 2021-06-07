@@ -10,18 +10,11 @@ import com.appscolarite.repository.ProfesseurRepository;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.FlowPane;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
@@ -88,10 +81,8 @@ public class GestionGroupeController implements Initializable {
         choisis.add(enseignant);
         Label pastille = new Label(enseignant.toString());
         pastille.setAlignment(Pos.CENTER);
-        pastille.setFont(Font.font("Lato", FontWeight.BOLD, 12));
         pastille.setPrefHeight(18.0);
-        pastille.setPadding(new Insets(0, 12, 0, 12));
-        pastille.setBackground(new Background(new BackgroundFill(Color.DODGERBLUE, new CornerRadii(30), Insets.EMPTY)));
+        pastille.getStyleClass().add("pastille");
         pastille.setOnMouseClicked(e -> {
             floawLayout_matiere.getChildren().remove(pastille);
             choisis.remove(enseignant);

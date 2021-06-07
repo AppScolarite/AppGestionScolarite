@@ -15,7 +15,7 @@
 
 <?import javafx.scene.control.ContextMenu?>
 <?import javafx.scene.control.MenuItem?>
-<AnchorPane prefHeight="451.0" prefWidth="788.0" style="-fx-hgap: 20px; -fx-background-color: White; -fx-background-radius: 30; -fx-border-radius: 30; -fx-border-width: 5px; -fx-border-color: #0075F3;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.GestionBrancheController">
+<AnchorPane styleClass="fenetre" prefHeight="451.0" prefWidth="788.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.GestionBrancheController">
     <effect>
         <DropShadow />
     </effect>
@@ -73,7 +73,7 @@
                 <Font name="Lato Bold Italic" size="13.0" />
             </font>
         </Label>
-        <TextArea fx:id="txt_description" layoutX="79.0" layoutY="207.0" prefHeight="146.0" prefWidth="189.0" promptText="Description" />
+        <TextArea fx:id="txt_description" styleClass="cadre" layoutX="79.0" layoutY="207.0" prefHeight="146.0" prefWidth="189.0" promptText="Description" />
     </children>
 
 </AnchorPane>

@@ -35,7 +35,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<Pane prefHeight="680.0" prefWidth="922.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.AccueilController">
+<Pane styleClass="panneau" prefHeight="680.0" prefWidth="922.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.AccueilController">
     <children>
         <ImageView fx:id="img1_Accueil" fitHeight="304.0" fitWidth="423.0" layoutX="59.0" layoutY="359.0" pickOnBounds="true" preserveRatio="true">
             <image>
@@ -57,7 +57,7 @@
                 <Font name="Lato Regular" size="20.0" />
             </font>
         </Label>
-        <Button fx:id="btn_AjoutNews" layoutX="413.0" layoutY="97.0" mnemonicParsing="false" onAction="#btn_AjoutNews_click" prefHeight="36.0" prefWidth="95.0" stylesheets="@../css/LoginStyling.css" text="Actualités" underline="true">
+        <Button fx:id="btn_AjoutNews" layoutX="398.0" layoutY="97.0" mnemonicParsing="false" onAction="#btn_AjoutNews_click" prefHeight="36.0" prefWidth="110.0" text="Actualités" underline="true">
             <graphic>
 
                 <ImageView fitHeight="20.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
@@ -73,7 +73,7 @@
                 <VBox fx:id="vbox_messagerie" alignment="TOP_CENTER" minHeight="2.0" prefHeight="291.0" prefWidth="882.0" style="-fx-background-color: White;" />
             </content>
         </ScrollPane>
-        <Button fx:id="btn_refresh" layoutX="515.0" layoutY="96.0" mnemonicParsing="false" onAction="#refresh_click" prefHeight="38.0" prefWidth="36.0">
+        <Button fx:id="btn_refresh" styleClass="icone" layoutX="515.0" layoutY="96.0" mnemonicParsing="false" onAction="#refresh_click" prefHeight="38.0" prefWidth="36.0">
             <graphic>
                 <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                     <image>

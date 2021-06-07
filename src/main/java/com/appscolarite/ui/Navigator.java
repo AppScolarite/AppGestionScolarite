@@ -16,6 +16,7 @@ public final class Navigator {
 
     private static final String VIEWS = "/com/appscolarite/views/";
     private static final String IMAGES = "/com/appscolarite/images/";
+    static final String THEME = Navigator.class.getResource("/com/appscolarite/css/theme.css").toExternalForm();
 
     private static Pane contenu;
 
@@ -47,6 +48,7 @@ public final class Navigator {
 
     public static void show(Stage stage, Parent root) {
         Scene scene = new Scene(root);
+        scene.getStylesheets().add(THEME);
         if (stage.getStyle() == StageStyle.TRANSPARENT) {
             scene.setFill(Color.TRANSPARENT);
         }

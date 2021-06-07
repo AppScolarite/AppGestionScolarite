@@ -96,7 +96,7 @@ public class AccueilController implements Initializable {
         DropShadow ombre = new DropShadow();
         ombre.setColor(couleurOmbre);
         zone.setEffect(ombre);
-        zone.getStylesheets().add(getClass().getResource("/com/appscolarite/css/AccueilStyle.css").toExternalForm());
+        zone.getStyleClass().add("cadre");
 
         vbox_messagerie.getChildren().add(zone);
         vbox_messagerie.setPrefHeight(vbox_messagerie.getPrefHeight() + 150);

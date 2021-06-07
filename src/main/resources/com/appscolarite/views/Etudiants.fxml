@@ -35,14 +35,14 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<Pane prefHeight="680.0" prefWidth="922.0" style="-fx-background-color: #F0FFFF;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.EtudiantsController">
+<Pane styleClass="panneau" prefHeight="680.0" prefWidth="922.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.EtudiantsController">
     <children>
         <Label layoutX="307.0" layoutY="26.0" text="Gestion des étudians" textAlignment="CENTER" textFill="#6f6f6f" underline="true">
             <font>
                 <Font name="Russo One" size="29.0" />
             </font>
         </Label>
-        <TableView fx:id="tableView_GestionEtudiant" editable="true" layoutX="22.0" layoutY="161.0" prefHeight="509.0" prefWidth="881.0" style="-fx-border-color: #24ACF2;">
+        <TableView fx:id="tableView_GestionEtudiant" editable="true" layoutX="22.0" layoutY="161.0" prefHeight="509.0" prefWidth="881.0">
             <columns>
                 <TableColumn editable="false" prefWidth="90.0" text="Code Massar">
                     <cellValueFactory>
@@ -101,8 +101,8 @@
                 </ContextMenu>
             </contextMenu>
         </TableView>
-        <ComboBox fx:id="CB_grp_gestionEtudiant" layoutX="368.0" layoutY="114.0" onAction="#CB_grp_gestionEtudiant_selected" prefHeight="30.0" prefWidth="180.0" promptText="Groupes" style="-fx-border-color: #24ACF2;" stylesheets="@../css/MaterialDesign.css" />
-        <Button layoutX="555.0" layoutY="109.0" mnemonicParsing="false" onAction="#gestionGroupe_click" prefHeight="40.0" prefWidth="11.0">
+        <ComboBox fx:id="CB_grp_gestionEtudiant" layoutX="368.0" layoutY="114.0" onAction="#CB_grp_gestionEtudiant_selected" prefHeight="30.0" prefWidth="180.0" promptText="Groupes" />
+        <Button styleClass="icone" layoutX="555.0" layoutY="109.0" mnemonicParsing="false" onAction="#gestionGroupe_click" prefHeight="40.0" prefWidth="11.0">
             <graphic>
                 <ImageView fitHeight="28.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                     <image>

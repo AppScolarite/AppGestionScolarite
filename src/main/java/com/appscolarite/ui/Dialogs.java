@@ -49,6 +49,7 @@ public final class Dialogs {
         alert.setContentText(message);
         // Sans cette hauteur minimale, un message sur deux lignes est coupé par « … ».
         alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
+        alert.getDialogPane().getStylesheets().add(Navigator.THEME);
         alert.showAndWait();
     }
 }
