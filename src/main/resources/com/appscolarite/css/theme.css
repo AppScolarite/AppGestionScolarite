@@ -85,12 +85,32 @@
     -fx-text-fill: -texte-menu;
 }
 
-.menu:hover {
-    -fx-background-color: #3333FF;
+.menu {
+    -fx-background-radius: 10;
 }
 
-.menu:pressed {
-    -fx-background-color: -violet-fonce;
+.menu:hover {
+    -fx-background-color: #FFFFFF1F;
+}
+
+.menu.actif, .menu:pressed {
+    -fx-background-color: #FFFFFF38;
+}
+
+.icone:hover {
+    -fx-opacity: 0.7;
+}
+
+.icone:pressed {
+    -fx-opacity: 0.5;
+}
+
+.button, .toggle-button, .hyperlink, .icone {
+    -fx-cursor: hand;
+}
+
+.button:focused, .toggle-button:focused {
+    -fx-border-width: 2;
 }
 
 .icone, .icone:hover, .icone:pressed {
@@ -108,13 +128,22 @@
     -fx-border-width: 0 0 1 0;
 }
 
-.date-picker > .text-field {
+.text-field:focused, .combo-box:focused, .date-picker:focused, .text-area:focused {
+    -fx-border-color: -violet;
+    -fx-border-width: 0 0 2 0;
+}
+
+.date-picker > .text-field, .date-picker > .text-field:focused {
     -fx-border-width: 0;
 }
 
 .text-area.cadre {
     -fx-border-width: 1;
     -fx-border-radius: 10;
+}
+
+.text-area.cadre:focused {
+    -fx-border-width: 2;
 }
 
 /* Tableaux */

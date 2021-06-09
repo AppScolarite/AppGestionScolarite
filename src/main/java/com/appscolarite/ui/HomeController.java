@@ -7,7 +7,6 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -80,9 +79,9 @@ public class HomeController implements Initializable {
     private void afficher(Button bouton, String panneau) {
         for (Button b : List.of(btnAccueil, btnProfil_etd, btnGestion, btnGestionProf, btnStatistiques,
                 btnStatistiquesetudiant, btnNotes, btnListes, btnAlert)) {
-            b.setEffect(null);
+            b.getStyleClass().remove("actif");
         }
-        bouton.setEffect(new DropShadow());
+        bouton.getStyleClass().add("actif");
         Navigator.afficher(panneau);
     }
 
