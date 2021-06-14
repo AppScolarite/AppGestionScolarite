@@ -66,9 +66,9 @@
                 <Image url="@../images/LoginIcons/icons8_XING_100px.png" />
             </image>
         </ImageView>
-        <ImageView fx:id="btnClose" fitHeight="29.0" fitWidth="28.0" layoutX="826.0" layoutY="-1.0" onMouseClicked="#CLose_Login_CLick" pickOnBounds="true" preserveRatio="true">
+        <ImageView fx:id="btnClose" styleClass="icone" fitHeight="28.0" fitWidth="28.0" layoutX="816.0" layoutY="8.0" onMouseClicked="#CLose_Login_CLick" pickOnBounds="true" preserveRatio="true">
             <image>
-                <Image url="@../images/HboxIcons/closeSquare.png" />
+                <Image url="@../images/HboxIcons/close.png" />
             </image>
         </ImageView>
     </children>

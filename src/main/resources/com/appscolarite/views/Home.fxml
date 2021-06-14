@@ -272,14 +272,14 @@
         <ProgressIndicator fx:id="chargement" layoutX="720.0" layoutY="306.0" mouseTransparent="true" prefHeight="60.0" prefWidth="60.0" visible="false" />
         <Button styleClass="icone" fx:id="btnClose" alignment="BASELINE_LEFT" graphicTextGap="22.0" layoutX="1206.0" layoutY="7.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#fermer" prefHeight="25.0" prefWidth="29.0">
             <graphic>
-                <ImageView fitHeight="29.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
                     <Image backgroundLoading="true" url="@../images/HboxIcons/close.png" />
                 </ImageView>
             </graphic>
         </Button>
         <Button styleClass="icone" fx:id="btnMinimize" alignment="BASELINE_LEFT" graphicTextGap="22.0" layoutX="1173.0" layoutY="7.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#reduire" prefHeight="25.0" prefWidth="29.0">
             <graphic>
-                <ImageView fx:id="imgViewMinimize" fitHeight="29.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fx:id="imgViewMinimize" fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@../images/HboxIcons/minimize.png" />
                     </image>

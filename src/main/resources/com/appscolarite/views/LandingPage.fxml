@@ -28,7 +28,7 @@
         </ImageView>
         <Button styleClass="icone" fx:id="btnClose" alignment="BASELINE_LEFT" graphicTextGap="22.0" layoutX="878.0" layoutY="7.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#btnClose_Click" prefHeight="25.0" prefWidth="29.0">
             <graphic>
-                <ImageView fitHeight="29.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
                     <Image backgroundLoading="true" url="@../images/HboxIcons/close.png" />
                 </ImageView>
             </graphic>

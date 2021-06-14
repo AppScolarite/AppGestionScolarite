@@ -19,7 +19,7 @@
         <DropShadow />
     </effect>
     <children>
-        <ImageView fitHeight="31.0" fitWidth="30.0" layoutX="744.0" layoutY="14.0" onMouseClicked="#btnClose_clicked" pickOnBounds="true" preserveRatio="true">
+        <ImageView styleClass="icone" fitHeight="28.0" fitWidth="28.0" layoutX="745.0" layoutY="15.0" onMouseClicked="#btnClose_clicked" pickOnBounds="true" preserveRatio="true">
             <image>
                 <Image url="@../images/HboxIcons/close.png" />
             </image>
