@@ -53,6 +53,7 @@ public final class Navigator {
             scene.setFill(Color.TRANSPARENT);
         }
         stage.setScene(scene);
+        stage.setTitle("Gestion de scolarité");
         stage.getIcons().add(image("LoginIcons/icons8_Google_Wallet_50px.png"));
         stage.show();
     }
