@@ -49,9 +49,6 @@
         <DatePicker fx:id="DP_naissance" layoutX="327.0" layoutY="267.0" prefHeight="38.0" prefWidth="176.0" promptText="Date naissance" />
         <DatePicker fx:id="DP_commencement" layoutX="685.0" layoutY="195.0" prefHeight="38.0" prefWidth="176.0" promptText="Date commencement" />
         <ComboBox fx:id="CB_contrat" layoutX="529.0" layoutY="195.0" prefHeight="38.0" prefWidth="123.0" promptText="Type contrat">
-            <effect>
-                <DropShadow color="LIGHTGRAY" />
-            </effect>
         </ComboBox>
         <RadioButton fx:id="RB_Marie" layoutX="696.0" layoutY="267.0" mnemonicParsing="false" text="Marié(e)">
             <toggleGroup>
@@ -94,9 +91,6 @@
         </RadioButton>
         <RadioButton fx:id="RB_Homme" layoutX="581.0" layoutY="271.0" mnemonicParsing="false" text="Homme" toggleGroup="$sexe1" />
         <ComboBox fx:id="CB_Matieres" layoutX="265.0" layoutY="456.0" prefHeight="38.0" prefWidth="171.0" promptText="Matieres">
-            <effect>
-                <DropShadow color="LIGHTGRAY" />
-            </effect>
         </ComboBox>
 
         <ComboBox fx:id="CB_Groupes" layoutX="460.0" layoutY="456.0" onAction="#cb_groupe_selected" prefHeight="38.0" prefWidth="171.0" promptText="Groupes">
@@ -105,9 +99,6 @@
                     <String fx:value="-Choisir-" />
                 </FXCollections>
             </items>
-            <effect>
-                <DropShadow color="LIGHTGRAY" />
-            </effect>
         </ComboBox>
         <FlowPane fx:id="floawLayout_groupe" styleClass="cadre" layoutX="230.0" layoutY="508.0" prefHeight="96.0" prefWidth="435.0">
             <children>
@@ -128,9 +119,6 @@
             </effect>
         </FlowPane>
         <ToggleButton layoutX="33.0" layoutY="625.0" mnemonicParsing="false" onAction="#Mode_Click" prefHeight="37.0" prefWidth="140.0" text="Mode Modification">
-            <effect>
-                <DropShadow color="LIGHTGRAY" />
-            </effect>
         </ToggleButton>
         <ImageView fitHeight="23.0" fitWidth="46.0" layoutX="237.0" layoutY="204.0" pickOnBounds="true" preserveRatio="true">
             <image>

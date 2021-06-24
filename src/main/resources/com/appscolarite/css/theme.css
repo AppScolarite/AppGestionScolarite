@@ -137,6 +137,10 @@
     -fx-border-width: 0;
 }
 
+.combo-box > .arrow-button, .date-picker > .arrow-button {
+    -fx-background-color: transparent;
+}
+
 .text-area.cadre {
     -fx-border-width: 1;
     -fx-border-radius: 10;
