@@ -1,0 +1,39 @@
+version: "2.4"
+
+x-db-password: &db-password ${MSSQL_SA_PASSWORD:-Scolarite@2020}
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: *db-password
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-14333}:1433"
+    volumes:
+      - db-data:/var/opt/mssql
+    # Flyway crée les tables mais pas la base : le healthcheck la crée si besoin.
+    healthcheck:
+      test: /opt/mssql-tools*/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -b -o /dev/null -Q "IF DB_ID('system_scolarite') IS NULL CREATE DATABASE system_scolarite"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:sqlserver://db:1433;databaseName=system_scolarite
+      DB_USER: sa
+      DB_PASSWORD: *db-password
+    ports:
+      - "127.0.0.1:6080:6080"
+      - "127.0.0.1:5900:5900"
+    shm_size: 512m
+
+volumes:
+  db-data:
