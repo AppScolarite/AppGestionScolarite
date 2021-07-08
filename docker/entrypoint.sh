@@ -11,6 +11,8 @@ while [ ! -e /tmp/.X11-unix/X0 ]; do sleep 0.2; done
 openbox >/dev/null 2>&1 &
 # StageStyle.TRANSPARENT a besoin d'un compositeur, sinon les zones transparentes s'affichent en noir.
 xcompmgr &
+# Barre des tâches : rappelle une fenêtre réduite.
+tint2 -c /etc/tint2rc >/dev/null 2>&1 &
 x11vnc -display :0 -forever -shared -nopw -noxdamage -quiet -rfbport 5900 &
 websockify --web /usr/share/novnc 6080 localhost:5900 >/dev/null 2>&1 &
 

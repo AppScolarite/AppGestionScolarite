@@ -1,0 +1,38 @@
+# Barre des tâches minimale : Openbox n'en a pas, une fenêtre réduite ne pourrait plus être rappelée.
+
+# 1 : fond de la barre
+rounded = 0
+border_width = 0
+background_color = #2F2B43 100
+border_color = #000000 0
+
+# 2 : fenêtre active
+rounded = 6
+border_width = 0
+background_color = #8560FF 100
+border_color = #000000 0
+
+panel_items = T
+panel_position = bottom center horizontal
+panel_size = 100% 34
+panel_padding = 6 3 6
+panel_background_id = 1
+strut_policy = none
+wm_menu = 0
+
+taskbar_mode = single_desktop
+taskbar_padding = 0 0 6
+taskbar_background_id = 0
+
+task_text = 1
+task_icon = 1
+task_centered = 0
+task_maximum_size = 240 28
+task_padding = 8 2 6
+task_font = Sans 10
+task_font_color = #E7E5E5 100
+task_background_id = 0
+task_active_background_id = 2
+task_iconified_background_id = 0
+task_iconified_font_color = #E7E5E5 70
+mouse_left = toggle_iconify
