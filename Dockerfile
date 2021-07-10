@@ -6,7 +6,7 @@ COPY src src
 RUN mvn -B -q package
 
 FROM ubuntu:20.04
-ENV DEBIAN_FRONTEND=noninteractive
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
 
 # Java + un bureau virtuel (Xvfb, Openbox) affiché dans le navigateur par noVNC.
 RUN apt-get update && apt-get install -y --no-install-recommends \
