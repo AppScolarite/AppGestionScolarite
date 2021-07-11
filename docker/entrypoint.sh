@@ -18,7 +18,7 @@ websockify --web /usr/share/novnc 6080 localhost:5900 >/dev/null 2>&1 &
 
 # Fermer la fenêtre ne doit pas arrêter le conteneur : l'application est relancée.
 while true; do
-    java -Dprism.order=sw -Duser.language=fr -Duser.country=FR -jar app.jar || true
+    java -Dprism.order=sw -Dprism.lcdtext=false -Duser.language=fr -Duser.country=FR -jar app.jar || true
     echo "Application fermée, relance dans 2 s..."
     sleep 2
 done
