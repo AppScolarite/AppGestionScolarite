@@ -1,5 +1,7 @@
 # Gestion de scolarité en JavaFX
 
+[![Build](https://github.com/AppScolarite/AppGestionScolarite/actions/workflows/build.yml/badge.svg)](https://github.com/AppScolarite/AppGestionScolarite/actions/workflows/build.yml)
+
 Bienvenue dans la description du projet.
 Le projet se représente sous une application de bureau (Windows & Mac & Linux) se connectant à une base de donnée centralisée, permétente une gestion globale du systeme scolaritaire, elle est ainsi destinée non pas seulement à l'administration mais aussi au professeurs et les étudiants de l'établissement. Plusieur fonctionnalités sont mis à la disposition de chaque type d'utilisateurs.
 
