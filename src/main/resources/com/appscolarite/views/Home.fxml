@@ -246,7 +246,7 @@
                 <!--                <Region prefHeight="20" VBox.vgrow="ALWAYS" />-->
 
                 <Region VBox.vgrow="ALWAYS" />
-                <Button styleClass="menu" fx:id="btnLogOut" alignment="BASELINE_LEFT" graphicTextGap="22.0" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#deconnecter" prefHeight="31.0" prefWidth="198.0" text="Se déconnécter" underline="true">
+                <Button styleClass="menu" fx:id="btnLogOut" alignment="BASELINE_LEFT" graphicTextGap="22.0" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#deconnecter" prefHeight="31.0" prefWidth="198.0" text="Se déconnecter" underline="true">
                     <graphic>
                         <ImageView fitHeight="23.0" fitWidth="27.0" pickOnBounds="true" preserveRatio="true">
                             <image>
