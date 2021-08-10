@@ -43,7 +43,7 @@
                 <Font name="Lato Bold Italic" size="15.0" />
             </font>
         </Label>
-        <Label layoutX="315.0" layoutY="25.0" text="Alerter les étudians" textFill="#6f6f6f" underline="true">
+        <Label layoutX="315.0" layoutY="25.0" text="Alerter les étudiants" textFill="#6f6f6f" underline="true">
             <font>
                 <Font name="Russo One" size="29.0" />
             </font>

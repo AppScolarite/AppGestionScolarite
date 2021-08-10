@@ -54,7 +54,7 @@
         <PieChart fx:id="pieChartMoyenne" labelsVisible="false" layoutX="506.0" layoutY="237.0" legendVisible="false" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="129.0" prefWidth="391.0" />
         <Pane layoutX="71.0" layoutY="79.0" prefHeight="105.0" prefWidth="214.0" style="-fx-background-color: #F3612D; -fx-border-radius: 10px; -fx-background-radius: 10px;">
             <children>
-                <Label layoutX="13.0" layoutY="7.0" text="Nombre total des étudians :" textFill="WHITE">
+                <Label layoutX="13.0" layoutY="7.0" text="Nombre total des étudiants :" textFill="WHITE">
                     <font>
                         <Font name="Lato Italic" size="14.0" />
                     </font>

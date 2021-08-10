@@ -37,7 +37,7 @@
 
 <Pane styleClass="panneau" prefHeight="680.0" prefWidth="922.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.appscolarite.ui.EtudiantsController">
     <children>
-        <Label layoutX="307.0" layoutY="26.0" text="Gestion des étudians" textAlignment="CENTER" textFill="#6f6f6f" underline="true">
+        <Label layoutX="307.0" layoutY="26.0" text="Gestion des étudiants" textAlignment="CENTER" textFill="#6f6f6f" underline="true">
             <font>
                 <Font name="Russo One" size="29.0" />
             </font>
