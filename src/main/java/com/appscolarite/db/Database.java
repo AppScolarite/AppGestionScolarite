@@ -8,23 +8,26 @@ import java.sql.SQLException;
 
 public final class Database {
 
-    private static final String URL = env("DB_URL", "jdbc:sqlserver://localhost:1433;databaseName=system_scolarite");
-    private static final String USER = env("DB_USER", "sa");
-    private static final String PASSWORD = env("DB_PASSWORD", "@*9292");
+    private static volatile ParametresConnexion parametres = ParametresConnexion.charger();
 
     private Database() {
     }
 
+    public static ParametresConnexion parametres() {
+        return parametres;
+    }
+
+    public static void utiliser(ParametresConnexion nouveaux) {
+        parametres = nouveaux;
+    }
+
     public static Connection connect() throws SQLException {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        ParametresConnexion p = parametres;
+        return DriverManager.getConnection(p.url(), p.utilisateur(), p.motDePasse());
     }
 
     public static void migrate() {
-        Flyway.configure().dataSource(URL, USER, PASSWORD).load().migrate();
-    }
-
-    private static String env(String name, String fallback) {
-        String value = System.getenv(name);
-        return value == null || value.isEmpty() ? fallback : value;
+        ParametresConnexion p = parametres;
+        Flyway.configure().dataSource(p.url(), p.utilisateur(), p.motDePasse()).load().migrate();
     }
 }
