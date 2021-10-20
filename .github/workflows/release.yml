@@ -1,0 +1,54 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            type: app-image
+          - os: ubuntu-latest
+            type: deb
+          - os: macos-latest
+            type: dmg
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-java@v2
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Compilation et tests
+        run: mvn -B verify
+
+      # Le zip Windows évite de dépendre de WiX, requis par jpackage pour produire un .msi.
+      - name: Installateur
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF#refs/tags/v}"
+          mkdir staging && cp target/gestion-scolarite.jar staging/
+          jpackage --type ${{ matrix.type }} \
+            --name GestionScolarite \
+            --app-version "$VERSION" \
+            --vendor AppScolarite \
+            --input staging \
+            --main-jar gestion-scolarite.jar \
+            --main-class com.appscolarite.Launcher \
+            --add-modules java.se,jdk.unsupported,jdk.crypto.ec,jdk.localedata,jdk.charsets \
+            --dest dist \
+            ${{ matrix.type == 'deb' && '--linux-shortcut --linux-menu-group Education' || '' }}
+          if [ "${{ matrix.type }}" = app-image ]; then
+            (cd dist && 7z a "GestionScolarite-$VERSION-windows.zip" GestionScolarite >/dev/null && rm -rf GestionScolarite)
+          fi
+
+      - uses: softprops/action-gh-release@v1
+        with:
+          files: dist/*
