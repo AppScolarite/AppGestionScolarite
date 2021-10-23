@@ -47,6 +47,12 @@ mvn javafx:run          # lancer l'application
 mvn verify              # compiler, tester et produire target/gestion-scolarite.jar
 ```
 
+### Installateurs
+
+Chaque version publiée (tag `v*`) produit dans les
+[Releases](https://github.com/AppScolarite/AppGestionScolarite/releases) un `.zip` pour Windows, un `.deb` pour Linux et
+un `.dmg` pour macOS, avec Java inclus.
+
 ## Connexion à la base
 
 L'application cherche ses paramètres dans cet ordre :
